@@ -34,6 +34,7 @@ https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InferenceCon
 OpenAI 系は `0.0` から `2.0` まで指定できる点が違うので、利用する際は各プロバイダーのドキュメントなどを確認するようにしてください。
 
 https://platform.openai.com/docs/api-reference/chat/create
+
 :::
 
 ## 仕組み
@@ -88,6 +89,7 @@ Top-p（または nucleus sampling と呼ばれる手法）も有効なパラメ
 なお Anthropic の公式ドキュメントでは、Temperature と Top-p は「どちらか片方だけを調整する」ことが推奨されています。両方同時に動かすと効果が読みづらくなるためです。
 
 https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-anthropic-claude-messages-request-response.html
+
 :::
 
 ## Bedrock で設定するには

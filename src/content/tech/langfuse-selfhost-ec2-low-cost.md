@@ -104,7 +104,9 @@ Langfuse v3 のセルフホストには langfuse-web、langfuse-worker、Postgre
 
 :::note info
 MinIO は Langfuse v3 で必要になった S3 互換のオブジェクトストレージです。イベントデータやメディアファイルの保存に使われます。Frontend 側に配置しているのは、langfuse-web/worker と同じネットワークで通信させるためです。
+
 https://langfuse.com/self-hosting/deployment/infrastructure/blobstorage
+
 :::
 
 ## Elastic IP を使わずにコストを抑える
