@@ -30,6 +30,7 @@ S3 の汎用バケットを、ファイルシステムとしてマウントで�
 この結果は先日の AWS Community Builders Meetup Kyushu の LT でも、博多ラーメンの麺の茹で加減になぞらえて話しました。
 
 https://speakerdeck.com/ryuki0947/what-hakata-ramen-teaches-us-about-the-boil-time-of-star-star
+
 :::
 
 ## S3 Files とは
