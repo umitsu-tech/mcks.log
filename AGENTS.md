@@ -54,8 +54,9 @@ npm run build
 
 ## 現在の状況
 
-最終更新: 2026-11-14（スキルの記事を tech へ個別移植）
+最終更新: 2026-11-22（scheduled tasks の IaC 化の記事を tech へ個別移植）
 
+- 直近の動き（2026-11-22）: **scheduled tasks の IaC 化の記事「【Claude Code】scheduled tasks を IaC 管理したい」を tech へ個別移植**（`--only claude-scheduled-tasks-iac --pub-date 2026-11-22`、slug-map に追加。画像 3 枚は記事の作成時から images.ryu-ki-learn.com にあるので転送なし、views:18 引き継ぎ）。デスクトップ PC のチェックアウトで初めて `npm ci` した
 - 直近の動き（2026-11-14）: **スキルの記事「【Agent Skills】モデルが賢くなるとスキルはどうなる？」を tech へ個別移植**（`--only skills-and-smarter-models --pub-date 2026-11-14`、slug-map に追加。画像なし、views:22 引き継ぎ。importedDate / fetchedAt は UTC の日付になったので JST の 2026-11-14 に手で直した）。これで Qiita で本公開済みの記事の未移植はゼロ。今後、Qiita に投稿した記事は基本的に mcks.log にも移植する（2026-11-14 リュウキ）
 - 直近の動き（2026-11-08）: **AgentCore ハンズオン環境のお掃除の記事「【AgentCore】時刻を決めてハンズオン環境をお掃除する仕組みを用意してみた」を tech へ個別移植**（`--only agentcore-handson-env-cleanup --pub-date 2026-10-31`、slug-map に追加。画像 2 枚は CDN 既存のため転送なし、views:1541 引き継ぎ）。これで Qiita で本公開済みの記事の未移植はゼロ
 - 直近の動き（2026-11-08）: **AgentCore ハンズオン環境の教材の記事「【AgentCore】エージェントのハンズオンをブラウザの中だけで完結させる教材を作った」を tech へ個別移植**（`--only agentcore-handson-env-ui --pub-date 2026-11-08`、slug-map に追加。画像 2 枚は CDN 既存のため転送なし、views:72 引き継ぎ）
