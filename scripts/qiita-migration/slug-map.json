@@ -136,5 +136,6 @@
 	"s3-files-sync-timing": "s3-files-sync-timing",
 	"agentcore-handson-env-ui": "agentcore-handson-env-ui",
 	"agentcore-handson-env-cleanup": "agentcore-handson-env-cleanup",
-	"skills-and-smarter-models": "skills-and-smarter-models"
+	"skills-and-smarter-models": "skills-and-smarter-models",
+	"claude-scheduled-tasks-iac": "claude-scheduled-tasks-iac"
 }
