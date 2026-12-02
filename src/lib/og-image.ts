@@ -1,6 +1,7 @@
 // 記事ごとのOG画像(1200x630)をビルド時に生成するレンダラー。
 // satoriがテキストをパス化したSVGを作り、sharpでPNGに変換する。
 // フォントはsrc/assets/og-fonts/に同梱（ビルド時のみ使用、配信はしない）。
+// 絵文字はフォントに無いので、Twemojiの絵に差し替えて描く（issue #55）。
 // 形はQiita/Zenn風（色付き背景 + 角丸カード + タイトル + 下段にサイト名）、配色はサイトのライトテーマ。
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -51,6 +52,60 @@ function loadFonts(): Promise<Font[]> {
 		),
 	]);
 	return fontsCache;
+}
+
+// 絵文字の絵はTwemoji（jdecked/twemoji、CC-BY 4.0）のSVGをビルド時にjsDelivrから取る。
+// 版を固定して、同じ記事なら何度ビルドしても同じ絵になるようにする。
+const TWEMOJI_BASE = 'https://cdn.jsdelivr.net/gh/jdecked/twemoji@v17.0.3/assets/svg/';
+const TWEMOJI_TIMEOUT_MS = 10_000;
+// 取れなかったときに代わりに置く、何も描かない透明なSVG（ビルドは落とさない）
+const BLANK_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"/>';
+
+// Twemojiのファイル名の候補。コードポイントを16進で「-」つなぎにし、
+// ZWJ(U+200D)を含まない並びでは異体字セレクタ(U+FE0F)を外す（twemoji本家と同じ決まり）。
+// ZWJの並びでもFE0Fを外した名前のファイルがあるので、2つ目の候補として試す
+function twemojiNames(emoji: string): string[] {
+	const toName = (s: string) => Array.from(s, (c) => c.codePointAt(0)!.toString(16)).join('-');
+	const withoutFe0f = toName(emoji.replace(/️/g, ''));
+	const primary = emoji.includes('‍') ? toName(emoji) : withoutFe0f;
+	return primary === withoutFe0f ? [primary] : [primary, withoutFe0f];
+}
+
+function svgDataUri(svg: string): string {
+	return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
+}
+
+async function fetchTwemoji(emoji: string): Promise<string> {
+	let reason = 'not found';
+	for (const name of twemojiNames(emoji)) {
+		try {
+			const res = await fetch(`${TWEMOJI_BASE}${name}.svg`, {
+				signal: AbortSignal.timeout(TWEMOJI_TIMEOUT_MS),
+			});
+			if (res.ok) return svgDataUri(await res.text());
+			reason = `HTTP ${res.status}`;
+		} catch (e) {
+			// 通信の失敗やタイムアウトは、別の名前で試しても同じなのでやめる
+			reason = e instanceof Error ? e.message : String(e);
+			break;
+		}
+	}
+	console.warn(`[og-image] Twemojiを取れなかったので、${emoji} を空けて描きます（${reason}）`);
+	return svgDataUri(BLANK_SVG);
+}
+
+// 同じ絵文字はビルド1回につき1度だけ取る
+const emojiCache = new Map<string, Promise<string>>();
+
+// satoriはフォントに無い字を見つけると、これを呼んで足りない絵やフォントを求める
+async function loadAdditionalAsset(code: string, segment: string) {
+	if (code !== 'emoji') return []; // 絵文字以外は今までどおり何も足さない
+	let svg = emojiCache.get(segment);
+	if (!svg) {
+		svg = fetchTwemoji(segment);
+		emojiCache.set(segment, svg);
+	}
+	return svg;
 }
 
 // satoriはJSXなしだと {type, props} のオブジェクトツリーを受け取る
@@ -161,6 +216,6 @@ export async function renderOgImage({ title, collection, pubDate }: OgImageInput
 		)
 	);
 
-	const svg = await satori(tree as any, { width: 1200, height: 630, fonts });
+	const svg = await satori(tree as any, { width: 1200, height: 630, fonts, loadAdditionalAsset });
 	return sharp(Buffer.from(svg)).png().toBuffer();
 }
