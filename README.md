@@ -157,6 +157,8 @@ streamの記事はfrontmatterに `format: dialogue` を書くと、`@speaker: ` 
 
 記事ごとのOG画像（SNSシェア時のサムネイル）はビルド時に自動生成されます（`/og/<コレクション>/<id>.png`、実装は `src/lib/og-image.ts` + `src/pages/og/`）。frontmatterで `heroImage` を指定した記事はそちらが優先され、記事以外のページはサイト共通の `og-default.png` を使います。
 
+タイトルの絵文字は [Twemoji](https://github.com/jdecked/twemoji)（CC-BY 4.0）の絵で描いています（詳細は `src/assets/og-fonts/README.md`）。
+
 ### Xシェアボタン
 
 記事ヘッダーのタグ行右端に「シェア」ボタンが表示され、押すとタイトル・記事URL・`#mckslog` が入ったXの投稿画面が開きます（Web Intentへの静的リンク方式でAPIキー・JavaScriptとも不要。実装は `src/components/ShareOnX.astro`）。
