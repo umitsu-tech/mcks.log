@@ -1,6 +1,6 @@
 ---
 title: "【re:Invent 2026】🦆 in Athena 早速触ってみた！"
-description: "昨日の記事はこちらから！"
+description: "re:Invent 2026 で発表された Amazon Athena powered by DuckDB を、東京リージョンでこれまでのエンジンと TPC-H で比べてみました。"
 pubDate: 2026-12-02
 updatedDate: 2026-12-03
 tags: ['AWS', 'Athena', 'DuckDB', 'SQL', 'reinvent2026']
