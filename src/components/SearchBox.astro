@@ -16,6 +16,7 @@
 </div>
 <div id="search-results" hidden>
 	<p id="search-status" class="search-status" role="status"></p>
+	<pre id="search-sql" class="search-sql" hidden></pre>
 	<ul id="search-list" class="search-list"></ul>
 </div>
 
@@ -24,6 +25,31 @@
 	const resultsBox = document.getElementById('search-results')!;
 	const list = document.getElementById('search-list')!;
 	const status = document.getElementById('search-status')!;
+	const sqlBox = document.getElementById('search-sql')!;
+	// ?lang=en のときだけ表示を英語にし、流したSQLと時間を出す（実演用、issue #57）
+	const en = new URLSearchParams(location.search).get('lang') === 'en';
+	const t = en
+		? {
+				placeholder: 'Search posts (full-text, DuckDB-Wasm in your browser)',
+				searching: 'Searching…',
+				loading: 'Loading DuckDB-Wasm from jsDelivr… (first time only)',
+				count: (n: number, ms: number) =>
+					`${n} results (newest first) · query ${ms.toFixed(1)} ms in DuckDB-Wasm`,
+				none: (ms: number) => `No results · query ${ms.toFixed(1)} ms in DuckDB-Wasm`,
+				failed: 'Failed to load the search engine (reloading may help)',
+			}
+		: {
+				placeholder: '',
+				searching: '検索中…',
+				loading: '検索エンジンを読み込んでいます…（初回だけ少し時間がかかります）',
+				count: (n: number, _ms: number) => `${n}件（新しい順）`,
+				none: (_ms: number) => '見つかりませんでした',
+				failed: '検索エンジンの読み込みに失敗しました（再読み込みで直ることがあります）',
+			};
+	if (en) {
+		input.placeholder = t.placeholder;
+		input.setAttribute('aria-label', 'Search posts');
+	}
 	// 検索中に隠す既存の一覧とページ送り
 	const toHide = [...document.querySelectorAll('.post-list, .pagination')] as HTMLElement[];
 
@@ -50,18 +76,20 @@
 			return;
 		}
 		const mySeq = ++seq;
-		status.textContent = engineReady
-			? '検索中…'
-			: '検索エンジンを読み込んでいます…（初回だけ少し時間がかかります）';
+		status.textContent = engineReady ? t.searching : t.loading;
 		resultsBox.hidden = false;
 		for (const el of toHide) el.style.display = 'none';
 		try {
-			const { search, toWords, toFragments, makeSnippet } = await load();
-			const hits = await search(query);
+			const { searchWithInfo, toWords, toFragments, makeSnippet } = await load();
+			const { hits, sql, ms } = await searchWithInfo(query);
 			engineReady = true;
 			if (mySeq !== seq) return; // 入力が進んでいたら古い結果は捨てる
 			const words = toWords(query);
-			status.textContent = hits.length > 0 ? `${hits.length}件（新しい順）` : '見つかりませんでした';
+			status.textContent = hits.length > 0 ? t.count(hits.length, ms) : t.none(ms);
+			if (en) {
+				sqlBox.textContent = sql;
+				sqlBox.hidden = false;
+			}
 			list.textContent = '';
 			// Fragment配列を、ヒット部分だけ<mark>にしたDOMとして組み立てる
 			const renderFragments = (parent: HTMLElement, fragments: { text: string; hit: boolean }[]) => {
@@ -99,7 +127,7 @@
 				list.append(li);
 			}
 		} catch (err) {
-			if (mySeq === seq) status.textContent = '検索エンジンの読み込みに失敗しました（再読み込みで直ることがあります）';
+			if (mySeq === seq) status.textContent = t.failed;
 			console.error(err);
 		}
 	}
@@ -127,5 +155,18 @@
 	}
 	#search-input::placeholder {
 		color: var(--muted);
+	}
+	.search-sql {
+		margin: 0 0 1em;
+		padding: 0.7em 0.9em;
+		font-family: var(--font-mono);
+		font-size: 0.78em;
+		line-height: 1.5;
+		white-space: pre-wrap;
+		word-break: break-all;
+		color: var(--ink);
+		background: var(--bg-subtle);
+		border: 1px solid var(--line);
+		border-radius: 8px;
 	}
 </style>
