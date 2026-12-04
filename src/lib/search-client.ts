@@ -115,7 +115,7 @@ export async function searchWithInfo(query: string): Promise<SearchInfo> {
 	}
 }
 
-// 表示用に、? を順にパラメーターの文字列リテラルへ置き換え、行頭のタブを除く
+// 表示用に、? を順にパラメーターの文字列リテラルへ置き換え、行頭のタブを除き、OR と AND の前で改行する
 function inlineParams(sql: string, params: string[]): string {
 	let i = 0;
 	return sql
@@ -123,6 +123,8 @@ function inlineParams(sql: string, params: string[]): string {
 		.split('\n')
 		.map((line) => line.replace(/^\t+/, ''))
 		.join('\n')
+		.replace(/ OR /g, '\n   OR ')
+		.replace(/\) AND \(/g, ')\n  AND (')
 		.trim();
 }
 
