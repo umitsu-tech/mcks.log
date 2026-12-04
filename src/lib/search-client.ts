@@ -68,8 +68,19 @@ export function toWords(query: string): string[] {
 }
 
 export async function search(query: string): Promise<SearchHit[]> {
+	return (await searchWithInfo(query)).hits;
+}
+
+// 実演用（?lang=en、issue #57）に、流したSQL（パラメーターを埋めた形）とクエリの時間も返す
+export interface SearchInfo {
+	hits: SearchHit[];
+	sql: string;
+	ms: number;
+}
+
+export async function searchWithInfo(query: string): Promise<SearchInfo> {
 	const words = toWords(query);
-	if (words.length === 0) return [];
+	if (words.length === 0) return { hits: [], sql: '', ms: 0 };
 
 	const conn = await initConnection();
 	const indexUrl = new URL('/search-index.parquet', location.href).href;
@@ -88,17 +99,31 @@ export async function search(query: string): Promise<SearchHit[]> {
 	`;
 	const stmt = await conn.prepare(sql);
 	try {
+		const started = performance.now();
 		const result = await stmt.query(...params);
-		return result.toArray().map((row: any) => ({
+		const ms = performance.now() - started;
+		const hits = result.toArray().map((row: any) => ({
 			slug: String(row.slug),
 			collection: String(row.collection),
 			title: String(row.title),
 			pubDate: String(row.pubDate),
 			body: String(row.body),
 		}));
+		return { hits, sql: inlineParams(sql, params), ms };
 	} finally {
 		await stmt.close();
 	}
+}
+
+// 表示用に、? を順にパラメーターの文字列リテラルへ置き換え、行頭のタブを除く
+function inlineParams(sql: string, params: string[]): string {
+	let i = 0;
+	return sql
+		.replace(/\?/g, () => `'${String(params[i++]).replace(/'/g, "''")}'`)
+		.split('\n')
+		.map((line) => line.replace(/^\t+/, ''))
+		.join('\n')
+		.trim();
 }
 
 // テキストを検索語のマッチ／非マッチの断片に分割する（タイトルのハイライト用）。
