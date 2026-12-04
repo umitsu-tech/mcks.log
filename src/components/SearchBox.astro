@@ -16,6 +16,10 @@
 </div>
 <div id="search-results" hidden>
 	<p id="search-status" class="search-status" role="status"></p>
+	<p id="search-howto" class="search-howto" hidden>
+		No search server. Your browser loads DuckDB-Wasm and runs the SQL below directly on one
+		Parquet file of all posts, generated at build time. (The posts are written in Japanese.)
+	</p>
 	<pre id="search-sql" class="search-sql" hidden></pre>
 	<ul id="search-list" class="search-list"></ul>
 </div>
@@ -26,6 +30,7 @@
 	const list = document.getElementById('search-list')!;
 	const status = document.getElementById('search-status')!;
 	const sqlBox = document.getElementById('search-sql')!;
+	const howto = document.getElementById('search-howto')!;
 	// ?lang=en のときだけ表示を英語にし、流したSQLと時間を出す（実演用、issue #57）
 	const en = new URLSearchParams(location.search).get('lang') === 'en';
 	const t = en
@@ -89,6 +94,7 @@
 			if (en) {
 				sqlBox.textContent = sql;
 				sqlBox.hidden = false;
+				howto.hidden = false;
 			}
 			list.textContent = '';
 			// Fragment配列を、ヒット部分だけ<mark>にしたDOMとして組み立てる
@@ -155,6 +161,12 @@
 	}
 	#search-input::placeholder {
 		color: var(--muted);
+	}
+	.search-howto {
+		margin: 0 0 0.6em;
+		font-size: 0.85em;
+		line-height: 1.6;
+		color: var(--ink);
 	}
 	.search-sql {
 		margin: 0 0 1em;
