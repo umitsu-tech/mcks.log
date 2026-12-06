@@ -141,5 +141,7 @@
 	"claude-code-ship-command-trial": "claude-code-ship-command-trial",
 	"reinvent-2026-goals": "reinvent-2026-goals",
 	"reinvent-bee-local-agent": "reinvent-bee-local-agent",
-	"athena-duckdb-preview": "athena-duckdb-preview"
+	"athena-duckdb-preview": "athena-duckdb-preview",
+	"aws-ops-agent-finops": "aws-ops-agent-finops",
+	"duckdb-intro": "duckdb-intro"
 }
