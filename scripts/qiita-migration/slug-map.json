@@ -143,5 +143,6 @@
 	"reinvent-bee-local-agent": "reinvent-bee-local-agent",
 	"athena-duckdb-preview": "athena-duckdb-preview",
 	"aws-ops-agent-finops": "aws-ops-agent-finops",
-	"duckdb-intro": "duckdb-intro"
+	"duckdb-intro": "duckdb-intro",
+	"aws-context-sso-iam-role": "aws-context-sso-iam-role"
 }
