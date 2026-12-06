@@ -57,7 +57,7 @@ https://duckdb.org/
 
 ### サーバー不要の手軽さ
 
-DuckDB には、インストールや保守が要るサーバーのソフトウェアがありません。公式の「Why DuckDB」では、呼び出す側のプロセスに組み込まれて動く、と説明されています。
+DuckDB には、インストールや保守が必要となるサーバーのソフトウェアがありません。公式の「Why DuckDB」では、呼び出す側のプロセスに組み込まれて動く、と説明されています。
 
 https://duckdb.org/why_duckdb
 
@@ -110,7 +110,7 @@ CREATE SECRET (TYPE s3, PROVIDER credential_chain);
 SELECT * FROM 's3://<バケット名>/sales.parquet';
 ```
 
-https://duckdb.org/docs/stable/guides/network_cloud_storage/s3_import
+https://duckdb.org/docs/2.0/guides/network_cloud_storage/s3_import
 
 環境変数に出した認証情報は15分で切れて、自動では更新されません。切れたら2行目をもう一度流します。
 
@@ -140,7 +140,7 @@ EXPLAIN SELECT sum(quantity * price) FROM 'sales.parquet';
 ╰───────────────────────────────╯
 ```
 
-https://duckdb.org/docs/stable/data/parquet/overview
+https://duckdb.org/docs/2.0/data/parquet/overview
 
 記事検索のケースでは、要る列だけを読めるおかげで、記事が増えても設計を変えずに済みそうだと考えました。
 
@@ -148,7 +148,7 @@ https://duckdb.org/docs/stable/data/parquet/overview
 
 DuckDB は、CLI のほかに Python や Node.js のライブラリとしても動きます。ブラウザでは DuckDB Wasm として動きます。
 
-https://duckdb.org/docs/stable/clients/wasm/overview
+https://duckdb.org/docs/2.0/clients/wasm/overview
 
 どこで動かしても、SQL は同じです。先ほどの CSV を Python から集計してみます。
 
@@ -167,7 +167,7 @@ duckdb.sql("SELECT sum(quantity * price) AS total FROM 'sales.csv'").show()
 └────────┘
 ```
 
-https://duckdb.org/docs/stable/clients/python/overview
+https://duckdb.org/docs/2.0/clients/python/overview
 
 Lambda・記事検索・MCP のケースは、どれも組み込んで使えることを生かした使い方です。
 
@@ -197,7 +197,7 @@ FROM から書き始めたり、`EXCLUDE` で要らない列だけを外した�
 FROM 'sales.csv' SELECT * EXCLUDE (date, price);
 ```
 
-https://duckdb.org/docs/stable/sql/dialect/friendly_sql
+https://duckdb.org/docs/2.0/sql/dialect/friendly_sql
 
 記事検索のケースでは、検索の処理を SQL で書けることが、DuckDB を選んだ理由の1つでした。並べ替えやタグでの絞り込みも、SQL に1行足すだけで書けます。
 
@@ -209,7 +209,7 @@ DuckDB は集計や分析が得意な分、合わない使い方もありそう�
 
 また、組み込みで動かすときは、1つのデータベースファイルに書き込めるのは1つのプロセスだけと説明されています。複数のプロセスから書き込みたいときは、DuckDB 2.0 の Quack というクライアント・サーバーの仕組みを使う形になるようです。
 
-https://duckdb.org/docs/stable/connect/concurrency
+https://duckdb.org/docs/2.0/connect/concurrency
 
 ## re:Invent 2026 で何が変わるのか
 
