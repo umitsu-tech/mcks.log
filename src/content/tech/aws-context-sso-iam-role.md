@@ -12,7 +12,7 @@ qiitaStats:
   fetchedAt: 2026-12-06
 ---
 
-**（時間がない人向けまとめ）IAM Identity Center（SSO）が legacy の設定のまま許可セットから呼ぶとテーブルを読む質問は止まり、IAM ロールから呼ぶと読めました。エラーとドキュメントによると、原因は AWS Context が legacy の設定の trusted identity propagation（サインインした人の身元を、データを読むところまで引き継ぐ仕組み）に、Lake Formation では対応していないことです。**
+**（時間がない人向けまとめ）IAM Identity Center（SSO）が legacy の設定のまま許可セットから呼ぶとテーブルを読む質問は止まり、IAM ロールから呼ぶと読めました。原因は、AWS Context が Lake Formation のテーブルを読むときに、legacy の設定の trusted identity propagation（サインインした人の身元を、データを読むところまで引き継ぐ仕組み）に対応していないことです。**
 
 ## はじめに
 
