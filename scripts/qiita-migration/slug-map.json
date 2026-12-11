@@ -145,5 +145,10 @@
 	"aws-ops-agent-finops": "aws-ops-agent-finops",
 	"duckdb-intro": "duckdb-intro",
 	"aws-context-sso-iam-role": "aws-context-sso-iam-role",
-	"strands-box-local-sandbox": "strands-box-local-sandbox"
+	"strands-box-local-sandbox": "strands-box-local-sandbox",
+	"claude-routine-tech-news": "claude-routine-tech-news",
+	"duckdb-aws-everywhere": "duckdb-aws-everywhere",
+	"meta-muse-inventory": "meta-muse-inventory",
+	"agentcore-handson-env-code-server": "agentcore-handson-env-code-server",
+	"parsec-windows-home-from-mac": "parsec-windows-home-from-mac"
 }
