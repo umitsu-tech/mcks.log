@@ -54,7 +54,9 @@ npm run build
 
 ## 現在の状況
 
-最終更新: 2026-12-15（アドカレ 9 日目の Lean の記事と 14 日目の計算量の記事を tech へ個別移植）
+最終更新: 2026-12-16（アドカレ 12 日目の AMI の記事を tech へ個別移植）
+
+- 直近の動き（2026-12-16）: **アドカレ「質より量 2026」12 日目「【EC2】ハンズオンのための AMI なるべく楽にいじりたい」を tech へ個別移植**（`--only agentcore-handson-env-ami --pub-date 2026-12-16`、`publishedAt` 2026-12-16T14:28:20Z = JST 23:28、slug-map に追加。画像 1 枚（図）は記事の作成時から images.ryu-ki-learn.com にあるので転送なし、views:9。JST 23 時台に実行したので importedDate / fetchedAt は UTC でも JST と同じ 2026-12-16 になり、手直しは不要。Qiita の updated_at が本公開日と同じ日なので updatedDate は付かない。題名は Qiita で替えた版。タグの「ハンズオン」は tag-map の drop で落ちた。description は自動生成のまま（はじめにの最初の段落で、文として自然）。シリーズの前の記事（構成検討編・code-server 編）へのリンクは、これまでの移植と同じく Qiita の URL のまま。本文と題名は Qiita API の版と一致を確認。ビルド時のリンクカードの OG の取得の失敗は無し）。あわせて、Qiita で 12/16 に 11 日目の code-server の記事（agentcore-handson-env-code-server）の「AMI への焼き込み」の節へ足した 12 日目へのリンクを、mcks.log の版にも反映した（本文だけ。URL は Qiita のまま。frontmatter は触らない）
 
 - 直近の動き（2026-12-15）: **アドカレ「質より量 2026」9 日目と 14 日目の 2 本を tech へ個別移植**。9 日目「【Lean】Lean 4 ってどんなもん？手元で 1+1=2 を証明してみた」（`--only lean4-first-proofs --pub-date 2026-12-13`、`publishedAt` 2026-12-13T09:41:14Z = JST 18:41、画像 7 枚、views:829）/ 14 日目「【計算量】学生時代ちんぷんかんぷんだった計算量を AI と手を動かして理解し直してみた」（`--only ai-complexity-intro --pub-date 2026-12-15`、`publishedAt` 2026-12-14T17:11:25Z = JST 12/15 02:11、画像 3 枚、views:202）。2 本とも slug-map に追加し、画像は記事の作成時から images.ryu-ki-learn.com にあるので転送なし。JST 8 時台に実行したので importedDate / fetchedAt は UTC の 2026-12-14 になり、JST の 2026-12-15 に手で直した。Qiita の updated_at が本公開日と同じ日なので、2 本とも updatedDate は付かない。description は 2 本とも自動生成のまま（はじめにの最初の段落で、文として自然）。タグは Qiita 側の表記（lean / lean4 など）のまま。本文と題名は Qiita API の版と一致を確認。2 本とも、ビルド時のリンクカードの OG の取得の失敗は無し
 

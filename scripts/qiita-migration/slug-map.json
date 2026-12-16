@@ -152,5 +152,6 @@
 	"agentcore-handson-env-code-server": "agentcore-handson-env-code-server",
 	"parsec-windows-home-from-mac": "parsec-windows-home-from-mac",
 	"lean4-first-proofs": "lean4-first-proofs",
-	"ai-complexity-intro": "ai-complexity-intro"
+	"ai-complexity-intro": "ai-complexity-intro",
+	"agentcore-handson-env-ami": "agentcore-handson-env-ami"
 }
