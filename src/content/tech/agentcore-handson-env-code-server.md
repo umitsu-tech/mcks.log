@@ -215,6 +215,10 @@ AMI にしたのは、当日は EC2 を起動するだけで使える状態に�
 
 https://github.com/umitsu-tech/agentcore-handson-env/blob/main/scripts/build-ami.sh
 
+AMI を作るスクリプトの流れと、作るときにハマったところは、別の記事にまとめました。
+
+https://qiita.com/ryu-ki/items/2a530a209190a636e91d
+
 ### 受講者ごとの値の差し込み
 
 AMI から起動した EC2 は、全員同じ中身です。受講者ごとに違うのは次の3つで、AMI にはプレースホルダーを書いておき、起動時の user_data で置き換えています。
