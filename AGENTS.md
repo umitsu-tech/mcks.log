@@ -54,7 +54,9 @@ npm run build
 
 ## 現在の状況
 
-最終更新: 2026-12-16（アドカレ 12 日目の AMI の記事を tech へ個別移植）
+最終更新: 2026-12-22（アドカレ 15 日目の AWS Emulator の記事を tech へ個別移植）
+
+- 直近の動き（2026-12-22）: **アドカレ「質より量 2026」15 日目「【AWS Emulator】Docker で立てた AWS Emulator を DynamoDB で使ってみた」を tech へ個別移植**（`--only aws-emulator-trial --pub-date 2026-12-22`、`publishedAt` 2026-12-22T14:28:29Z = JST 23:28、slug-map に追加。画像 6 枚は記事の作成時から images.ryu-ki-learn.com にあるので転送なし、views:28。JST 23 時台に実行したので importedDate / fetchedAt は UTC でも JST と同じ 2026-12-22 になり、手直しは不要。題名は Qiita で替えた版。Qiita の updated_at が本公開日と同じ日なので updatedDate は付かない。description は自動生成のまま（はじめにの最初の段落で、文として自然）。本文と題名は Qiita API の版と一致を確認）
 
 - 直近の動き（2026-12-16）: **アドカレ「質より量 2026」12 日目「【EC2】ハンズオンのための AMI なるべく楽にいじりたい」を tech へ個別移植**（`--only agentcore-handson-env-ami --pub-date 2026-12-16`、`publishedAt` 2026-12-16T14:28:20Z = JST 23:28、slug-map に追加。画像 1 枚（図）は記事の作成時から images.ryu-ki-learn.com にあるので転送なし、views:9。JST 23 時台に実行したので importedDate / fetchedAt は UTC でも JST と同じ 2026-12-16 になり、手直しは不要。Qiita の updated_at が本公開日と同じ日なので updatedDate は付かない。題名は Qiita で替えた版。タグの「ハンズオン」は tag-map の drop で落ちた。description は自動生成のまま（はじめにの最初の段落で、文として自然）。シリーズの前の記事（構成検討編・code-server 編）へのリンクは、これまでの移植と同じく Qiita の URL のまま。本文と題名は Qiita API の版と一致を確認。ビルド時のリンクカードの OG の取得の失敗は無し）。あわせて、Qiita で 12/16 に 11 日目の code-server の記事（agentcore-handson-env-code-server）の「AMI への焼き込み」の節へ足した 12 日目へのリンクを、mcks.log の版にも反映した（本文だけ。URL は Qiita のまま。frontmatter は触らない）
 
