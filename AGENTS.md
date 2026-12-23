@@ -54,7 +54,9 @@ npm run build
 
 ## 現在の状況
 
-最終更新: 2026-12-24（アドカレ 16・18・22 日目の記事を tech へ、21・23 日目の記事を stream へ個別移植）
+最終更新: 2026-12-24（アドカレ 16・17・18・22 日目の記事を tech へ、21・23 日目の記事を stream へ個別移植）
+
+- 直近の動き（2026-12-24）: **アドカレ「質より量 2026」17 日目「【Claude】Artifact でマイクが使えるようになったので登壇の練習用ページを作ってみた」を tech へ個別移植**（`--only claude-artifact-microphone --pub-date 2026-12-24`、`publishedAt` 2026-12-23T17:53:05Z = JST 12/24 02:53、slug-map に追加。画像 2 枚（スクショ）は記事の作成時から images.ryu-ki-learn.com にあるので転送なし、views:35。importedDate / fetchedAt は JST の 2026-12-24 に手で直した。description は自動生成のまま。本文と題名は Qiita API の版と一致を確認）
 
 - 直近の動き（2026-12-24）: **アドカレ「質より量 2026」22 日目「【Claude Code】Discord の常駐で作業を並行させたくて調べたら Projects はつなげなかった」を tech へ個別移植**（`--only claude-code-parallel-sessions-decision --pub-date 2026-12-24`、`publishedAt` 2026-12-23T17:19:52Z = JST 12/24 02:19、slug-map に追加。画像 1 枚（図）は記事の作成時から images.ryu-ki-learn.com にあるので転送なし、views:11。importedDate / fetchedAt は JST の 2026-12-24 に手で直した。description は自動生成のまま。本文と題名は Qiita API の版と一致を確認）
 
