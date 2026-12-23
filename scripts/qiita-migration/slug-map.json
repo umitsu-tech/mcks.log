@@ -154,5 +154,6 @@
 	"lean4-first-proofs": "lean4-first-proofs",
 	"ai-complexity-intro": "ai-complexity-intro",
 	"agentcore-handson-env-ami": "agentcore-handson-env-ami",
-	"aws-emulator-trial": "aws-emulator-trial"
+	"aws-emulator-trial": "aws-emulator-trial",
+	"wireshark-traffic-mirroring": "wireshark-traffic-mirroring"
 }

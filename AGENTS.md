@@ -54,7 +54,9 @@ npm run build
 
 ## 現在の状況
 
-最終更新: 2026-12-22（アドカレ 15 日目の AWS Emulator の記事を tech へ個別移植）
+最終更新: 2026-12-24（アドカレ 16 日目の Wireshark の記事を tech へ個別移植）
+
+- 直近の動き（2026-12-24）: **アドカレ「質より量 2026」16 日目「【Wireshark】AWS 上の通信をキャプチャして覗いてみた」を tech へ個別移植**（`--only wireshark-traffic-mirroring --pub-date 2026-12-24`、`publishedAt` 2026-12-23T16:17:33Z = JST 12/24 01:17、slug-map に追加。画像 6 枚は記事の作成時から images.ryu-ki-learn.com にあるので転送なし、views:8。JST 1 時台に実行したので importedDate / fetchedAt は UTC の 2026-12-23 になり、JST の 2026-12-24 に手で直した。description は自動生成のまま。タグの vpc は Qiita 側の表記のまま。本文と題名は Qiita API の版と一致を確認）
 
 - 直近の動き（2026-12-22）: **アドカレ「質より量 2026」15 日目「【AWS Emulator】Docker で立てた AWS Emulator を DynamoDB で使ってみた」を tech へ個別移植**（`--only aws-emulator-trial --pub-date 2026-12-22`、`publishedAt` 2026-12-22T14:28:29Z = JST 23:28、slug-map に追加。画像 6 枚は記事の作成時から images.ryu-ki-learn.com にあるので転送なし、views:28。JST 23 時台に実行したので importedDate / fetchedAt は UTC でも JST と同じ 2026-12-22 になり、手直しは不要。題名は Qiita で替えた版。Qiita の updated_at が本公開日と同じ日なので updatedDate は付かない。description は自動生成のまま（はじめにの最初の段落で、文として自然）。本文と題名は Qiita API の版と一致を確認）
 
