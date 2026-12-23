@@ -54,7 +54,9 @@ npm run build
 
 ## 現在の状況
 
-最終更新: 2026-12-24（アドカレ 16 日目の Wireshark の記事を tech へ個別移植）
+最終更新: 2026-12-24（アドカレ 16 日目の Wireshark の記事と 18 日目の oshi-re の記事を tech へ個別移植）
+
+- 直近の動き（2026-12-24）: **アドカレ「質より量 2026」18 日目「【Claude Code】AI エージェントと同じ台帳を見ながらやりとりしたくてタスク管理ツールを自作した」を tech へ個別移植**（`--only oshi-re-task-inbox --pub-date 2026-12-24`、`publishedAt` 2026-12-23T16:20:47Z = JST 12/24 01:20、slug-map に追加。画像 5 枚は記事の作成時から images.ryu-ki-learn.com にあるので転送なし、views:9。importedDate / fetchedAt は JST の 2026-12-24 に手で直した。題名は Qiita で替えた版。description は自動生成のまま。本文と題名は Qiita API の版と一致を確認）
 
 - 直近の動き（2026-12-24）: **アドカレ「質より量 2026」16 日目「【Wireshark】AWS 上の通信をキャプチャして覗いてみた」を tech へ個別移植**（`--only wireshark-traffic-mirroring --pub-date 2026-12-24`、`publishedAt` 2026-12-23T16:17:33Z = JST 12/24 01:17、slug-map に追加。画像 6 枚は記事の作成時から images.ryu-ki-learn.com にあるので転送なし、views:8。JST 1 時台に実行したので importedDate / fetchedAt は UTC の 2026-12-23 になり、JST の 2026-12-24 に手で直した。description は自動生成のまま。タグの vpc は Qiita 側の表記のまま。本文と題名は Qiita API の版と一致を確認）
 
