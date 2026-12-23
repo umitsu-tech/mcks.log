@@ -54,7 +54,9 @@ npm run build
 
 ## 現在の状況
 
-最終更新: 2026-12-24（アドカレ 16 日目の Wireshark の記事と 18 日目の oshi-re の記事を tech へ個別移植）
+最終更新: 2026-12-24（アドカレ 16・18 日目の記事を tech へ、23 日目のアウトプット振り返りを stream へ個別移植）
+
+- 直近の動き（2026-12-24）: **アドカレ「質より量 2026」23 日目「【アウトプット】2026年のアウトプットを振り返る」を stream へ個別移植**（`--only advent-23-output-review --pub-date 2026-12-24`、`publishedAt` 2026-12-23T16:45:47Z = JST 12/24 01:45、slug-map に追加。元タグに「ポエム」があるので stream。画像 2 枚（グラフ）は記事の作成時から images.ryu-ki-learn.com にあるので転送なし、views:8。importedDate / fetchedAt は JST の 2026-12-24 に手で直した。description は自動生成のまま。本文と題名は Qiita API の版と一致を確認）
 
 - 直近の動き（2026-12-24）: **アドカレ「質より量 2026」18 日目「【Claude Code】AI エージェントと同じ台帳を見ながらやりとりしたくてタスク管理ツールを自作した」を tech へ個別移植**（`--only oshi-re-task-inbox --pub-date 2026-12-24`、`publishedAt` 2026-12-23T16:20:47Z = JST 12/24 01:20、slug-map に追加。画像 5 枚は記事の作成時から images.ryu-ki-learn.com にあるので転送なし、views:9。importedDate / fetchedAt は JST の 2026-12-24 に手で直した。題名は Qiita で替えた版。description は自動生成のまま。本文と題名は Qiita API の版と一致を確認）
 
