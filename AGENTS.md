@@ -54,7 +54,9 @@ npm run build
 
 ## 現在の状況
 
-最終更新: 2026-12-24（アドカレ 16・18 日目の記事を tech へ、21・23 日目の記事を stream へ個別移植）
+最終更新: 2026-12-24（アドカレ 16・18・22 日目の記事を tech へ、21・23 日目の記事を stream へ個別移植）
+
+- 直近の動き（2026-12-24）: **アドカレ「質より量 2026」22 日目「【Claude Code】Discord の常駐で作業を並行させたくて調べたら Projects はつなげなかった」を tech へ個別移植**（`--only claude-code-parallel-sessions-decision --pub-date 2026-12-24`、`publishedAt` 2026-12-23T17:19:52Z = JST 12/24 02:19、slug-map に追加。画像 1 枚（図）は記事の作成時から images.ryu-ki-learn.com にあるので転送なし、views:11。importedDate / fetchedAt は JST の 2026-12-24 に手で直した。description は自動生成のまま。本文と題名は Qiita API の版と一致を確認）
 
 - 直近の動き（2026-12-24）: **アドカレ「質より量 2026」21 日目「【アウトプット】ブログのネタについて改めて整理してみる」を stream へ個別移植**（`--only advent-21-blog-topics --pub-date 2026-12-24`、`publishedAt` 2026-12-23T16:59:06Z = JST 12/24 01:59、slug-map に追加。元タグに「ポエム」があるので stream。画像なし、views:15。importedDate / fetchedAt は JST の 2026-12-24 に手で直した。description は自動生成のまま。本文と題名は Qiita API の版と一致を確認）
 
