@@ -54,7 +54,9 @@ npm run build
 
 ## 現在の状況
 
-最終更新: 2026-12-24（アドカレ 16・18 日目の記事を tech へ、23 日目のアウトプット振り返りを stream へ個別移植）
+最終更新: 2026-12-24（アドカレ 16・18 日目の記事を tech へ、21・23 日目の記事を stream へ個別移植）
+
+- 直近の動き（2026-12-24）: **アドカレ「質より量 2026」21 日目「【アウトプット】ブログのネタについて改めて整理してみる」を stream へ個別移植**（`--only advent-21-blog-topics --pub-date 2026-12-24`、`publishedAt` 2026-12-23T16:59:06Z = JST 12/24 01:59、slug-map に追加。元タグに「ポエム」があるので stream。画像なし、views:15。importedDate / fetchedAt は JST の 2026-12-24 に手で直した。description は自動生成のまま。本文と題名は Qiita API の版と一致を確認）
 
 - 直近の動き（2026-12-24）: **アドカレ「質より量 2026」23 日目「【アウトプット】2026年のアウトプットを振り返る」を stream へ個別移植**（`--only advent-23-output-review --pub-date 2026-12-24`、`publishedAt` 2026-12-23T16:45:47Z = JST 12/24 01:45、slug-map に追加。元タグに「ポエム」があるので stream。画像 2 枚（グラフ）は記事の作成時から images.ryu-ki-learn.com にあるので転送なし、views:8。importedDate / fetchedAt は JST の 2026-12-24 に手で直した。description は自動生成のまま。本文と題名は Qiita API の版と一致を確認）
 
