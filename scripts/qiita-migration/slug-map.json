@@ -155,5 +155,6 @@
 	"ai-complexity-intro": "ai-complexity-intro",
 	"agentcore-handson-env-ami": "agentcore-handson-env-ami",
 	"aws-emulator-trial": "aws-emulator-trial",
-	"wireshark-traffic-mirroring": "wireshark-traffic-mirroring"
+	"wireshark-traffic-mirroring": "wireshark-traffic-mirroring",
+	"oshi-re-task-inbox": "oshi-re-task-inbox"
 }
