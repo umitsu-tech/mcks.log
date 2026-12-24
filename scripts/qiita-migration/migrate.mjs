@@ -8,7 +8,7 @@
 //
 // 変換内容:
 //   - frontmatter: pubDate=Qiita初出日(created_at)。限定共有→本公開の記事はcreated_atが
-//     限定公開日になるため、--pub-date で本公開日を上書きする（issue #35）/ importedDate=実行日 /
+//     限定公開日になるため、--pub-date で本公開日を上書きする（issue #35）/ importedDate=実行日（JST）/
 //     qiitaStats{views,likes,stocks,fetchedAt}（内部保持のみ）/ タグ変換表適用
 //   - コレクション振り分け: 元タグに「ポエム」あり → stream、なし → tech
 //   - 画像: qiita-image-store の画像をDL → s3://ryu-ki-learn-blog-assets/<slug>/ へアップ →
@@ -116,16 +116,28 @@ function convertTags(tags) {
 	return out;
 }
 
-// 本文の最初の「地の文」段落からdescriptionを生成する
+// 「はじめに」の節の最初の「地の文」段落からdescriptionを生成する。
+// 冒頭にはアドカレの注記や太字のまとめが入ることがあるので、本文の先頭からは探さない。
+// 「はじめに」が無い（または地の文が無い）記事だけ、本文の先頭から探す
 function makeDescription(body) {
-	for (const block of body.split(/\n\s*\n/)) {
-		const line = block.trim().split('\n')[0]?.trim() ?? '';
-		if (!line) continue;
-		if (/^(#|!\[|```|:::|\||>|<|-|\*|[0-9]+\.)/.test(line)) continue;
-		if (/^https?:\/\/\S+$/.test(line)) continue;
+	// 中に空行や # 始まりの行がありうるので、段落に分ける前にコードブロックと注記を丸ごと落とす
+	const text = body
+		.replace(/^(`{3,}|~{3,}).*\n[\s\S]*?^\1[ \t]*$/gm, '')
+		.replace(/^:::note.*\n[\s\S]*?^:::[ \t]*$/gm, '');
+	const intro = text.match(/^#{1,6}[ \t]+はじめに[ \t]*$/m);
+	return (intro && firstProse(text.slice(intro.index + intro[0].length))) || firstProse(text);
+}
+
+// 最初の「地の文」段落をプレーンテキストで返す（無ければ空文字）
+function firstProse(text) {
+	// 見出しのすぐ下に空行なしで本文が続く記事があるので、見出しは段落の区切りとして扱う
+	for (const block of text.replace(/^#{1,6}[ \t].*$/gm, '\n').split(/\n\s*\n/)) {
+		const lines = block.trim().split('\n');
+		// 段落のすぐ下に続く箇条書きや表はつなげない
+		const end = lines.findIndex((l) => isNotProse(l.trim()));
 		// インライン記法を落としてプレーンテキスト化
-		const plain = block
-			.replace(/\n/g, '')
+		const plain = (end < 0 ? lines : lines.slice(0, end))
+			.join('')
 			.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
 			.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
 			.replace(/[`*_]/g, '')
@@ -134,6 +146,12 @@ function makeDescription(body) {
 		return plain.length > 90 ? plain.slice(0, 90) + '…' : plain;
 	}
 	return '';
+}
+
+// 画像・表・引用・HTML・区切り線・箇条書き・URLだけの行か。
+// 箇条書きは記号の後の空白まで見る（** で始まる太字の行を箇条書きと間違えないため）
+function isNotProse(line) {
+	return /^(!\[|:::|\||>|<|---|[-*+]\s|[0-9]+\.\s)/.test(line) || /^https?:\/\/\S+$/.test(line);
 }
 
 // ISO日時（+09:00）からYYYY-MM-DDを取り出す
@@ -206,7 +224,8 @@ function buildFrontmatter(fm) {
 }
 
 const token = qiitaToken();
-const today = new Date().toISOString().slice(0, 10);
+// 移植日は日本の日付にする（UTCだとJSTの0〜9時の実行で前日になる）。sv-SEはYYYY-MM-DD形式
+const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
 const files = fs
 	.readdirSync(QIITA_DIR)
 	.filter((f) => f.endsWith('.md'))
