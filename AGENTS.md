@@ -55,8 +55,9 @@ npm run build
 
 ## 現在の状況
 
-最終更新: 2026-12-25（アドカレ 25 日目の記事を stream へ個別移植。「質より量 2026」の 25 日分がそろった）
+最終更新: 2026-12-25（形式手法の記事を tech へ、アドカレ 25 日目の記事を stream へ個別移植）
 
+- 直近の動き（2026-12-25）: **「【形式手法】インフラ運用で人の判定をどこまで減らせるのか考えてみる」を tech へ個別移植**（`--only formal-methods-for-infra --pub-date 2026-12-25`、`publishedAt` 2026-12-24T16:28:02Z = JST 12/25 1:28、slug-map に追加。画像 2 枚は記事の作成時から images.ryu-ki-learn.com にあるので転送なし、views:16。importedDate と fetchedAt は UTC で前の日になったので 12-25 に直した。本文は公開版と一致を確認）
 - 直近の動き（2026-12-25）: **アドカレ「質より量 2026」25 日目「【アウトプット】質より量とは思うが1人アドベントカレンダーはやりすぎやったわ」を stream へ個別移植**（`--only advent-25-solo-calendar --pub-date 2026-12-25`、`publishedAt` 2026-12-24T15:38:59Z = JST 12/25 0:38、slug-map に追加。元タグに「ポエム」があるので stream。画像なし、views:10。importedDate と fetchedAt は UTC で前の日になったので 12-25 に直した。本文は公開版と一致を確認）
 - 直近の動き（2026-12-24）: **アドカレ「質より量 2026」24 日目「【アウトプット】まだ AI よりぬくもりのある文章を書ける気がしている 2026」を stream へ個別移植**（`--only advent-24-warm-writing --pub-date 2026-12-24`、`publishedAt` 2026-12-24T13:12:16Z = JST 22:12、slug-map に追加。元タグに「ポエム」があるので stream。画像 8 枚は記事の作成時から images.ryu-ki-learn.com にあるので転送なし、views:15。description は自動生成のまま。本文は公開版と一致を確認）。あわせて 23 日目の記事に、12/24 16:47 に Qiita で直した読点 3 か所を反映
 

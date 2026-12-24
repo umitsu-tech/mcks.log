@@ -162,5 +162,6 @@
 	"claude-code-parallel-sessions-decision": "claude-code-parallel-sessions-decision",
 	"claude-artifact-microphone": "claude-artifact-microphone",
 	"advent-24-warm-writing": "advent-24-warm-writing",
-	"advent-25-solo-calendar": "advent-25-solo-calendar"
+	"advent-25-solo-calendar": "advent-25-solo-calendar",
+	"formal-methods-for-infra": "formal-methods-for-infra"
 }
