@@ -22,6 +22,8 @@ type Props = (
 	postId?: string;
 	// render(post) が返す見出し一覧。渡すと広い画面でサイド目次を表示する
 	headings?: MarkdownHeading[];
+	// 読了時間の目安（分）。スライドのように渡さないページでは表示しない
+	minutesToRead?: number;
 };
 
 const {
@@ -34,6 +36,7 @@ const {
 	collection,
 	postId,
 	headings = [],
+	minutesToRead,
 } = Astro.props;
 // heroImageがあればそれを優先し、なければビルド時に自動生成した記事別OG画像を使う
 const ogImage =
@@ -55,8 +58,9 @@ const hasToc = tocHeadings.length > 0;
 			}
 			.meta {
 				display: flex;
+				flex-wrap: wrap;
 				align-items: baseline;
-				gap: 0.9em;
+				gap: 0.2em 0.9em;
 				font-family: var(--font-mono);
 				font-size: 0.82em;
 				color: var(--muted);
@@ -167,6 +171,7 @@ const hasToc = tocHeadings.length > 0;
 								</span>
 							)
 						}
+						{minutesToRead && <span>約{minutesToRead}分で読めます</span>}
 					</div>
 					<h1>{title}</h1>
 					{/* タグが無い記事でもシェアボタンだけ右端に出すため、行自体は常に描画する */}
