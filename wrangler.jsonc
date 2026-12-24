@@ -3,9 +3,17 @@
 	// デプロイ: npx astro build && npx wrangler deploy
 	"name": "mcks-log",
 	"compatibility_date": "2026-07-04",
+	// アセットに一致しないリクエストだけがWorkerに届く（いいねAPI。issue #37）
+	"main": "./worker/index.mjs",
 	"assets": {
-		"directory": "./dist"
+		"directory": "./dist",
+		"binding": "ASSETS"
 	},
+	// いいね数の保存先。テーブル定義は migrations/ にあり、本番への適用は手動
+	// （npx wrangler d1 migrations apply mcks-log-likes --remote）
+	"d1_databases": [
+		{ "binding": "DB", "database_name": "mcks-log-likes" }
+	],
 	// カスタムドメイン。同一アカウントのActiveゾーンなら deploy 時に
 	// DNSレコード(CNAME)と証明書が自動作成される
 	"routes": [

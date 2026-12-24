@@ -11,6 +11,7 @@
 | フレームワーク | [Astro](https://astro.build/) 7（静的出力、アダプター不使用） |
 | ホスティング | Cloudflare Workers（static assets） |
 | CI/CD | Workers Builds（mainへのpushで自動ビルド・デプロイ） |
+| いいね数 | Cloudflare D1（`mcks-log-likes`） |
 | 記事画像 | 外部CDN（images.ryu-ki-learn.com）を参照。リポジトリには置かない |
 | アクセス解析 | Cloudflare Web Analytics（`BaseHead.astro` のビーコン、閲覧はCloudflareダッシュボード） |
 
@@ -163,6 +164,18 @@ streamの記事はfrontmatterに `format: dialogue` を書くと、`@speaker: ` 
 
 記事ヘッダーのタグ行右端に「シェア」ボタンが表示され、押すとタイトル・記事URL・`#mckslog` が入ったXの投稿画面が開きます（Web Intentへの静的リンク方式でAPIキー・JavaScriptとも不要。実装は `src/components/ShareOnX.astro`）。
 
+### いいねボタン
+
+記事の本文末尾に表示されます。1人1回・取り消し可で、押したかどうかはブラウザのlocalStorageに記憶します（サーバーは押した人を識別しません）。数は配信Workerの `/api/likes/<コレクション>/<id>`（`worker/index.mjs`）がD1に保存します。APIに届かないときはボタン自体が表示されないため、`npm run dev` と `npm run preview` では出ません。動作確認はビルド後にwranglerで行います（ローカルのD1が使われ、本番の数には影響しません）。
+
+```bash
+npm run build
+npx wrangler d1 migrations apply mcks-log-likes --local   # 初回だけ
+npx wrangler dev
+```
+
+`migrations/` にファイルを足したときは、本番への適用（`--local` を `--remote` に変えて実行）を手動で行います。デプロイでは適用されません。
+
 ## ディレクトリ
 
 ```text
@@ -182,6 +195,8 @@ streamの記事はfrontmatterに `format: dialogue` を書くと、`@speaker: ` 
 │   ├── layouts/             記事ページのレイアウト
 │   ├── pages/               ルーティング（各コレクションの一覧・詳細・RSS）
 │   └── styles/global.css    テーマ（CSS変数・ダークモード・リンクカード）
+├── migrations/              D1のテーブル定義
+├── worker/index.mjs         いいねAPI（アセットに一致しないリクエストだけが届く）
 ├── astro.config.mjs         Astro設定（remarkプラグイン含む）
 └── wrangler.jsonc           Cloudflare Workers の設定（カスタムドメイン等）
 ```
