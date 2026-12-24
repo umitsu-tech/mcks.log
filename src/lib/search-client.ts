@@ -4,10 +4,10 @@
 // 超えるためセルフホストできず、公式配布のjsDelivr CDNからロードする。
 // 検索インデックス（記事データ）は自サイト配信のまま。
 // ビルド時に生成された /search-index.parquet を初期化時に丸ごと取得してエンジンに
-// 登録し（約600KB）、以降のクエリはネットワークを使わずSQLで検索する（issue #26）。
+// 登録し（2026-12時点で約930KB）、以降のクエリはネットワークを使わずSQLで検索する（issue #26）。
 //
 // 初回ロードが重い（wasmのDL+コンパイルで数秒）ため、SearchBox側が使う気配を
-// 検知した時点で warmup() / prefetchEngineAssets() により先回りでロードする（issue #26）。
+// 検知した時点で warmup() により先回りでロードする（issue #26）。
 //
 // 日本語対応: DuckDBにNFKC正規化が無いため、インデックス生成側（search-index.mjs）と
 // 同じ正規化（NFKC + 小文字）をクエリ側でも行い、正規化済み列（n_*）同士で比較する。
@@ -83,24 +83,6 @@ export async function warmup(): Promise<boolean> {
 		return true;
 	} catch {
 		return false;
-	}
-}
-
-// エンジン実体（wasm/worker）を低優先度でダウンロードしてHTTPキャッシュだけ温める
-// （issue #26のアイドル時先読み用）。初期化はしないのでCPU・メモリを消費しない。
-// 失敗してもよい（実際のロード時に通常どおり取得される）
-export async function prefetchEngineAssets(): Promise<void> {
-	if (connPromise) return; // 本初期化が始まっていたら二重ダウンロードを避ける
-	try {
-		const duckdb = await import('@duckdb/duckdb-wasm');
-		const bundle = await duckdb.selectBundle(duckdb.getJsDelivrBundles());
-		await Promise.all(
-			[bundle.mainModule, bundle.mainWorker]
-				.filter((url): url is string => !!url)
-				.map((url) => fetch(url, { priority: 'low' }).then((res) => res.blob())),
-		);
-	} catch {
-		// 先読みは失敗しても実害なし
 	}
 }
 
