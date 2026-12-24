@@ -1,0 +1,39 @@
+---
+// 存在しないURLを開いたときのページ（issue #72）。
+// wrangler.jsonc の not_found_handling: "404-page" で、404のステータスのまま返される
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import SearchBox from '../components/SearchBox.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="ja">
+	<head>
+		<BaseHead title={`ページが見つかりません | ${SITE_TITLE}`} description="お探しのページは見つかりませんでした" />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1 class="page-title">404 not found</h1>
+			<p>
+				このページは見つかりませんでした。URLが変わったか、記事がなくなったのかもしれません。
+			</p>
+			<p>
+				下の検索窓で記事をさがすか、<a href="/">トップ</a>から見てみてください。
+			</p>
+			<SearchBox />
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.page-title {
+		font-family: var(--font-mono);
+		font-size: 1.4em;
+		margin: 0 0 1em;
+		color: var(--accent);
+	}
+</style>
