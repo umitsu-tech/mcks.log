@@ -32,6 +32,7 @@ npm run build
 - `draft: true` の間は一覧・RSS・ページ生成から除外される
 - **ローカル下書きは `src/content/<コレクション>/private/` に置く**（gitignore済み、issue #31）。dev・ローカルビルドでは `/tech/private/<basename>/` として一覧・記事ページ・OG画像込みで実サイトの見た目でプレビューできるが、gitに載らないため本番には出ない（publicリポジトリなのでdraft運用より確実）。検索窓にだけは出ない（search-index.mjsがコレクション直下のみ読むため）。公開時はファイルをコレクション直下へ移動するだけ。削除した下書きが「幻のページ」としてローカルビルドに残り続けたら、Astroのcontent layerキャッシュが原因なので `rm -rf node_modules/.astro` で解消（2026-08-15に発生）
 - Qiita互換の `:::note` / `:::note warn` / `:::note alert` 記法が使える（実装: src/lib/remark-qiita-note.mjs）
+- Qiita互換の ` ```言語:ファイル名 ` 記法が使える。ファイル名をコードブロックの上に表示し、色は言語名で付ける（実装: src/lib/remark-code-filename.mjs）
 - streamコレクションはfrontmatterに `format: dialogue` を書くと `@speaker: ` 記法の対話ログ形式で表示される。地の文は `@note:`（記法の見本: src/content/stream/dialogue-format-sample.md、実装: src/lib/remark-dialogue.mjs、経緯: issue #12 / PR #13）
 - URLだけの行はリンクカードに展開される（note内でも可、URLの前後に空行が必要）。インラインリンクと画像URLは変換されない
 - ```mermaid ブロックはブラウザ側でSVGに描画される（記事ページ限定・図があるページだけmermaid.jsを遅延読み込み。実装: src/layouts/BlogPost.astro のscript）

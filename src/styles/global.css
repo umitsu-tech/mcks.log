@@ -208,6 +208,25 @@ pre > code {
 	all: unset;
 	font-family: var(--font-mono);
 }
+/* ファイル名付きコードブロック（remark-code-filename）。
+   コードの配色（Shikiのgithub-dark）はテーマによらず暗いので、ラベルの色も固定にする */
+.code-block {
+	margin: 1.2em 0;
+}
+.code-filename {
+	padding: 0.5em 1.6em;
+	border-radius: 8px 8px 0 0;
+	background: #32383f;
+	color: #c9d1d9;
+	font-family: var(--font-mono);
+	font-size: 0.78em;
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+}
+.code-block pre {
+	margin: 0;
+	border-radius: 0 0 8px 8px;
+}
 blockquote {
 	border-left: 3px solid var(--line);
 	padding: 0 0 0 1.2em;

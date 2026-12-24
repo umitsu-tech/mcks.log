@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import { defineConfig } from 'astro/config';
 import remarkLinkCard from 'remark-link-card-plus';
+import remarkCodeFilename from './src/lib/remark-code-filename.mjs';
 import remarkDialogue from './src/lib/remark-dialogue.mjs';
 import remarkQiitaNote from './src/lib/remark-qiita-note.mjs';
 import remarkSpeakerDeck from './src/lib/remark-speaker-deck.mjs';
@@ -22,10 +23,11 @@ export default defineConfig({
 			// remarkSpeakerDeck: Speaker DeckのプレイヤーURLだけをiframeに変換する。
 			// remarkQiitaNote: Qiita互換の :::note 記法（src/lib/remark-qiita-note.mjs）
 			// remarkDialogue: stream対話ログ形式の @speaker: 記法（src/lib/remark-dialogue.mjs）
+			// remarkCodeFilename: Qiita互換の ```言語:ファイル名 記法（src/lib/remark-code-filename.mjs）
 			// 順序が重要: リンクカードは「親がrootの段落」しか変換しないため、
 			// Speaker Deckの埋め込みとリンクカードをnoteで包む前に済ませる。
 			// （Speaker Deckを先に実行し、変換済みのURLをリンクカードに渡さない）
-			// dialogueは発言内のURL行・:::noteも変換済みの状態で包みたいので最後
+			// dialogueは発言内のURL行・:::noteも変換済みの状態で包みたいのでその後
 			// 見た目はいずれもglobal.css参照
 			remarkPlugins: [
 				remarkSpeakerDeck,
@@ -39,6 +41,7 @@ export default defineConfig({
 				],
 				remarkQiitaNote,
 				remarkDialogue,
+				remarkCodeFilename,
 			],
 		}),
 	},
