@@ -5,6 +5,8 @@
 // 結果リストはJSで生成するためスタイルはglobal.cssの .search-* にある
 ---
 
+{/* 検索エンジン(DuckDB Wasm)の配信元に事前接続してダウンロード開始を速くする（issue #26） */}
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <div class="search-box">
 	<input
 		id="search-input"
@@ -29,13 +31,36 @@
 
 	let mod: Promise<typeof import('../lib/search-client')> | null = null;
 	const load = () => (mod ??= import('../lib/search-client'));
-	// 触れた時点でエンジンの読み込みを始めておく（初回検索の待ちを減らす）
-	input.addEventListener('focus', () => void load(), { once: true });
+
+	// 初回はエンジン（30MB超）のダウンロード+初期化で時間がかかるため、表示を分ける
+	let engineReady = false;
+	// 使う気配（ホバー・フォーカス）を検知したら、エンジンの初期化まで先回りで済ませる（issue #26）。
+	// 従来のfocus時ロードは小さなJSラッパーの読み込みだけで、wasm本体のダウンロードと
+	// 初期化は初回検索の実行まで始まっていなかった
+	const warm = () => {
+		load()
+			.then((m) => m.warmup())
+			.then((ok) => {
+				if (ok) engineReady = true;
+			})
+			.catch(() => {}); // 先読みの失敗は握りつぶす（実際の検索時にエラー表示する）
+	};
+	input.addEventListener('focus', warm, { once: true });
+	// ホバーでの先読みはマウスだけにする。タッチはスクロール中に指が触れただけでも
+	// pointerenterが起き、モバイル通信で約6MBのダウンロードが始まってしまうため。
+	// データセーバー有効時も、検索窓を選ぶ（focus）まで待つ
+	const saveData =
+		(navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true;
+	const box = document.querySelector<HTMLElement>('.search-box');
+	const onHover = (e: PointerEvent) => {
+		if (e.pointerType !== 'mouse' || saveData) return;
+		box?.removeEventListener('pointerenter', onHover);
+		warm();
+	};
+	box?.addEventListener('pointerenter', onHover);
 
 	let timer: number | undefined;
 	let seq = 0;
-	// 初回はエンジン（30MB超）のダウンロード+初期化で時間がかかるため、表示を分ける
-	let engineReady = false;
 	input.addEventListener('input', () => {
 		clearTimeout(timer);
 		timer = window.setTimeout(run, 250);
