@@ -6,6 +6,8 @@
 	// アセットに一致しないリクエストだけがWorkerに届く（いいねAPI。issue #37）
 	"main": "./worker/index.mjs",
 	"assets": {
+		// 存在しないURLには src/pages/404.astro のページを404で返す
+		"not_found_handling": "404-page",
 		"directory": "./dist",
 		"binding": "ASSETS"
 	},

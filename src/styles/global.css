@@ -9,16 +9,17 @@
 	--bg-subtle: #f1efe6;
 	--ink: #3a382f;
 	--ink-strong: #211f19;
-	--muted: #8b8678;
+	--muted: #706b5e;
 	--line: #e4e1d4;
 	--accent: #4a7c59;
 	--accent-soft: rgba(74, 124, 89, 0.09);
-	/* セクションの識別色（バッジ・カードで使用） */
+	/* セクションの識別色（バッジ・カードで使用）。小さい文字に使うので、
+	   --muted とあわせて背景とのコントラスト比を4.5以上に保つ（issue #73） */
 	--c-tech: #4a7c59;
-	--c-memo: #567d84;
-	--c-travel: #b0713f;
-	--c-stream: #6b7aa1;
-	--c-slides: #8b6f9e;
+	--c-memo: #53787f;
+	--c-travel: #9a6237;
+	--c-stream: #5b6a90;
+	--c-slides: #846798;
 	/* 対話ログの発言の背景。話者の色を薄く敷く。
 	   Claude 側は発言が長く面積が大きいぶん色が強く出るので、こちらだけ薄い */
 	--c-stream-soft: rgba(107, 122, 161, 0.09);
@@ -142,6 +143,10 @@ textarea,
 input {
 	font-size: 16px;
 }
+/* 表の外枠（rehype-table-scroll）。狭い画面では、はみ出した表だけを横スクロールさせる */
+.table-scroll {
+	overflow-x: auto;
+}
 table {
 	width: 100%;
 	border-collapse: collapse;
@@ -207,6 +212,25 @@ pre {
 pre > code {
 	all: unset;
 	font-family: var(--font-mono);
+}
+/* ファイル名付きコードブロック（remark-code-filename）。
+   コードの配色（Shikiのgithub-dark）はテーマによらず暗いので、ラベルの色も固定にする */
+.code-block {
+	margin: 1.2em 0;
+}
+.code-filename {
+	padding: 0.5em 1.6em;
+	border-radius: 8px 8px 0 0;
+	background: #32383f;
+	color: #c9d1d9;
+	font-family: var(--font-mono);
+	font-size: 0.78em;
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+}
+.code-block pre {
+	margin: 0;
+	border-radius: 0 0 8px 8px;
 }
 blockquote {
 	border-left: 3px solid var(--line);

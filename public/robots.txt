@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://blog.ryu-ki-learn.com/sitemap-index.xml
