@@ -66,6 +66,7 @@ import HeaderLink from './HeaderLink.astro';
 	}
 	.internal-links {
 		display: flex;
+		flex-wrap: wrap;
 		gap: 0.2em;
 	}
 	nav a:not(.logo) {
@@ -92,7 +93,11 @@ import HeaderLink from './HeaderLink.astro';
 			padding-bottom: 0.7em;
 		}
 		.internal-links {
-			margin-left: -0.55em;
+			margin-left: -0.4em;
+		}
+		/* 6項目がスマホ幅の1行に収まるように詰める */
+		nav a:not(.logo) {
+			padding: 0.2em 0.4em;
 		}
 	}
 </style>
