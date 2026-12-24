@@ -1,6 +1,7 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
+import { readingMinutes } from '../../lib/reading-time';
 
 export async function getStaticPaths() {
 	const posts = (await getCollection('stream')).filter((post) => !post.data.draft);
@@ -15,6 +16,12 @@ const post = Astro.props;
 const { Content, headings } = await render(post);
 ---
 
-<BlogPost {...post.data} collection={post.collection} postId={post.id} headings={headings}>
+<BlogPost
+	{...post.data}
+	collection={post.collection}
+	postId={post.id}
+	headings={headings}
+	minutesToRead={readingMinutes(post.body ?? '')}
+>
 	<Content />
 </BlogPost>
