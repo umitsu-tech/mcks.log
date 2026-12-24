@@ -40,6 +40,7 @@ const sectionKeys = (Object.keys(SECTIONS) as Array<keyof typeof SECTIONS>).filt
 	<body>
 		<Header />
 		<main>
+			<h1 class="sr-only">{SITE_TITLE}</h1>
 			<section class="intro">
 				<p>
 					{SITE_DESCRIPTION}

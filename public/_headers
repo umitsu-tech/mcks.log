@@ -1,0 +1,5 @@
+# Cloudflareの配信ヘッダー（issue #72）。
+# /_astro/ のファイルは名前に内容のハッシュが入り、中身が変われば名前も変わるので長期キャッシュしてよい。
+# HTMLは既定（毎回確認）のままにして、記事の修正がすぐ反映されるようにする
+/_astro/*
+  Cache-Control: public, max-age=31556952, immutable

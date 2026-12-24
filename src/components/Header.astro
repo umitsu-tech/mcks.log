@@ -8,11 +8,11 @@ import HeaderLink from './HeaderLink.astro';
 		<a class="logo" href="/">{SITE_TITLE}<span class="cursor" aria-hidden="true"></span></a>
 		<div class="internal-links">
 			<HeaderLink href="/">Home</HeaderLink>
-			<HeaderLink href="/tech">Tech</HeaderLink>
-			<HeaderLink href="/travel">Travel</HeaderLink>
-			<HeaderLink href="/memo">Memo</HeaderLink>
-			<HeaderLink href="/stream">Stream</HeaderLink>
-			<HeaderLink href="/about">About</HeaderLink>
+			<HeaderLink href="/tech/">Tech</HeaderLink>
+			<HeaderLink href="/travel/">Travel</HeaderLink>
+			<HeaderLink href="/memo/">Memo</HeaderLink>
+			<HeaderLink href="/stream/">Stream</HeaderLink>
+			<HeaderLink href="/about/">About</HeaderLink>
 		</div>
 	</nav>
 </header>
@@ -66,6 +66,7 @@ import HeaderLink from './HeaderLink.astro';
 	}
 	.internal-links {
 		display: flex;
+		flex-wrap: wrap;
 		gap: 0.2em;
 	}
 	nav a:not(.logo) {
@@ -92,7 +93,11 @@ import HeaderLink from './HeaderLink.astro';
 			padding-bottom: 0.7em;
 		}
 		.internal-links {
-			margin-left: -0.55em;
+			margin-left: -0.4em;
+		}
+		/* 6項目がスマホ幅の1行に収まるように詰める */
+		nav a:not(.logo) {
+			padding: 0.2em 0.4em;
 		}
 	}
 </style>
