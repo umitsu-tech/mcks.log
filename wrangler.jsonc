@@ -4,6 +4,8 @@
 	"name": "mcks-log",
 	"compatibility_date": "2026-07-04",
 	"assets": {
+		// 存在しないURLには src/pages/404.astro のページを404で返す
+		"not_found_handling": "404-page",
 		"directory": "./dist"
 	},
 	// カスタムドメイン。同一アカウントのActiveゾーンなら deploy 時に
