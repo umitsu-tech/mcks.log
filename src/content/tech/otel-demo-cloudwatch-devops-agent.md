@@ -34,7 +34,7 @@ https://qiita.com/ryu-ki/items/cf5d325b172a28c6cdde
 
 ### 構成イメージ
 
-![otel-devops-architecture-2.png](https://images.ryu-ki-learn.com/otel-demo-cloudwatch-devops-agent/4667da25-fea5-41a4-b6ec-7a7b27f4059e.png)
+![構成図。OTel CollectorがJaegerなどの既存のOSSと、X-Ray、CloudWatchの両方にデータを送り、アラームからDevOps Agentにつながる](https://images.ryu-ki-learn.com/otel-demo-cloudwatch-devops-agent/4667da25-fea5-41a4-b6ec-7a7b27f4059e.png)
 
 前回のローカル観測基盤はそのまま残しつつ、AWS への送信を並行で追加する形になっています。OTel Collector のパイプラインに exporter を足すだけで、データの送信先を柔軟に増やせるのは便利ですね。
 
@@ -195,7 +195,7 @@ aws xray get-trace-summaries \
 
 コマンドの結果は長くて見にくいので、マネコンで確認した様子を添付しておきます。きちんとデータは取れていそうです。
 
-![image.png](https://images.ryu-ki-learn.com/otel-demo-cloudwatch-devops-agent/9b7855c0-3309-4f42-8797-bd6ebb0f6d5d.png)
+![CloudWatchのロググループの一覧。/otel/demo/logsと/otel/demo/metricsが作成されている](https://images.ryu-ki-learn.com/otel-demo-cloudwatch-devops-agent/9b7855c0-3309-4f42-8797-bd6ebb0f6d5d.png)
 
 ## DevOps Agent のセットアップ
 
@@ -209,7 +209,7 @@ DevOps Agent を使うには Agent Space を作成するだけです。Agent Spa
 | Description | `OpenTelemetry Demo の障害検証用` |
 | IAM ロール | 新しいロールを自動作成（推奨） |
 
-![image.png](https://images.ryu-ki-learn.com/otel-demo-cloudwatch-devops-agent/f55b0a06-2f1c-404d-ac8f-37e330a2ae82.png)
+![DevOps Agentのエージェントスペースotel-demo-validationの画面](https://images.ryu-ki-learn.com/otel-demo-cloudwatch-devops-agent/f55b0a06-2f1c-404d-ac8f-37e330a2ae82.png)
 
 :::note warn
 IAM ロール自動作成には `iam:CreateRole` / `iam:AttachRolePolicy` 権限が必要です。権限がない場合は手動でロールを作成してください。
@@ -238,17 +238,17 @@ Agent Space の UI から「Start an investigation」を選び、以下の内容
 
 情報が不足していたからか、追加情報を聞かれたので答えます。
 
-![スクリーンショット 2026-02-16 2.02.52.png](https://images.ryu-ki-learn.com/otel-demo-cloudwatch-devops-agent/fd07b33e-255e-4d8d-8614-9d840782ad45.png)
+![DevOps Agentの調査タイムライン。AWSアカウントIDやリージョンなどの追加情報を尋ねられ、回答している](https://images.ryu-ki-learn.com/otel-demo-cloudwatch-devops-agent/fd07b33e-255e-4d8d-8614-9d840782ad45.png)
 
 少し待つと、根本原因を突き止めてくれました。意図的に遅延をかけていることが筒抜けのようです。
 
-![image.png](https://images.ryu-ki-learn.com/otel-demo-cloudwatch-devops-agent/115adf60-8c89-4b51-943c-5fe4fb63baeb.png)
+![調査タイムラインの続き。Envoyに設定された画像リクエストの遅延挿入が根本的な原因として特定されている](https://images.ryu-ki-learn.com/otel-demo-cloudwatch-devops-agent/115adf60-8c89-4b51-943c-5fe4fb63baeb.png)
 
-![image.png](https://images.ryu-ki-learn.com/otel-demo-cloudwatch-devops-agent/7a5144e8-633b-4484-ad30-a0dd99ecb34c.png)
+![根本的な原因のタブ。フロントエンドプロキシに10〜20秒の遅延が意図的に設定されていると説明されている](https://images.ryu-ki-learn.com/otel-demo-cloudwatch-devops-agent/7a5144e8-633b-4484-ad30-a0dd99ecb34c.png)
 
 そのままの対応ではあるものの、緩和策も提案してくれました。
 
-![image.png](https://images.ryu-ki-learn.com/otel-demo-cloudwatch-devops-agent/942cd2fb-42d6-4094-9ba9-7a65e08e254a.png)
+![緩和計画のタブ。Envoyから遅延挿入の設定を削除するよう提案されている](https://images.ryu-ki-learn.com/otel-demo-cloudwatch-devops-agent/942cd2fb-42d6-4094-9ba9-7a65e08e254a.png)
 
 ### 4. 回復確認
 

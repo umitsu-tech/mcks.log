@@ -250,7 +250,7 @@ premierというのもあるのか、やや不安になるくらいのレスポ�
 
 サクッと使えてよいですが、こちらの機能は追加コストがかかります。こちらの画像の通り、1,000リクエストごとに30ドルほどかかるようです。試す方は気を付けましょう。
 
-![image.png](https://images.ryu-ki-learn.com/nova-web-grounding-first-try/1d9eae93-e7e9-4754-9446-4e40b25a5158.png)
+![Amazon Nova Web Groundingの料金表。Nova Premierは1,000リクエストごとに30ドル](https://images.ryu-ki-learn.com/nova-web-grounding-first-try/1d9eae93-e7e9-4754-9446-4e40b25a5158.png)
 
 ## おわりに
 以上、サラッとではありましたが、Amazon Nova の Web Grounding を試してみました。今すぐ使えるかは正直何とも言えないですが、こういう機能が追加されたんだと認識しておくことは後々役立つかもしれません。うまい使いどころが思いついたら試してみたいと思います。

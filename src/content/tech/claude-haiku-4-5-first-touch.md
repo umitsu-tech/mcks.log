@@ -19,11 +19,11 @@ qiitaStats:
 
 https://www.anthropic.com/news/claude-haiku-4-5
 
-![image.png](https://images.ryu-ki-learn.com/claude-haiku-4-5-first-touch/8e8a4b3c-4556-4f0b-bfb8-a256efd8818a.png)
+![Claude Haiku 4.5と他のモデルのベンチマーク比較表。SWE-bench VerifiedはHaiku 4.5が73.3%、Sonnet 4が72.7%](https://images.ryu-ki-learn.com/claude-haiku-4-5-first-touch/8e8a4b3c-4556-4f0b-bfb8-a256efd8818a.png)
 
 一応確認してみると、当たり前のように、Bedrock（オレゴンリージョン）でも利用可能になっていました。
 
-![image.png](https://images.ryu-ki-learn.com/claude-haiku-4-5-first-touch/51be9b0c-e68e-40eb-bd4e-7555b7ee1202.png)
+![Bedrockのモデル一覧。Claude Haiku 4.5にアクセスが付与されている](https://images.ryu-ki-learn.com/claude-haiku-4-5-first-touch/51be9b0c-e68e-40eb-bd4e-7555b7ee1202.png)
 
 せっかくなので、簡単に触ってみたいと思います。
 
@@ -70,7 +70,7 @@ https://us-west-2.console.aws.amazon.com/bedrock/home?region=us-west-2#/model-ca
 
 以下が結果です（左が Claude Sonnet 4.5, 右が Claude Haiku 4.5）。内容に関してはそこまで外れたことを言っているようには見えず、悪くないなといった印象を受けました。一方で見出しがなく、かなり読みにくいとも感じました。このあたりの指示をもう少し歩み寄ってあげれば問題なく使えそうな印象です。
 
-![image.png](https://images.ryu-ki-learn.com/claude-haiku-4-5-first-touch/be8df594-def8-4896-8452-b20f9aa68a28.png)
+![詳細フィードバックの比較。左のSonnet 4.5は見出しで整理され、右のHaiku 4.5は長い文章が続いている](https://images.ryu-ki-learn.com/claude-haiku-4-5-first-touch/be8df594-def8-4896-8452-b20f9aa68a28.png)
 
 ### ちょっと歩み寄る
 
@@ -102,7 +102,7 @@ https://us-west-2.console.aws.amazon.com/bedrock/home?region=us-west-2#/model-ca
 
 以下が実行結果です（左が Claude Sonnet 4.5, 右が Claude Haiku 4.5）。たったこれだけの歩み寄りでやってくれるんだから大したものですね。とはいえ、よく読んでみると見出しの中身は相変わらず若干読みにくい部分（適切な見出し分けがない・箇条書きの方が見やすそうな書き方がある）もありそうです。
 
-![image.png](https://images.ryu-ki-learn.com/claude-haiku-4-5-first-touch/1023f935-7f48-43c3-bc4b-c43523ee38bc.png)
+![形式を示したあとの詳細フィードバックの比較。左のSonnet 4.5と同様に、右のHaiku 4.5も見出しで整理されている](https://images.ryu-ki-learn.com/claude-haiku-4-5-first-touch/1023f935-7f48-43c3-bc4b-c43523ee38bc.png)
 
 
 ## 実行速度について

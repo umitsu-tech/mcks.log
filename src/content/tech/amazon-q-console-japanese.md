@@ -23,7 +23,7 @@ https://aws.amazon.com/jp/about-aws/whats-new/2025/07/q-developer-multi-language
 
 お試しとして、2025年7月のAmazon Bedrockのモデル利用状況を確認してみます。以下の画像のように、2025年7月は Claude 3.7 Sonnet に$10.39かかっていました。
 
-![image.png](https://images.ryu-ki-learn.com/amazon-q-console-japanese/e34b8b9f-c365-44ec-8d8f-59010728ff87.png)
+![2025年7月のコスト。Claude 3.7 Sonnetが10.39ドル](https://images.ryu-ki-learn.com/amazon-q-console-japanese/e34b8b9f-c365-44ec-8d8f-59010728ff87.png)
 
 これをAmazon Qに調査・確認してもらおうと思います。
 
@@ -31,15 +31,15 @@ https://aws.amazon.com/jp/about-aws/whats-new/2025/07/q-developer-multi-language
 
 以下の画像のように、「7月のAmazon Bedrockのモデル利用状況について教えて。」と指示しました。すると調査を始めてくれていることがわかります。（メッセージ送信時に、回答言語の確認とセキュリティ条件の確認を行っていることは少し印象的です）
 
-![image.png](https://images.ryu-ki-learn.com/amazon-q-console-japanese/b1247453-222f-437a-a352-b744a162a877.png)
+![Amazon Qに7月のAmazon Bedrockのコスト状況を日本語で尋ね、調査が始まった画面](https://images.ryu-ki-learn.com/amazon-q-console-japanese/b1247453-222f-437a-a352-b744a162a877.png)
 
 回答を確認すると、2024年7月の情報を参照してしまっています。そこで、明確に期間を指定して再度問い合わせてみます。
 
-![image.png](https://images.ryu-ki-learn.com/amazon-q-console-japanese/1a893214-5ff8-4f0d-b4f5-53ef9009c685.png)
+![2024年7月にはAmazon Bedrockの利用がなかったと答えるAmazon Qの画面](https://images.ryu-ki-learn.com/amazon-q-console-japanese/1a893214-5ff8-4f0d-b4f5-53ef9009c685.png)
 
 明確に期間を指定したうえで調査をしてもらうと、無事想定していた結果が返ってきました。
 
-![image.png](https://images.ryu-ki-learn.com/amazon-q-console-japanese/73153111-34ef-4b65-814d-cfa0fa21f03e.png)
+![2025年7月と期間を指定してレポートの作成を依頼し、Amazon Qがコストデータを分析した画面](https://images.ryu-ki-learn.com/amazon-q-console-japanese/73153111-34ef-4b65-814d-cfa0fa21f03e.png)
 
 ```md
 # 2025年7月 Amazon Bedrock 利用状況レポート
@@ -87,7 +87,7 @@ https://aws.amazon.com/jp/about-aws/whats-new/2025/07/q-developer-multi-language
 ### Markdown形式での出力について
 レポートについてMarkdownファイルで出力をお願いすると、Markdown形式のテキストを出力してくれました。上記のレポートはこちらをコピー&ペーストしたものになります。
 
-![image.png](https://images.ryu-ki-learn.com/amazon-q-console-japanese/ca50a7fd-5800-472a-ad88-b9e560162273.png)
+![レポートをMarkdown形式のテキストで出力したAmazon Qの画面](https://images.ryu-ki-learn.com/amazon-q-console-japanese/ca50a7fd-5800-472a-ad88-b9e560162273.png)
 
 
 ## おわりに

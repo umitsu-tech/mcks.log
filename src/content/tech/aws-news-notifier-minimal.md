@@ -20,7 +20,7 @@ qiitaStats:
 # 当初検討していた構成
 以下のような構成を検討していました。
 
-![news_recommend.png](https://images.ryu-ki-learn.com/aws-news-notifier-minimal/399a2933-c464-4505-97ee-70db7609df82.png)
+![当初の構成図。EventBridgeが毎朝7時にStep Functionsを起動し、Lambdaで集めたニュースをBedrockで選んでSlackなどに送る](https://images.ryu-ki-learn.com/aws-news-notifier-minimal/399a2933-c464-4505-97ee-70db7609df82.png)
 
 1. Amazon EventBridgeが毎朝7時に定期実行
 2. AWS Lambda（ニュース収集）が起動
@@ -36,7 +36,7 @@ qiitaStats:
 # 実際にできた構成
 しかし、いくつかの壁にぶつかった結果、実際に実装できたのは以下のシンプルな構成でした。
 
-![news_recommend_v2.png](https://images.ryu-ki-learn.com/aws-news-notifier-minimal/dd410616-3a82-4a57-ad5f-715468c9ad3c.png)
+![実際の構成図。Lambdaで集めたQiitaの記事をDynamoDBに保存し、ランダムに選んだ5件をSESでメール送信する](https://images.ryu-ki-learn.com/aws-news-notifier-minimal/dd410616-3a82-4a57-ad5f-715468c9ad3c.png)
 
 1. Amazon EventBridgeが毎朝7時に定期実行
 2. AWS Lambda（ニュース収集）が起動

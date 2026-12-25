@@ -131,7 +131,7 @@ electron-avatar-overlay-open
 
 簡単ではありますが、Codex pet が画面外に行ったときに state/cache を退避して復旧した流れをまとめました。今のところ pet の表示はうまくいっていそうです。
 
-![](https://images.ryu-ki-learn.com/codex-pet-offscreen-fix/pet-restored.png)
+![画面内に戻ってきたCodexのpet。ロボットのキャラクターの下に作業内容の吹き出しが表示されている](https://images.ryu-ki-learn.com/codex-pet-offscreen-fix/pet-restored.png)
 
 なお、今回はツイートで紹介されていた範囲をまとめて退避したため、どのファイルが効いたか個別の切り分けまではできていません。最小構成での再現はできていないものの、同じような状態になった方の参考になれば幸いです。
 

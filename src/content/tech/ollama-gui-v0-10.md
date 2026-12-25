@@ -32,7 +32,7 @@ https://ollama.com/download
 
 アプリを起動すると以下のようなシンプルなチャット画面が表示されました。本記事では、Qwen3とGemma3をそれぞれ試してみたいと思います。
 
-![image.png](https://images.ryu-ki-learn.com/ollama-gui-v0-10/39009b58-7db3-46e0-be0d-0f60d7d991ec.png)
+![Ollamaアプリの初期画面。中央にメッセージの入力欄がある](https://images.ryu-ki-learn.com/ollama-gui-v0-10/39009b58-7db3-46e0-be0d-0f60d7d991ec.png)
 
 なお、ダウンロードしていないモデルを利用時は、初回実行時にダウンロードが行われます。利用できるモデルは以下リンクを参考にしてください。
 
@@ -45,7 +45,7 @@ https://note.com/npaka/n/n43abd5843fe7
 
 いくつかやり取りをしてみました。数秒の思考を経て回答してくれていることがわかります。
 
-![image.png](https://images.ryu-ki-learn.com/ollama-gui-v0-10/fd5ce5c5-82ef-4825-a762-0f2f44281e31.png)
+![OllamaでQwen3とやり取りした画面。数秒の思考のあと、日本語で回答している](https://images.ryu-ki-learn.com/ollama-gui-v0-10/fd5ce5c5-82ef-4825-a762-0f2f44281e31.png)
 
 ### Gemma3
 Ollamaの記事によると、画像も取り扱えるとのことなので、マルチモーダルに対応しているGoogleのGemma3も使ってみたいと思います。モデルの詳細は以下リンクをご覧ください。
@@ -54,7 +54,7 @@ https://ai.google.dev/gemma/docs/core?hl=ja
 
 試しにJAWS-UGのロゴを渡してみました。ロゴの情報については正しい情報を回答することはできていないものの、ロゴの読み込みはできていそうな回答が返ってきていることがわかります。
 
-![image.png](https://images.ryu-ki-learn.com/ollama-gui-v0-10/2e657513-4dea-4a36-8eb8-d390689c7795.png)
+![OllamaでGemma3にJAWS-UGのロゴを渡した画面。Gemmaのロゴだと誤って回答している](https://images.ryu-ki-learn.com/ollama-gui-v0-10/2e657513-4dea-4a36-8eb8-d390689c7795.png)
 
 :::note
 JAWS-UGロゴは以下より利用しております。

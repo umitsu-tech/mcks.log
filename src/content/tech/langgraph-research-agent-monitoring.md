@@ -26,7 +26,7 @@ LangChainをベースにしたライブラリで、LLMのワークフローを�
 以下の画像のようなイメージです。
 （https://blog.langchain.dev/langgraph-multi-agent-workflows/ より引用）
 
-![langgraph_multi_agent_diagram.png](https://images.ryu-ki-learn.com/langgraph-research-agent-monitoring/9e760ce7-eb41-4fea-95ed-0c1642c9ed69.png)
+![LangGraphのマルチエージェントの図。Routerを中心に、ResearcherとChart Generatorがやり取りし、ツールを呼び出す](https://images.ryu-ki-learn.com/langgraph-research-agent-monitoring/9e760ce7-eb41-4fea-95ed-0c1642c9ed69.png)
 
 https://blog.langchain.dev/langgraph/
 
@@ -34,7 +34,7 @@ https://blog.langchain.dev/langgraph/
 下図が今回構築したものをグラフ化したものになります。
 （Langfuseにより出力・Langfuseについては後述）
 
-![rearch_agent_graph.png](https://images.ryu-ki-learn.com/langgraph-research-agent-monitoring/5600269e-8765-4da7-90be-34c1d13884fd.png)
+![構築したエージェントのグラフ。initialize、collect_basic、collect_trends、summarizeの順に進む](https://images.ryu-ki-learn.com/langgraph-research-agent-monitoring/5600269e-8765-4da7-90be-34c1d13884fd.png)
 
 簡単に流れを説明すると、以下の3ステップからなります。
 1. __collect_basic__：基本情報の収集・要約
@@ -112,11 +112,11 @@ workflow.compile().with_config({"callbacks": [self.langfuse_handler]})
 コードの修正後、再度エージェントを使ってみると、以下のようにtracesが生成されており、構造的にそれぞれの要素の入出力や、所要時間などを確認することができました。
 （また、ベータ機能として前述のようにエージェントのグラフを表示することもできていました）
 
-![image.png](https://images.ryu-ki-learn.com/langgraph-research-agent-monitoring/61da0e50-3ec9-4d84-a5ac-ba4d997f581e.png)
+![LangfuseのTraces画面。LangGraphのトレースが2件表示されている](https://images.ryu-ki-learn.com/langgraph-research-agent-monitoring/61da0e50-3ec9-4d84-a5ac-ba4d997f581e.png)
 
-![image.png](https://images.ryu-ki-learn.com/langgraph-research-agent-monitoring/2e067e03-fe53-410e-9717-d37211fe0ade.png)
+![トレースの詳細画面。左にChatOllamaの入力内容、右に処理のツリーと所要時間が表示されている](https://images.ryu-ki-learn.com/langgraph-research-agent-monitoring/2e067e03-fe53-410e-9717-d37211fe0ade.png)
 
-![image.png](https://images.ryu-ki-learn.com/langgraph-research-agent-monitoring/e4d07511-07e4-41da-b507-045bb9618625.png)
+![トレースのタイムライン。検索や文章生成などの処理時間が横棒で表示されている](https://images.ryu-ki-learn.com/langgraph-research-agent-monitoring/e4d07511-07e4-41da-b507-045bb9618625.png)
 
 
 # おわりに

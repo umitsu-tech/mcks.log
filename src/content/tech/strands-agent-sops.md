@@ -91,39 +91,39 @@ SOPs を Claude に要約させたところ、以下の手順が書かれてい�
 
 README に記載の通り、システムプロンプトにこの SOP を指定して実行してみます。今回は足し算を行うシンプルなスクリプトを作ってもらいました。
 
-![image.png](https://images.ryu-ki-learn.com/strands-agent-sops/7a182186-dbed-4065-8e81-816b6f4d4a5c.png)
+![エージェントの実行画面。実装内容やモードなどのパラメータを尋ねられ、足し算のPythonスクリプトの作成を頼んでいる](https://images.ryu-ki-learn.com/strands-agent-sops/7a182186-dbed-4065-8e81-816b6f4d4a5c.png)
 
-![image.png](https://images.ryu-ki-learn.com/strands-agent-sops/309856e1-eecd-4c4e-86af-ac3c2b14f64a.png)
+![パラメータの確認画面。各ステップの確認は不要で、作業はdemoディレクトリで行うよう答えている](https://images.ryu-ki-learn.com/strands-agent-sops/309856e1-eecd-4c4e-86af-ac3c2b14f64a.png)
 
 ログが長いので抜粋していますが、最初に与えた SOP の通りの手順を踏んで作業を行っていることがわかります。
 
-![image.png](https://images.ryu-ki-learn.com/strands-agent-sops/d0b02699-221c-4637-a42d-2341cc56c260.png)
+![ステップ1のセットアップのログ。ディレクトリ構造を作成し、プロジェクト環境を初期化すると書かれている](https://images.ryu-ki-learn.com/strands-agent-sops/d0b02699-221c-4637-a42d-2341cc56c260.png)
 
 
-![image.png](https://images.ryu-ki-learn.com/strands-agent-sops/a8fc6342-a9e8-4ef6-8ca7-8f68958b0471.png)
+![ステップ2の探索フェーズのログ。足し算スクリプトの要件を分析し、機能仕様を明確にすると書かれている](https://images.ryu-ki-learn.com/strands-agent-sops/a8fc6342-a9e8-4ef6-8ca7-8f68958b0471.png)
 
 
-![image.png](https://images.ryu-ki-learn.com/strands-agent-sops/8ae1b28a-e74e-4ade-95ff-53b5a2b468a3.png)
+![ステップ3の計画フェーズのログ。テストケースを設計し、plan.mdに保存すると書かれている](https://images.ryu-ki-learn.com/strands-agent-sops/8ae1b28a-e74e-4ade-95ff-53b5a2b468a3.png)
 
 
-![image.png](https://images.ryu-ki-learn.com/strands-agent-sops/2c527e72-8987-41d0-8d24-4a85c64883ea.png)
+![ステップ4のコードフェーズのログ。TDDの原則に従い、まずテストケースを実装すると書かれている](https://images.ryu-ki-learn.com/strands-agent-sops/2c527e72-8987-41d0-8d24-4a85c64883ea.png)
 
-![image.png](https://images.ryu-ki-learn.com/strands-agent-sops/1ebfec0d-66b2-49be-a5be-b3fa95272481.png)
+![ステップ5のコミットフェーズのログ。すべてのテストが通り、変更されたファイルを確認すると書かれている](https://images.ryu-ki-learn.com/strands-agent-sops/1ebfec0d-66b2-49be-a5be-b3fa95272481.png)
 
 また、各種ドキュメントが以下のように生成されていました。
 
-![image.png](https://images.ryu-ki-learn.com/strands-agent-sops/bd92aad2-98f5-4366-8689-798fd1723999.png)
+![生成されたファイルの一覧。simple-addition-scriptの中にcontext.md、plan.md、progress.mdなどがある](https://images.ryu-ki-learn.com/strands-agent-sops/bd92aad2-98f5-4366-8689-798fd1723999.png)
 
 中身はそれぞれこんな感じです。
 
 - `context.md`
-![image.png](https://images.ryu-ki-learn.com/strands-agent-sops/0e27e712-038b-4755-b83b-c603263c4a5b.png)
+![context.mdの内容。プロジェクトの概要、機能要件、受け入れ基準が書かれている](https://images.ryu-ki-learn.com/strands-agent-sops/0e27e712-038b-4755-b83b-c603263c4a5b.png)
 
 - `plan.md`
-![image.png](https://images.ryu-ki-learn.com/strands-agent-sops/0fae77bd-a52d-4ade-b7d4-29c22b50b5b9.png)
+![plan.mdの内容。正の整数や負の数の足し算のテストシナリオが書かれている](https://images.ryu-ki-learn.com/strands-agent-sops/0fae77bd-a52d-4ade-b7d4-29c22b50b5b9.png)
 
 - `progress.md`
-![image.png](https://images.ryu-ki-learn.com/strands-agent-sops/dd9279af-b66c-4403-8bb7-f24b95429757.png)
+![progress.mdの内容。セットアップと探索フェーズの項目がすべてチェック済みになっている](https://images.ryu-ki-learn.com/strands-agent-sops/dd9279af-b66c-4403-8bb7-f24b95429757.png)
 
 以上のように、指示通りの手順でタスクを実行していることがわかりました。
 

@@ -55,7 +55,7 @@ https://aws.amazon.com/jp/summits/japan/
 # とりあえず作ったもの
 以下の通り、とてもシンプルです。S3に置いた文書データをベクトル化し、Amazon Aurora PostgreSQL Serverless をベクトルDBとして利用します。
 
-![image.png](https://images.ryu-ki-learn.com/bedrock-rag-cost-check/8bad27dd-a52f-4b58-86d2-0d7901e3e43a.png)
+![RAGシステムの構成図。S3の文書をAmazon Auroraに同期し、Amazon Bedrockから検索する](https://images.ryu-ki-learn.com/bedrock-rag-cost-check/8bad27dd-a52f-4b58-86d2-0d7901e3e43a.png)
 
 なお、以下のモデルを利用しています。
 - 埋め込みモデル：Titan Text Embeddings v2
@@ -84,7 +84,7 @@ Claude Codeに作ってもらいました。以下のような一覧になって
 # 実際に使ってみる
 実際にテストしてみます。
 
-![image.png](https://images.ryu-ki-learn.com/bedrock-rag-cost-check/94211af1-a99a-4cfa-99af-98244daec2f6.png)
+![RAGシステムのテスト画面。クレジットカード業界のセキュリティ基準などの質問に、出典付きで回答している](https://images.ryu-ki-learn.com/bedrock-rag-cost-check/94211af1-a99a-4cfa-99af-98244daec2f6.png)
 
 ひとまずうまくいってそうですね。（というかめちゃくちゃお手軽に作れますね）
 
@@ -117,7 +117,7 @@ Bedrockのログを有効化（S3）して、適当にCloudshellからコマン�
 # （おまけ）Auroraの設定を確認
 念のため今回作られたAuroraの設定も確認しておきます。
 
-![image.png](https://images.ryu-ki-learn.com/bedrock-rag-cost-check/900e6995-4d50-410a-a850-409efee22cf2.png)
+![Auroraの設定画面。最小容量の0 ACUと、一時停止するまでの時間の3時間がマーキングされている](https://images.ryu-ki-learn.com/bedrock-rag-cost-check/900e6995-4d50-410a-a850-409efee22cf2.png)
 
 色を付けた部分が示すように、一定時間（今回は3時間）で、停止するように設定されていると思います。（以下リンクの通り、ストレージ費用は掛かるようです。）
 
@@ -126,7 +126,7 @@ https://aws.amazon.com/jp/blogs/database/introducing-scaling-to-0-capacity-with-
 # （追記）概算の答え合わせ
 翌日確認したところ、計$0.08でした。確か2,3回試したので、概算通りだったと思います。
 
-![image.png](https://images.ryu-ki-learn.com/bedrock-rag-cost-check/cd428137-50fc-48be-9482-9de4604e29ae.png)
+![翌日のコスト。Claude 3.5 SonnetとClaude 3.7 Sonnetが0.04ドルずつ](https://images.ryu-ki-learn.com/bedrock-rag-cost-check/cd428137-50fc-48be-9482-9de4604e29ae.png)
 
 # おわりに
 とてもあっさりではありますが、勢いでRAGシステムを構築しコストを確認してみました。とあるBedrockerさんのおっしゃる通り、個人利用の範囲ではそこまでコストがかからないであろうことがわかりました。

@@ -235,7 +235,7 @@ CDK 側は、scan で読み取り権限が必要になるため `grantWriteData`
 table.grantReadWriteData(fn); // scan（読み取り）も必要になったため書き込み専用から変更
 ```
 
-![](https://images.ryu-ki-learn.com/visitor-counter-lambda-dynamodb/visitor-counter-dashboard.png)
+![Visitor Counterの画面。合計40回のアクセスが、日付ごとにNFC、QR、Otherに分けて表で表示されている](https://images.ryu-ki-learn.com/visitor-counter-lambda-dynamodb/visitor-counter-dashboard.png)
 
 日付ごと・アクセス元ごとのカウントが一目で確認できるようになりました。（QRコードつきの電子名刺を最初に提示するものの、カメラ起動してもらうのが面倒そうなので、スッとNFCカードを差し出す形になりがちで、ほぼQRコードは使われませんでした）
 

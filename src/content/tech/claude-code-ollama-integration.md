@@ -158,19 +158,19 @@ https://docs.anthropic.com/en/docs/claude-code/troubleshooting#using-claude-code
 以下のような感じのレビューが 3 分程度で帰って来ました。
 普段使いしているものなので、まあこんなものかといった感じです。
 
-![image.png](https://images.ryu-ki-learn.com/claude-code-ollama-integration/f5fe22fe-95db-453d-9d75-7a8224ca2428.png)
+![Claude Opus 4.5によるブログレビューの結果。総合評価は5点中4点で、良い点と改善提案が並んでいる](https://images.ryu-ki-learn.com/claude-code-ollama-integration/f5fe22fe-95db-453d-9d75-7a8224ca2428.png)
 
 ### gpt-oss:20b
 
 いきなりタスクを実施させる前に簡単なやりとりをしてみます。
 
-![image.png](https://images.ryu-ki-learn.com/claude-code-ollama-integration/f920b807-5248-4c05-9980-d54dd876bf65.png)
+![gpt-oss:20bに自己紹介を頼み、36秒かけて日本語で回答された画面](https://images.ryu-ki-learn.com/claude-code-ollama-integration/f920b807-5248-4c05-9980-d54dd876bf65.png)
 
 シンプルなやり取りは問題なさそうです。ただ、多少レスポンスに時間がかかっている印象ではあります。（今回の例だと 30 秒以上かかっています）
 
 次に、ブログレビューをしてもらいます。
 
-![image.png](https://images.ryu-ki-learn.com/claude-code-ollama-integration/4970f141-9555-4f98-b27c-1e58b323578f.png)
+![スキルの呼び出しが並んだまま10分38秒が経過しているClaude Codeの画面](https://images.ryu-ki-learn.com/claude-code-ollama-integration/4970f141-9555-4f98-b27c-1e58b323578f.png)
 
 が、スキルの利用許可を 3 回求められたまま 10 分近くが経過してしまいました...
 
@@ -192,11 +192,11 @@ https://docs.anthropic.com/en/docs/claude-code/troubleshooting#using-claude-code
 
 1 点気になったところとして、Claude Code からのメッセージが英語になっていますね。
 
-![image.png](https://images.ryu-ki-learn.com/claude-code-ollama-integration/3f9a60ef-1b56-4f46-bf39-2d7e12962a0f.png)
+![レビューを依頼したものの、何をしたいのかを英語で聞き返されたClaude Codeの画面](https://images.ryu-ki-learn.com/claude-code-ollama-integration/3f9a60ef-1b56-4f46-bf39-2d7e12962a0f.png)
 
 ちょっと気になったので、どのくらいのことならできるのか直接聞いてみました。
 
-![スクリーンショット 2026-01-18 21.32.50.png](https://images.ryu-ki-learn.com/claude-code-ollama-integration/1f1e6741-365c-4c68-b5b6-cc5bd113096e.png)
+![できる作業の範囲を尋ね、簡単なバグ修正や1〜2行の追加・削除ならすぐ対応できると回答された画面](https://images.ryu-ki-learn.com/claude-code-ollama-integration/1f1e6741-365c-4c68-b5b6-cc5bd113096e.png)
 
 なるほど...
 いい感じに役割分担できると面白そうとは思いますね。

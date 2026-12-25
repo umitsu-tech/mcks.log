@@ -199,7 +199,7 @@ if (payload.type === "text") {
 
 試しにエージェントに「今の日時を教えてください。」と送ってみると、以下のようなイベントが流れてきます。
 
-![](https://images.ryu-ki-learn.com/sse-agent-chat-implementation/sse-summary-tab.png)
+![チャット画面とサマリータブ。右側に、ストリーム開始からツール呼び出し、テキスト、終了までのイベントが順に並んでいる](https://images.ryu-ki-learn.com/sse-agent-chat-implementation/sse-summary-tab.png)
 
 ```
 🚀 ストリーム開始
@@ -220,7 +220,7 @@ if (payload.type === "text") {
 
 `text` イベントのデータだけを取り出し、チャンクの区切りが分かるように交互に色を付けて表示します。
 
-![](https://images.ryu-ki-learn.com/sse-agent-chat-implementation/sse-chunk-tab.png)
+![チャット画面とチャンクタブ。右側に、回答のテキストがチャンクごとに色分けされて表示されている](https://images.ryu-ki-learn.com/sse-agent-chat-implementation/sse-chunk-tab.png)
 
 ```typescript
 // frontend/src/App.tsx

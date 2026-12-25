@@ -48,7 +48,7 @@ https://voluntas.ghost.io/shiguredo-document-tool-mikan/
 
 CDN から静的ファイルを配るだけの構成で全文検索ができます。
 
-![search-ui.png](https://images.ryu-ki-learn.com/duckdb-wasm-blog-search/search-ui.png)
+![mcks.logの検索画面。「duckdb s3」で8件が見つかり、一致した語がハイライトされている](https://images.ryu-ki-learn.com/duckdb-wasm-blog-search/search-ui.png)
 
 ## ビルド時のインデックス生成
 

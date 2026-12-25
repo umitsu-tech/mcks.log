@@ -24,7 +24,7 @@ AWSでStep FunctionsとLambda関数を連携させており、Lambda関数を更
 
 ある日、Lambda関数のコードを更新したにもかかわらず、Step Functionの実行時にその変更が反映されていないことに気づきました。（以下画像のように、`published_date`列を削除して、`published_at`列を作成したつもりが混在している）
 
-![スクリーンショット 2025-03-30 165355.png](https://images.ryu-ki-learn.com/lambda-versions-aliases-stepfunctions/e6a9890e-4cc8-4222-a12d-efb0c4883b28.png)
+![DynamoDBのnews_metadataテーブルの画面。日時が、published_dateの列に入っている項目とpublished_atの列に入っている項目に分かれている](https://images.ryu-ki-learn.com/lambda-versions-aliases-stepfunctions/e6a9890e-4cc8-4222-a12d-efb0c4883b28.png)
 
 調査の結果、いくつかのポイントが明らかになりました。
 
@@ -74,7 +74,7 @@ Lambdaには「バージョン」と「エイリアス」という2つの重要�
 
 これにより、現在のコードが新しいバージョン（例：バージョン1）として保存されます。
 
-![スクリーンショット 2025-03-30 165127.png](https://images.ryu-ki-learn.com/lambda-versions-aliases-stepfunctions/50ce874f-1929-4d14-9e48-b7f23cd45f8b.png)
+![Lambdaの新しいバージョンを発行する画面。説明に「v1 20250303」と入力している](https://images.ryu-ki-learn.com/lambda-versions-aliases-stepfunctions/50ce874f-1929-4d14-9e48-b7f23cd45f8b.png)
 
 ### 2. エイリアスを作成する
 
@@ -85,7 +85,7 @@ Lambdaには「バージョン」と「エイリアス」という2つの重要�
    - バージョン：先ほど発行した新しいバージョン
    - 説明：任意の説明
 
-![スクリーンショット 2025-03-30 165023.png](https://images.ryu-ki-learn.com/lambda-versions-aliases-stepfunctions/f8352af2-e032-4720-a657-0a6bc59ed3e3.png)
+![Lambdaのエイリアスを作成する画面。名前にdev、バージョンに1を指定している](https://images.ryu-ki-learn.com/lambda-versions-aliases-stepfunctions/f8352af2-e032-4720-a657-0a6bc59ed3e3.png)
 
 ### 3. Step Functionsのステートマシン定義を更新する
 

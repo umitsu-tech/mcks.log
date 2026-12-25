@@ -29,11 +29,11 @@ https://qiita.com/ryu-ki/items/783397f8955acf8cd1f9
 
 こちらがサマリーです。
 
-![image.png](https://images.ryu-ki-learn.com/weekly-posting-half-year/8b38130e-1a27-4932-bb46-d578db58157d.png)
+![Qiita投稿のサマリー。総記事数42、総いいね数953、総ストック数641と、月別の投稿数などのグラフ](https://images.ryu-ki-learn.com/weekly-posting-half-year/8b38130e-1a27-4932-bb46-d578db58157d.png)
 
 毎週月曜日8:30〜9:00ごろの投稿をベースに、生成AI関連のニュースなど面白いことがあれば随時投稿していく形で、AWS・生成AI関連を中心に投稿を継続できていたと思います。特に、6月・7月あたりはほぼ週2ペースで投稿できています。
 
-![image.png](https://images.ryu-ki-learn.com/weekly-posting-half-year/d748fa20-1d64-4af2-b49f-6dca1f2c4a72.png)
+![2025年6月の投稿カレンダー。毎週月曜日を中心に記事が並んでいる](https://images.ryu-ki-learn.com/weekly-posting-half-year/d748fa20-1d64-4af2-b49f-6dca1f2c4a72.png)
 
 
 ## 社内外登壇(Speaker Deck)

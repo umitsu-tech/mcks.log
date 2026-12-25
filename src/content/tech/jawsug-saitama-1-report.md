@@ -179,7 +179,7 @@ https://speakerdeck.com/hiroakimiki/ji-shu-li-xiang-shang-nomi-mi-qi-wan-ensinia
 2. せっかく話すのだから**何かタメになる（もしくはそのきっかけになる）ような話**をしたい
     - まだAWSを触りだして1年にも満たないので、メジャーなサービスの話をしても、聞いている人のタメにならなさそう
 3. Claudeくんに相談してみる
-![image.png](https://images.ryu-ki-learn.com/jawsug-saitama-1-report/595e575d-ef4e-4c7d-8706-61403961e2ec.png)
+![Claudeに、あまり使われていないAWSのサービスを尋ねた画面。DeepRacerを含む8つの候補が挙げられている](https://images.ryu-ki-learn.com/jawsug-saitama-1-report/595e575d-ef4e-4c7d-8706-61403961e2ec.png)
 4. DeepRacerにビビッとくる
     - 調べてみると強化学習を学ぶことができるサービス
         - もともと学生時代、研究室で機械学習を触っていたので大まかな話は簡単に理解できそう
@@ -196,4 +196,4 @@ https://speakerdeck.com/hiroakimiki/ji-shu-li-xiang-shang-nomi-mi-qi-wan-ensinia
 
 （おまけのおまけ）当日はDeepRacerのステッカーもいただいてしまいました。
 ありがとうございました。
-![](https://images.ryu-ki-learn.com/jawsug-saitama-1-report/6e9f9bb1-27b2-4853-9e8b-8e3b4f430adc.png)
+![木の机に置かれた、AWS DeepRacer Leagueの2枚のステッカー](https://images.ryu-ki-learn.com/jawsug-saitama-1-report/6e9f9bb1-27b2-4853-9e8b-8e3b4f430adc.png)

@@ -82,23 +82,23 @@ https://aws.amazon.com/jp/deepracer/faqs/?nc=sn&loc=8
 
 こちらがサービス初期画面です。`Create model`を選択しモデルを作成していきます。
 
-![step1.png](https://images.ryu-ki-learn.com/deepracer-first-try/0e13b94d-3ef1-4082-b667-4a1e1c3e01cf.png)
+![AWS DeepRacerの初期画面。Create modelボタンが枠で囲まれている](https://images.ryu-ki-learn.com/deepracer-first-try/0e13b94d-3ef1-4082-b667-4a1e1c3e01cf.png)
 
 また、モデル作成前に強化学習に関する講座を受けることもできます。
 本記事ではスキップします。
 
-![step2.png](https://images.ryu-ki-learn.com/deepracer-first-try/a64bd2a5-6b50-464d-be93-820ebb67c4bf.png)
+![強化学習の始め方の画面。講座を受けるStep 1と、モデルを作成するStep 2が並んでいる](https://images.ryu-ki-learn.com/deepracer-first-try/a64bd2a5-6b50-464d-be93-820ebb67c4bf.png)
 
 ### 1. モデルの作成
 モデル名や、その説明を入力し、モデルを作成していきます。
 
-![step3.png](https://images.ryu-ki-learn.com/deepracer-first-try/c880146b-ab6d-47ba-a40f-976dd8e9fbf3.png)
+![モデル作成の画面。モデル名にDemoModelを入力している](https://images.ryu-ki-learn.com/deepracer-first-try/c880146b-ab6d-47ba-a40f-976dd8e9fbf3.png)
 
 #### 1-1. シミュレーション環境の設定
 まず、走らせるコースの設定をします。今回はデフォルト設定にしておきます。
 （ちなみに、`View more race tracks`をクリックすると30種類くらいコースがありました）
 
-![step4.png](https://images.ryu-ki-learn.com/deepracer-first-try/a8d1ad73-1b96-4e89-8699-d2afa7bf1a12.png)
+![コースの選択画面。3つのコースのうちForever Racewayと、反時計回りを選択している](https://images.ryu-ki-learn.com/deepracer-first-try/a8d1ad73-1b96-4e89-8699-d2afa7bf1a12.png)
 
 
 #### 1-2. レースタイプとトレーニングアルゴリズムの設定
@@ -124,7 +124,7 @@ https://aws.amazon.com/jp/deepracer/faqs/?nc=sn&loc=8
 
 今回、トレーニングアルゴリズムはデフォルトであるPROを選択します。
 
-![step5.png](https://images.ryu-ki-learn.com/deepracer-first-try/b4b4ccf5-119b-439c-92f7-f24453cfd490.png)
+![レースタイプにTime trial、トレーニングアルゴリズムにPPOを選択した画面](https://images.ryu-ki-learn.com/deepracer-first-try/b4b4ccf5-119b-439c-92f7-f24453cfd490.png)
 
 
 #### 1-3. アクションスペースの設定
@@ -136,21 +136,21 @@ https://aws.amazon.com/jp/deepracer/faqs/?nc=sn&loc=8
 
 アクションスペースについてはいったんよしなにやってもらいたいと思うので、今回は、`Continuous action space`を選択します。
 
-![step6.png](https://images.ryu-ki-learn.com/deepracer-first-try/e80248bf-2209-4b32-9579-25a58a85d94f.png)
+![アクションスペースの選択画面。Continuous action spaceを選択している](https://images.ryu-ki-learn.com/deepracer-first-try/e80248bf-2209-4b32-9579-25a58a85d94f.png)
 
 `Continuous action space`の詳細設定はデフォルトにしています。
 実際は、`Steering angle`（前輪の角度）や`Speed`（最高速度・最低速度）を細かく設定することができます。
 
-![step7.png](https://images.ryu-ki-learn.com/deepracer-first-try/160da7d3-6b5e-43a3-bb0b-7c7644284bed.png)
+![Continuous action spaceの詳細設定。前輪の角度と、最低速度、最高速度を指定する欄がある](https://images.ryu-ki-learn.com/deepracer-first-try/160da7d3-6b5e-43a3-bb0b-7c7644284bed.png)
 
 #### 1-4. マシンの設定
 現在は1種類しかないようです。
 
-![step8.png](https://images.ryu-ki-learn.com/deepracer-first-try/12c5fa4b-ec60-4387-a9fd-f669c68a33b0.png)
+![マシンの選択画面。The Original DeepRacerの1種類だけが表示されている](https://images.ryu-ki-learn.com/deepracer-first-try/12c5fa4b-ec60-4387-a9fd-f669c68a33b0.png)
 
 #### 1-5. 報酬関数の設定
 
-![step9.png](https://images.ryu-ki-learn.com/deepracer-first-try/88e09101-aad3-4e90-954c-d42ada510060.png)
+![報酬関数の設定画面。コードエディタにデフォルトのPythonのコードが表示されている](https://images.ryu-ki-learn.com/deepracer-first-try/88e09101-aad3-4e90-954c-d42ada510060.png)
 
 デフォルトでは以下のような実装がされています。
 簡単に説明すると、**車体がコースの中央から逸れるほど報酬が少なくなる**ような記述がされています。
@@ -189,22 +189,22 @@ def reward_function(params):
 最後に、トレーニングの停止条件と、モデルのレース参加の設定をします。
 今回はお試しなのでいったん5分で設定します。
 
-![step10.png](https://images.ryu-ki-learn.com/deepracer-first-try/e3575c4e-6504-465a-b606-c9a7002b6c05.png)
+![トレーニングの停止条件の画面。最大時間に5分を設定し、レースへの自動参加は選択していない](https://images.ryu-ki-learn.com/deepracer-first-try/e3575c4e-6504-465a-b606-c9a7002b6c05.png)
 
 ### 2. モデルのトレーニング
 モデルの作成ができればトレーニングを実施します。
 
-![step11.png](https://images.ryu-ki-learn.com/deepracer-first-try/e85c53d8-3ed5-48ac-ad88-c832e3f21b8d.png)
+![DemoModelのトレーニングが完了した画面。レースタイプやハイパーパラメータなどの設定が表示されている](https://images.ryu-ki-learn.com/deepracer-first-try/e85c53d8-3ed5-48ac-ad88-c832e3f21b8d.png)
 
 ### 3. モデルの評価
 トレーニングが完了できれば、評価を行います。
 評価は実際にコースを3周走らせ、そのタイムを計測します。
 
-![image.png](https://images.ryu-ki-learn.com/deepracer-first-try/9df8b4b7-cf66-4336-8bdb-0f4ca0b17d34.png)
+![モデルの評価結果の画面。3周のタイムがいずれも1分4〜5秒台で表示されている](https://images.ryu-ki-learn.com/deepracer-first-try/9df8b4b7-cf66-4336-8bdb-0f4ca0b17d34.png)
 
 このような形でどのように走行しているか確認することができます。
 
-![demo_eval.gif](https://images.ryu-ki-learn.com/deepracer-first-try/62ca1e64-68e4-41ac-9700-883b59415f50.gif)
+![評価中の走行の様子。シミュレーション映像の中でマシンがコースを走っている](https://images.ryu-ki-learn.com/deepracer-first-try/62ca1e64-68e4-41ac-9700-883b59415f50.gif)
 
 ほぼ学習できていないので、大きくコースアウトしてしまっていることがわかります。
 

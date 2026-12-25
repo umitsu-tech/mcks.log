@@ -51,9 +51,9 @@ https://qiita.com/ymd65536/items/14f6dc1164cbf83b7de8
 
 雑に Claude にテストデータを作ってもらい、それらを S3 に置きました。
 
-![image.png](https://images.ryu-ki-learn.com/cloudshell-duckdb-s3/6352894c-6a82-478f-934e-000a0e701db3.png)
+![Claudeにテスト用のCSVファイルを3つ作ってもらった画面。右側にid、name、ageなどの列が表示されている](https://images.ryu-ki-learn.com/cloudshell-duckdb-s3/6352894c-6a82-478f-934e-000a0e701db3.png)
 
-![image.png](https://images.ryu-ki-learn.com/cloudshell-duckdb-s3/388d0999-b22e-4be1-9b9b-3abec7047a9c.png)
+![S3バケットの画面。data1.csv、data2.csv、data3.csvが置かれている](https://images.ryu-ki-learn.com/cloudshell-duckdb-s3/388d0999-b22e-4be1-9b9b-3abec7047a9c.png)
 
 ### Step 1：DuckDBのインストール
 
@@ -63,7 +63,7 @@ CloudShellで以下のコマンドを実行します。
 curl https://install.duckdb.org | sh
 ```
 
-![image.png](https://images.ryu-ki-learn.com/cloudshell-duckdb-s3/0ead12f3-1bd1-4b95-9a49-b795672ea97a.png)
+![CloudShellでDuckDBのインストールが完了した画面。アスキーアートのロゴが表示されている](https://images.ryu-ki-learn.com/cloudshell-duckdb-s3/0ead12f3-1bd1-4b95-9a49-b795672ea97a.png)
 
 これだけでDuckDBが使えるようになります（ダックかわいい）。インストール方法の詳細は以下の Installation ページをご確認ください。
 
@@ -75,7 +75,7 @@ https://duckdb.org/docs/installation/
 duckdb
 ```
 
-![image.png](https://images.ryu-ki-learn.com/cloudshell-duckdb-s3/23696aa7-3120-4c4e-8de0-9553370e0486.png)
+![CloudShellでDuckDBを起動した画面](https://images.ryu-ki-learn.com/cloudshell-duckdb-s3/23696aa7-3120-4c4e-8de0-9553370e0486.png)
 
 ### Step 2：httpfs拡張のインストールと認証設定
 
@@ -93,7 +93,7 @@ CREATE SECRET (
 );
 ```
 
-![image.png](https://images.ryu-ki-learn.com/cloudshell-duckdb-s3/575d6d8f-7e4a-4878-b657-17889b4aff4b.png)
+![httpfs拡張のインストールと認証情報の設定が成功した画面](https://images.ryu-ki-learn.com/cloudshell-duckdb-s3/575d6d8f-7e4a-4878-b657-17889b4aff4b.png)
 
 これらのコマンドの詳細は以下のページを参照してください。
 
@@ -119,13 +119,13 @@ CREATE TABLE users AS SELECT * FROM read_csv('s3://duckdb-demo-20251128/*.csv');
 SELECT * FROM users;
 ```
 
-![image.png](https://images.ryu-ki-learn.com/cloudshell-duckdb-s3/25e149a4-e3e5-49b6-943c-0029a18c7f6b.png)
+![S3のCSVから作ったusersテーブルの全15行を表示した画面](https://images.ryu-ki-learn.com/cloudshell-duckdb-s3/25e149a4-e3e5-49b6-943c-0029a18c7f6b.png)
 
 ```sql
 SELECT * FROM users ORDER BY salary DESC, age DESC;
 ```
 
-![image.png](https://images.ryu-ki-learn.com/cloudshell-duckdb-s3/a59c1992-44e9-453d-85c6-a4130cbb0244.png)
+![usersテーブルを給与の高い順に並べ替えて表示した画面](https://images.ryu-ki-learn.com/cloudshell-duckdb-s3/a59c1992-44e9-453d-85c6-a4130cbb0244.png)
 
 きちんと値を取得できていることが分かります。
 
@@ -140,7 +140,7 @@ SELECT * FROM read_csv('s3://duckdb-demo-20251128/data1.csv') limit 3;
 SELECT * FROM read_csv('s3://duckdb-demo-20251128/*.csv');
 ```
 
-![image.png](https://images.ryu-ki-learn.com/cloudshell-duckdb-s3/66b7f2e3-155a-440f-a54f-4c4f15f80ebd.png)
+![read_csvでS3のCSVを直接読み込み、1ファイルの先頭3行と、全ファイルの15行を表示した画面](https://images.ryu-ki-learn.com/cloudshell-duckdb-s3/66b7f2e3-155a-440f-a54f-4c4f15f80ebd.png)
 
 ## うまくいかないときは
 
@@ -152,7 +152,7 @@ aws s3 cp s3://duckdb-demo-20251128/data1.csv data
 
 https://docs.aws.amazon.com/cli/latest/reference/s3/cp.html
 
-![image.png](https://images.ryu-ki-learn.com/cloudshell-duckdb-s3/bbf1ef05-2bee-48d9-8a77-c86c31fc5d85.png)
+![dataディレクトリに3つのCSVファイルがコピーされたことを確認した画面](https://images.ryu-ki-learn.com/cloudshell-duckdb-s3/bbf1ef05-2bee-48d9-8a77-c86c31fc5d85.png)
 
 read_csv に渡すパスを変えるだけで、基本的には同じ要領でデータを扱うことができます。
 
@@ -160,7 +160,7 @@ read_csv に渡すパスを変えるだけで、基本的には同じ要領で�
 SELECT * FROM read_csv('data/*.csv');
 ```
 
-![image.png](https://images.ryu-ki-learn.com/cloudshell-duckdb-s3/845ec075-bda5-423d-811b-ed3bec43465b.png)
+![ローカルにコピーしたCSVをread_csvで読み込み、15行を表示した画面](https://images.ryu-ki-learn.com/cloudshell-duckdb-s3/845ec075-bda5-423d-811b-ed3bec43465b.png)
 
 また、認証周りについて知りたい方は、以下の記事がとても参考になります。
 

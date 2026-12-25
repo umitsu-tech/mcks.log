@@ -106,7 +106,7 @@ qiitaStats:
 現在私は、AWSのサービスを組み合わせたシステム構築に取り組んでいます。
 例えば、LambdaやDynamoDB、S3、EventBridge、Bedrockなどのサービスを組み合わせた「ニュースレコメンドシステム」を試作中です。以下の画像が仮の構成図です。
 
-![news_recommend.png](https://images.ryu-ki-learn.com/quantity-vs-quality/4749e7b1-209f-4f42-90c6-d8cb775ea33b.png)
+![ニュースレコメンドシステムの構成図。EventBridgeが毎朝7時にStep Functionsを起動し、LambdaとBedrockで選んだ記事をSlackなどに送る](https://images.ryu-ki-learn.com/quantity-vs-quality/4749e7b1-209f-4f42-90c6-d8cb775ea33b.png)
 
 
 こういった取り組みは、「**とにかく手を動かして試す → 気づきやハマりどころを記録する → アウトプットする**」という流れを意識しています。

@@ -157,7 +157,7 @@ ffprobe -v error \
 
 実際のファイルも確認してみます。
 
-![image.png](https://images.ryu-ki-learn.com/macos-test-audio-for-speech-recognition/76a4cfc8-8d63-4d88-9192-ba3e9deea3f4.png)
+![生成した音声ファイルtest_5min_phase3を再生している画面。長さは約2分37秒](https://images.ryu-ki-learn.com/macos-test-audio-for-speech-recognition/76a4cfc8-8d63-4d88-9192-ba3e9deea3f4.png)
 
 ちゃんと音声ファイルが作成できていました。一方で確認したところ全然5分ではありませんでした。原因はテキスト量の不足で、`say` の読み上げ速度に対して原稿が短すぎたためです。5分の音声を作りたい場合はもう少し長いテキストを用意するとよさそうです。今回は動作確認に困らないかと思うのでよしとしています。
 

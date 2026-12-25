@@ -15,7 +15,7 @@ qiitaStats:
 # はじめに
 以前、GitHubで管理しているhtmlファイルを更新すると、**自動的にS3上のファイルが更新され、CloudFrontのキャッシュも無効化される環境**を構築しました。
 
-![profile_domain_cicd.png](https://images.ryu-ki-learn.com/static-site-cicd-best-practices/a725ce7d-fc8c-454c-bc8e-26d809b91eca.png)
+![構成図。developへのpushでGitHub Actionsが動き、S3へのデプロイとCloudFrontのキャッシュ削除を行う](https://images.ryu-ki-learn.com/static-site-cicd-best-practices/a725ce7d-fc8c-454c-bc8e-26d809b91eca.png)
 
 https://qiita.com/ryu-ki/items/4117fc08969d055358f5
 
@@ -123,7 +123,7 @@ IAMユーザーの権限有効時間：24時間365日（永続的）
    - プロバイダーのURL：`https://token.actions.githubusercontent.com`
    - 対象者：`sts.amazonaws.com`
 
-![image.png](https://images.ryu-ki-learn.com/static-site-cicd-best-practices/6001e0aa-f563-48fd-9d23-f182e0122f88.png)
+![IAMのIDプロバイダーの追加画面。OpenID Connectを選び、プロバイダのURLと対象者を入力している](https://images.ryu-ki-learn.com/static-site-cicd-best-practices/6001e0aa-f563-48fd-9d23-f182e0122f88.png)
 
 #### 1.2 IAMロールの作成
 
@@ -135,7 +135,7 @@ IAMユーザーの権限有効時間：24時間365日（永続的）
    - GitHub organization：個人アカウントなのでGitHubユーザー名
    - GitHub repository：利用するリポジトリ名
 
-![image.png](https://images.ryu-ki-learn.com/static-site-cicd-best-practices/f542ad9d-55e8-45a3-835d-54a86363fe9c.png)
+![IAMロールの作成画面。ウェブアイデンティティを選び、GitHubのプロバイダーとリポジトリ名を指定している](https://images.ryu-ki-learn.com/static-site-cicd-best-practices/f542ad9d-55e8-45a3-835d-54a86363fe9c.png)
 
 
 
@@ -147,7 +147,7 @@ IAMユーザーの権限有効時間：24時間365日（永続的）
 #### 1.4 ロール名の設定
 最後にロール名を入力し、権限などの確認をしてロールを作成します。
 
-![image.png](https://images.ryu-ki-learn.com/static-site-cicd-best-practices/476dbfa0-41ed-477d-ac8a-0b87d1cb8a02.png)
+![ロールの確認画面。ロール名はGitHubActions-S3Deploy-Roleで、S3とCloudFrontのポリシーが付いている](https://images.ryu-ki-learn.com/static-site-cicd-best-practices/476dbfa0-41ed-477d-ac8a-0b87d1cb8a02.png)
 
 AWS側の作業は以上で終了です。
 
@@ -207,7 +207,7 @@ jobs:
 
 私の場合は最終的に以下のようになりました。
 
-![GuyE0tfWwAApW0u.png](https://images.ryu-ki-learn.com/static-site-cicd-best-practices/d3d07b82-6126-4b16-91b0-61c7ede0bdba.png)
+![整理後のRepository secrets。AWS_ACCOUNT_ID、AWS_REGION、CLOUDFRONT_DISTRIBUTION_ID、S3_BUCKET_NAMEの4つが並んでいる](https://images.ryu-ki-learn.com/static-site-cicd-best-practices/d3d07b82-6126-4b16-91b0-61c7ede0bdba.png)
 
 以上で作業としては完了です。
 
@@ -215,7 +215,7 @@ jobs:
 
 最後に適当に変更して、developブランチへプッシュしてみましょう。
 
-![image.png](https://images.ryu-ki-learn.com/static-site-cicd-best-practices/80a6b25a-3fad-44bd-a5ad-b15b2cced2c7.png)
+![GitHub Actionsの実行結果。developブランチへのpushによるDeploy to S3が成功している](https://images.ryu-ki-learn.com/static-site-cicd-best-practices/80a6b25a-3fad-44bd-a5ad-b15b2cced2c7.png)
 
 無事、問題なく動いてくれてそうですね。以上で移行は完了です。
 
