@@ -11,6 +11,7 @@ import remarkQiitaNote from './src/lib/remark-qiita-note.mjs';
 import remarkSpeakerDeck from './src/lib/remark-speaker-deck.mjs';
 import markdownCacheKey from './src/lib/markdown-cache-key.mjs';
 import searchIndex from './src/integrations/search-index.mjs';
+import rehypeArticleImage from './src/lib/rehype-article-image.mjs';
 import rehypeTableScroll from './src/lib/rehype-table-scroll.mjs';
 
 // https://astro.build/config
@@ -21,8 +22,9 @@ export default defineConfig({
 	markdown: {
 		processor: unified({
 			// rehypeTableScroll: 表を横スクロールできる枠で包む（src/lib/rehype-table-scroll.mjs）
+			// rehypeArticleImage: 本文の画像に遅延読み込みと寸法を付ける（src/lib/rehype-article-image.mjs）
 			// markdownCacheKey: プラグインを直したときに記事のキャッシュを消すための目印（src/lib/markdown-cache-key.mjs）
-			rehypePlugins: [rehypeTableScroll, markdownCacheKey],
+			rehypePlugins: [rehypeTableScroll, rehypeArticleImage, markdownCacheKey],
 			// remarkLinkCard: Qiitaと同様に「URLだけの行」をビルド時にリンクカード化する。
 			// インラインリンク（[text](url)）は変換されない。画像URLはカード化せず素通しする。
 			// remarkSpeakerDeck: Speaker DeckのプレイヤーURLだけをiframeに変換する。

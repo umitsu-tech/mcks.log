@@ -38,6 +38,7 @@ npm run build
 - URLだけの行はリンクカードに展開される（note内でも可、URLの前後に空行が必要）。インラインリンクと画像URLは変換されない
 - ```mermaid ブロックはブラウザ側でSVGに描画される（記事ページ限定・図があるページだけmermaid.jsを遅延読み込み。実装: src/layouts/BlogPost.astro のscript）
 - 画像はリポジトリに置かず、外部CDN（images.ryu-ki-learn.com）のURLを `![説明](URL)` で参照する
+- 本文の画像には、ビルド時に遅延読み込み（2枚目以降）と `width` / `height` が自動で付く。寸法はビルド時に画像を取りに行って調べ、失敗しても警告（`[article-image]`）だけ出して寸法なしで続ける（実装: src/lib/rehype-article-image.mjs、経緯: issue #71）
 - 記事ごとのOG画像（SNSシェア時のサムネ）はビルド時に自動生成される（`/og/<コレクション>/<id>.png`、実装: src/lib/og-image.ts + src/pages/og/）。frontmatterで `heroImage` を設定した記事はそちらが優先。記事以外のページはサイト共通の og-default.png
 - tech以外（travel / memo / stream）のカジュアル投稿は `post-blog` スキルで行える。Claude Codeでは `/post-blog`、Codexでは `$post-blog` として明示的に呼び出せる。Discord（道草/ざっくりメモ/チラ裏）・obsidian・会話テキストなど任意の入り口から、誤字脱字の自動修正→一括確認→mainへのpushまでを一括実行する（正本: `.claude/skills/post-blog/SKILL.md`、Codex向けリンク: `.agents/skills/post-blog`、経緯: issue #8）
 
