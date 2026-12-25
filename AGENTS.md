@@ -36,6 +36,7 @@ npm run build
 - streamコレクションはfrontmatterに `format: dialogue` を書くと `@speaker: ` 記法の対話ログ形式で表示される。地の文は `@note:`（記法の見本: src/content/stream/dialogue-format-sample.md、実装: src/lib/remark-dialogue.mjs、経緯: issue #12 / PR #13）
 - Markdownのプラグイン（`src/lib/remark-*.mjs` / `rehype-*.mjs`）か package-lock.json を変えると、次のビルドで全記事のキャッシュが自動で消えて作り直される（手で `.astro` を消す必要はない）。検知はファイル名で行うので、新しいプラグインも `remark-` / `rehype-` で始まる名前にする（実装: src/lib/markdown-cache-key.mjs、経緯: issue #43）
 - URLだけの行はリンクカードに展開される（note内でも可、URLの前後に空行が必要）。インラインリンクと画像URLは変換されない
+- 移植済みの自分の記事へのリンクは、原稿では Qiita の URL（`qiita.com/ryu-ki/items/<id>`）のままでよい。ビルド時に frontmatter の `qiitaId` と突き合わせて mcks.log のページへのリンク・リンクカードに変わる。未移植の記事へのリンクは Qiita のまま残り、移植すると次のビルドで切り替わる（実装: src/lib/remark-own-qiita-link.mjs、経緯: issue #70。公開済みの記事のファイル名かタイトルを変えたときだけ、リンク元のキャッシュが古いまま残るので注意）
 - ```mermaid ブロックはブラウザ側でSVGに描画される（記事ページ限定・図があるページだけmermaid.jsを遅延読み込み。実装: src/layouts/BlogPost.astro のscript）
 - 画像はリポジトリに置かず、外部CDN（images.ryu-ki-learn.com）のURLを `![説明](URL)` で参照する
 - 本文の画像には、ビルド時に遅延読み込み（2枚目以降）と `width` / `height` が自動で付く。寸法はビルド時に画像を取りに行って調べ、失敗しても警告（`[article-image]`）だけ出して寸法なしで続ける（実装: src/lib/rehype-article-image.mjs、経緯: issue #71）

@@ -7,6 +7,7 @@ import { defineConfig } from 'astro/config';
 import remarkLinkCard from 'remark-link-card-plus';
 import remarkCodeFilename from './src/lib/remark-code-filename.mjs';
 import remarkDialogue from './src/lib/remark-dialogue.mjs';
+import remarkOwnQiitaLink from './src/lib/remark-own-qiita-link.mjs';
 import remarkQiitaNote from './src/lib/remark-qiita-note.mjs';
 import remarkSpeakerDeck from './src/lib/remark-speaker-deck.mjs';
 import markdownCacheKey from './src/lib/markdown-cache-key.mjs';
@@ -28,6 +29,8 @@ export default defineConfig({
 			// remarkLinkCard: Qiitaと同様に「URLだけの行」をビルド時にリンクカード化する。
 			// インラインリンク（[text](url)）は変換されない。画像URLはカード化せず素通しする。
 			// remarkSpeakerDeck: Speaker DeckのプレイヤーURLだけをiframeに変換する。
+			// remarkOwnQiitaLink: 移植済みの自分の記事へのQiitaのリンクをサイト内へ向ける
+			// （src/lib/remark-own-qiita-link.mjs。リンクカードより先に実行する）
 			// remarkQiitaNote: Qiita互換の :::note 記法（src/lib/remark-qiita-note.mjs）
 			// remarkDialogue: stream対話ログ形式の @speaker: 記法（src/lib/remark-dialogue.mjs）
 			// remarkCodeFilename: Qiita互換の ```言語:ファイル名 記法（src/lib/remark-code-filename.mjs）
@@ -38,6 +41,7 @@ export default defineConfig({
 			// 見た目はいずれもglobal.css参照
 			remarkPlugins: [
 				remarkSpeakerDeck,
+				remarkOwnQiitaLink,
 				[
 					remarkLinkCard,
 					{
