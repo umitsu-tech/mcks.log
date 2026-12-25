@@ -9,6 +9,7 @@ import remarkCodeFilename from './src/lib/remark-code-filename.mjs';
 import remarkDialogue from './src/lib/remark-dialogue.mjs';
 import remarkQiitaNote from './src/lib/remark-qiita-note.mjs';
 import remarkSpeakerDeck from './src/lib/remark-speaker-deck.mjs';
+import markdownCacheKey from './src/lib/markdown-cache-key.mjs';
 import searchIndex from './src/integrations/search-index.mjs';
 import rehypeTableScroll from './src/lib/rehype-table-scroll.mjs';
 
@@ -20,7 +21,8 @@ export default defineConfig({
 	markdown: {
 		processor: unified({
 			// rehypeTableScroll: 表を横スクロールできる枠で包む（src/lib/rehype-table-scroll.mjs）
-			rehypePlugins: [rehypeTableScroll],
+			// markdownCacheKey: プラグインを直したときに記事のキャッシュを消すための目印（src/lib/markdown-cache-key.mjs）
+			rehypePlugins: [rehypeTableScroll, markdownCacheKey],
 			// remarkLinkCard: Qiitaと同様に「URLだけの行」をビルド時にリンクカード化する。
 			// インラインリンク（[text](url)）は変換されない。画像URLはカード化せず素通しする。
 			// remarkSpeakerDeck: Speaker DeckのプレイヤーURLだけをiframeに変換する。
