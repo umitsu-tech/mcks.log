@@ -6,6 +6,24 @@
 import { inferRemoteSize } from 'astro/assets/utils';
 
 const TIMEOUT_MS = 10_000;
+/** 画像の多い記事で一度に取りに行くと時間切れになるので、同時に調べる枚数を絞る */
+const CONCURRENCY = 8;
+
+let running = 0;
+const waiting = [];
+
+async function withLimit(task) {
+	if (running < CONCURRENCY) running++;
+	else await new Promise((resolve) => waiting.push(resolve));
+	try {
+		return await task();
+	} finally {
+		// 待っている処理があれば枠をそのまま譲る
+		const next = waiting.shift();
+		if (next) next();
+		else running--;
+	}
+}
 
 /** 同じ画像を何度も取りに行かないための、1回のビルドの間だけのキャッシュ */
 const sizes = new Map();
@@ -28,7 +46,7 @@ async function fetchSize(url) {
 }
 
 function getSize(url) {
-	if (!sizes.has(url)) sizes.set(url, fetchSize(url));
+	if (!sizes.has(url)) sizes.set(url, withLimit(() => fetchSize(url)));
 	return sizes.get(url);
 }
 
