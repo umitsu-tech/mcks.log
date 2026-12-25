@@ -59,11 +59,27 @@ const hasToc = tocHeadings.length > 0;
 			.meta {
 				display: flex;
 				flex-wrap: wrap;
-				align-items: baseline;
-				gap: 0.2em 0.9em;
+				align-items: center;
+				gap: 0.4em 0.9em;
 				font-family: var(--font-mono);
 				font-size: 0.82em;
 				color: var(--muted);
+			}
+			/* 日付と同じ薄い文字だと見落とされるので、草色の下地と濃い文字で目に留まるようにする（issue #84） */
+			.reading-time {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.4em;
+				padding: 0.1em 0.8em;
+				border-radius: 999px;
+				background: var(--accent-soft);
+				color: var(--ink-strong);
+				font-size: 1.08em;
+				font-weight: 600;
+			}
+			.reading-time svg {
+				flex-shrink: 0;
+				color: var(--accent);
 			}
 			.section {
 				font-size: 0.88em;
@@ -171,7 +187,17 @@ const hasToc = tocHeadings.length > 0;
 								</span>
 							)
 						}
-						{minutesToRead && <span>約{minutesToRead}分で読めます</span>}
+						{
+							minutesToRead && (
+								<span class="reading-time">
+									<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<circle cx="12" cy="12" r="9.5" />
+										<path d="M12 6.5V12l3.5 2" />
+									</svg>
+									約{minutesToRead}分で読めます
+								</span>
+							)
+						}
 					</div>
 					<h1>{title}</h1>
 					{/* タグが無い記事でもシェアボタンだけ右端に出すため、行自体は常に描画する */}
