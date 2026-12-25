@@ -14,7 +14,7 @@ qiitaStats:
 
 ## はじめに
 
-![image.png](https://images.ryu-ki-learn.com/qiita-weekly-posting-one-year/b2d94ba6-235d-40f2-b21d-9ee7322ff65b.png)
+![Qiitaの「52週連続投稿」バッジを獲得した通知](https://images.ryu-ki-learn.com/qiita-weekly-posting-one-year/b2d94ba6-235d-40f2-b21d-9ee7322ff65b.png)
 
 Qiita への週1ブログ投稿が1年続いたので簡単に振り返りたいと思います。
 
@@ -36,7 +36,7 @@ Qiita への週1ブログ投稿が1年続いたので簡単に振り返りたい
 
 簡単ではありますが、まずは数字で振り返っておこうと思います。
 
-![IMG_3910.jpeg](https://images.ryu-ki-learn.com/qiita-weekly-posting-one-year/528faf77-b1e7-4365-93a4-a2aa6d8849df.jpeg)
+![Qiitaのプロフィール。2044 Contributions、投稿90、フォロー17、フォロワー90](https://images.ryu-ki-learn.com/qiita-weekly-posting-one-year/528faf77-b1e7-4365-93a4-a2aa6d8849df.jpeg)
 
 一昨年の年末にQiita自体は始めたので、1年でだいたい70-80本くらい書いていることになっていそうです。
 

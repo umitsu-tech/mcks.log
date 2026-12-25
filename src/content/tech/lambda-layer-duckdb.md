@@ -97,7 +97,7 @@ https://docs.aws.amazon.com/ja_jp/lambda/latest/dg/gettingstarted-limits.html
 
 
 ついでに、Amazon Q Developer CLIでも確認してもらいました。
-![image.png](https://images.ryu-ki-learn.com/lambda-layer-duckdb/a1613009-4b5a-4d3c-9001-f216c2a902a8.png)
+![Amazon Q Developer CLIで確認した結果。duckdb_layer.zipのサイズは20MB](https://images.ryu-ki-learn.com/lambda-layer-duckdb/a1613009-4b5a-4d3c-9001-f216c2a902a8.png)
 
 以上で、AWS Lambdaで使用できるDuckDBライブラリを含むLambda Layer用のzipファイルが作成されました。このzipファイルをマネコンまたはAWS CLIを使用してアップロードすることで、Lambda関数からDuckDBライブラリを利用できるようになります。
 
@@ -131,7 +131,7 @@ aws lambda publish-layer-version \
     - アップロードするzipファイルへのパス
 
 マネコンから確認すると、きちんと作成されていることも確認できます。
-![image.png](https://images.ryu-ki-learn.com/lambda-layer-duckdb/6be09030-b107-40ed-bd87-08c83a5584f6.png)
+![Lambdaレイヤーの一覧。duckdb-layer-python312のバージョン1が作成されている](https://images.ryu-ki-learn.com/lambda-layer-duckdb/6be09030-b107-40ed-bd87-08c83a5584f6.png)
 
 
 ### 2. 作成したレイヤーをLambdaに適用
@@ -155,7 +155,7 @@ aws lambda update-function-configuration \
         - ARNとバージョンの指定が必要
 
 こちらもマネコンから確認したところ、問題なく適用できていそうです。
-![image.png](https://images.ryu-ki-learn.com/lambda-layer-duckdb/7e09628d-ee3e-4ee1-9da1-507539067dc4.png)
+![Lambda関数のレイヤー欄。duckdb-layer-python312が適用されている](https://images.ryu-ki-learn.com/lambda-layer-duckdb/7e09628d-ee3e-4ee1-9da1-507539067dc4.png)
 
 # まとめ
 - Zipファイル作成時

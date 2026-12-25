@@ -66,21 +66,21 @@ https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/
 
 最初の選択肢は Connect a domain です。Transfer a domain はレジストラごと移管するメニューなので、今回の方針とは違います。
 
-![](https://images.ryu-ki-learn.com/route53-to-cloudflare-nameserver-migration/add-a-site-menu.png)
+![CloudflareのDomainsの画面。右上のAdd domainのボタンが枠で囲まれている](https://images.ryu-ki-learn.com/route53-to-cloudflare-nameserver-migration/add-a-site-menu.png)
 
-![](https://images.ryu-ki-learn.com/route53-to-cloudflare-nameserver-migration/connect-a-domain-selected.png)
+![Add a siteの画面。3つの選択肢のうち、Connect a domainが枠で囲まれている](https://images.ryu-ki-learn.com/route53-to-cloudflare-nameserver-migration/connect-a-domain-selected.png)
 
 ドメイン名を入れて Free プランを選ぶと、追加の設定画面が出ます。Import DNS records は Automatic のまま進みました。ここで既存レコードの自動スキャンが走ります。
 
-![](https://images.ryu-ki-learn.com/route53-to-cloudflare-nameserver-migration/connect-your-domain-form.png)
+![Connect your domainの画面。ドメイン名にryu-ki-learn.comを入力し、Import DNS recordsはAutomaticになっている](https://images.ryu-ki-learn.com/route53-to-cloudflare-nameserver-migration/connect-your-domain-form.png)
 
-![](https://images.ryu-ki-learn.com/route53-to-cloudflare-nameserver-migration/select-free-plan.png)
+![プランの選択画面。Free、Pro、Business、Enterpriseのうち、Freeが枠で囲まれている](https://images.ryu-ki-learn.com/route53-to-cloudflare-nameserver-migration/select-free-plan.png)
 
 ## 1.5. 自動スキャンの結果を確認
 
 スキャン結果は「8 A records」でした。一見それらしく見えますが、そのまま使うと事故ります。
 
-![](https://images.ryu-ki-learn.com/route53-to-cloudflare-nameserver-migration/scan-result-8-a-records.png)
+![自動スキャンで見つかったDNSレコードの一覧。8本のAレコードがすべてProxiedになっている](https://images.ryu-ki-learn.com/route53-to-cloudflare-nameserver-migration/scan-result-8-a-records.png)
 
 問題は 3 つありました。
 
@@ -97,7 +97,7 @@ https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-c
 :::note
 （おまけ）登録されていたレコードを一括削除しようとすると、`DELETE` の入力を求められました。
 
-![](https://images.ryu-ki-learn.com/route53-to-cloudflare-nameserver-migration/delete-records-confirm.png)
+![DNSレコードの削除の確認画面。7件の削除のために、入力欄にDELETEと入力している](https://images.ryu-ki-learn.com/route53-to-cloudflare-nameserver-migration/delete-records-confirm.png)
 :::
 
 ## 2. レコードを直して事前に確認
@@ -112,7 +112,7 @@ aws route53 list-resource-record-sets --hosted-zone-id <ZONE_ID> --output json
 
 https://developers.cloudflare.com/dns/cname-flattening/
 
-![](https://images.ryu-ki-learn.com/route53-to-cloudflare-nameserver-migration/fixed-dns-records.png)
+![作り直したDNSレコードの一覧。4本のCNAMEレコードがすべてDNS onlyになっている](https://images.ryu-ki-learn.com/route53-to-cloudflare-nameserver-migration/fixed-dns-records.png)
 
 そして切り替えの前に、Cloudflare に割り当てられたネームサーバーへ直接問い合わせて、Route 53 と同じ答えが返ることを確認しておきます。
 
@@ -136,11 +136,11 @@ https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-name-servers-gl
 
 AWS の 4 本のネームサーバーを削除し、
 
-![](https://images.ryu-ki-learn.com/route53-to-cloudflare-nameserver-migration/edit-nameservers-dialog.png)
+![Route53のドメインの詳細画面。ネームサーバーにAWSの4本が表示され、更新が反映されるまで最大24時間かかる場合があると書かれている](https://images.ryu-ki-learn.com/route53-to-cloudflare-nameserver-migration/edit-nameservers-dialog.png)
 
 Cloudflare の 2 本に書き換えて保存します。
 
-![](https://images.ryu-ki-learn.com/route53-to-cloudflare-nameserver-migration/nameservers-updated.png)
+![Route53のドメインの詳細画面。ネームサーバーがCloudflareの2本に変わっている](https://images.ryu-ki-learn.com/route53-to-cloudflare-nameserver-migration/nameservers-updated.png)
 
 ## 4. 反映を確認
 

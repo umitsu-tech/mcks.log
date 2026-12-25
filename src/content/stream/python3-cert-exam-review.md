@@ -44,7 +44,7 @@ https://www.pythonic-exam.com/exam/basic
 
 **取得点：875点 / 合格点：700点**
 
-![image.png](https://images.ryu-ki-learn.com/python3-cert-exam-review/2c4b206a-cbef-4fe7-88a6-26e905b50f4c.png)
+![Python 3 エンジニア認定基礎試験の結果。合格評価得点700に対して875点で合格](https://images.ryu-ki-learn.com/python3-cert-exam-review/2c4b206a-cbef-4fe7-88a6-26e905b50f4c.png)
 
 私の感覚だと、実務でPythonを使っている方なら合格は十分可能だと思います。
 ただし、後述する通り、経験者でも意外につまづくポイントがあるのではとも思いました。

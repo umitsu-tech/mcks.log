@@ -311,23 +311,23 @@ Next step: Run 'python test_policy.py' to test your Policy
 
 マネコンを確認すると、Policy が新しく表示されていました。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-policy-first-try/fdbee6f2-cd5b-4373-95b7-21a24af8a7a7.png)
+![AgentCoreのマネコンの概要画面。左のメニューにPolicy（Preview）が追加されている](https://images.ryu-ki-learn.com/agentcore-policy-first-try/fdbee6f2-cd5b-4373-95b7-21a24af8a7a7.png)
 
 PolicyEngine の詳細画面はこのようになっています。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-policy-first-try/85a81d6d-3470-473a-823d-832d4e81b739.png)
+![RefundPolicyEngineの詳細画面。関連付けたゲートウェイとポリシーが1件ずつ表示されている](https://images.ryu-ki-learn.com/agentcore-policy-first-try/85a81d6d-3470-473a-823d-832d4e81b739.png)
 
 Policy の詳細画面はこのようになっています。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-policy-first-try/d001b4cc-f712-4687-8d30-0f0af9a6bee2.png)
+![refund_limit_policyの詳細画面。1000ドル未満の返金を許可するCedarの定義が表示されている](https://images.ryu-ki-learn.com/agentcore-policy-first-try/d001b4cc-f712-4687-8d30-0f0af9a6bee2.png)
 
 編集画面を開くと、以下の通り記載されています。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-policy-first-try/e4a2f1bf-4d26-4c80-94b1-889202836ffc.png)
+![refund_limit_policyの編集画面。左に設定フォーム、右にCedarのプレビューが表示されている](https://images.ryu-ki-learn.com/agentcore-policy-first-try/e4a2f1bf-4d26-4c80-94b1-889202836ffc.png)
 
 こちらは自然言語で生成することができるようなので、試しに日本語で同様の指示を出してみたいと思います。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-policy-first-try/193d40de-323d-44b7-8fed-73ccfcb337a7.png)
+![「$1000未満の返金処理のみ実施してください。」という日本語の指示からCedarのポリシーを生成した画面](https://images.ryu-ki-learn.com/agentcore-policy-first-try/193d40de-323d-44b7-8fed-73ccfcb337a7.png)
 
 若干かっこの数が違うところはありますが、内容としては同等に見えます。便利ですね！
 個人的にはどの程度の精度で出来るのかは気になりますが、これはまた別の機会に試してみたいと思います。

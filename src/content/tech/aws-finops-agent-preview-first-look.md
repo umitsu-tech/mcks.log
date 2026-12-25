@@ -79,7 +79,7 @@ https://docs.aws.amazon.com/ja_jp/cost-management/latest/userguide/create-custom
 
 こんな感じでマネコンからは確認できます。
 
-![](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/billing-view-shared.png)
+![請求とコスト管理のメニュー。請求ビューの選択肢に、共有されたMonitoring-Viewが表示されている](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/billing-view-shared.png)
 
 この共有ビューが FinOps Agent からも見えるのか確認します。
 
@@ -91,42 +91,42 @@ https://docs.aws.amazon.com/ja_jp/cost-management/latest/userguide/create-custom
 
 早速マネコンから設定していきたいと思います。
 
-![](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/setup-start.png)
+![AWS FinOps Agent（preview）のマネコンのトップ画面。右上にGet startedボタンがある](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/setup-start.png)
 
 まず、Agent の名前と説明を設定し、
 
-![](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/setup-agent-name.png)
+![Agentの名前と説明を入力するStep 1の画面](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/setup-agent-name.png)
 
 Agent に渡すロールを用意して、（今回はデフォルトで用意してくれるものを使います）
 
-![](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/setup-agent-role.png)
+![Agent用のIAMロールを設定するStep 2の画面。ロールの自動作成を選択している](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/setup-agent-role.png)
 
 Webアプリが Agent に対して行える操作を制御するロールを用意して、（こちらもデフォルトのものを使います）
 
-![](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/setup-operator-role.png)
+![Webアプリ用のIAMロールを設定するStep 3の画面。ロールの自動作成を選択している](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/setup-operator-role.png)
 
 AWS外との連携の設定を行い、（今回は特に設定しません）
 
-![](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/setup-integrations.png)
+![外部サービスとの連携を設定するStep 4の画面。JiraとSlackが並んでいる](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/setup-integrations.png)
 
 最後に設定内容を確認すると、
 
-![](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/setup-review.png)
+![設定内容を確認するStep 5の画面。右下にCreate agentボタンがある](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/setup-review.png)
 
 Agent が作成されました。簡単ですね。
 
-![](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/setup-complete.png)
+![Agentの作成が完了し、一覧にFinOpsAgent-QiitaDemoが表示された画面](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/setup-complete.png)
 
 Open を選択することでWebアプリが別タブで開かれます。ダークですね。（ちょっと見にくいので以後はライトテーマに変えています）
 
-![](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/webapp-home.png)
+![FinOps AgentのWebアプリの画面。チャットの入力欄と依頼の例が並んでいる](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/webapp-home.png)
 
 
 ### 組織全体が見えるか確かめてみる
 
 本題です。エージェントに「Cost Explorer 経由でいくつのアカウントが見えているか」を聞いてみました。
 
-![](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/chat-single-account.png)
+![Cost Explorerで見えるアカウント数を尋ね、監視アカウントの1件だけと回答された画面](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/chat-single-account.png)
 
 見えているのは監視アカウント自身の1アカウントだけでした。マネコンの Cost Explorer では共有ビューで組織全体が見えているのに、エージェントからは見えていません。
 
@@ -134,7 +134,7 @@ Open を選択することでWebアプリが別タブで開かれます。ダー
 
 なぜ見えないのかは、エージェントが発行している Cost Explorer API のリクエストを見るとわかりました。
 
-![](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/api-request-log.png)
+![エージェントが呼び出したcost-explorerツールのリクエストとレスポンスを展開した画面](https://images.ryu-ki-learn.com/aws-finops-agent-preview-first-look/api-request-log.png)
 
 ```json
 {"end_date":"2026-06-10","operation":"getDimensionValues","dimension":"LINKED_ACCOUNT","start_date":"2026-06-01"}

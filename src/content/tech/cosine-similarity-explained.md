@@ -51,7 +51,7 @@ $$\cos(\boldsymbol a,\boldsymbol b) = \frac{\boldsymbol{a} \cdot \boldsymbol{b}}
 ### 直感的な理解
 以下の3つのベクトルの類似度を確認してみます。
 
-![cosine_similarity_plot.png](https://images.ryu-ki-learn.com/cosine-similarity-explained/b167f002-30ae-42ee-976b-88c1f86b8312.png)
+![3つのベクトルの図。vec1は(3, 4)、vec2は(4, 3)、vec3は(-3, 4)](https://images.ryu-ki-learn.com/cosine-similarity-explained/b167f002-30ae-42ee-976b-88c1f86b8312.png)
 
 以下が計算するために書いたコードです。
 

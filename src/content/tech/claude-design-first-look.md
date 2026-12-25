@@ -74,39 +74,39 @@ Figma 的な「見た目を作るツール」に、生成 AI ベースの対話�
 
 ページを開くと以下のような画面が表示されます。今回は Claude Design について解説するスライド作成を試してみたいと思います。
 
-![スクリーンショット 2026-04-19 17.11.49.png](https://images.ryu-ki-learn.com/claude-design-first-look/32ae2085-6e92-46f2-8707-1d8e70490574.png)
+![Claude Designの初期画面。左下の入力欄に、解説スライドの作成を頼むプロンプトを入力している](https://images.ryu-ki-learn.com/claude-design-first-look/32ae2085-6e92-46f2-8707-1d8e70490574.png)
 
 プロンプトを渡すと、スライド作成のための質問がいくつか提示されます。この辺りはもっと事前に準備をしておくとスキップされたり、聞かれる内容が変わったりすると思われます。今回は雑にお願いしたので、発表時間やスライド枚数などを聞かれました。
 
-![スクリーンショット 2026-04-19 17.12.31.png](https://images.ryu-ki-learn.com/claude-design-first-look/a6c42621-54fd-4f02-86ba-450ed935360d.png)
+![Claude Designからの質問の画面。発表時間、対象オーディエンス、言語などの選択肢が並んでいる](https://images.ryu-ki-learn.com/claude-design-first-look/a6c42621-54fd-4f02-86ba-450ed935360d.png)
 
 今回はとりあえず以下のように回答しました。
 
-![スクリーンショット 2026-04-19 17.16.18.png](https://images.ryu-ki-learn.com/claude-design-first-look/28b36d01-a315-4a38-bfe5-e31afb105fd3.png)
+![質問に回答した画面。10分、エンジニア・開発者、日本語のみなどを選択している](https://images.ryu-ki-learn.com/claude-design-first-look/28b36d01-a315-4a38-bfe5-e31afb105fd3.png)
 
 しばらく待つとスライドが生成されました。事前にスライドテンプレートの参考をSpeakerDeck のリンクで渡していたのですが、うまく受け取ってくれていないようです。
 
-![スクリーンショット 2026-04-19 17.34.27.png](https://images.ryu-ki-learn.com/claude-design-first-look/6ac13a8a-d28e-496f-a7b0-678f529d8941.png)
+![最初に生成されたスライド。白い背景に「Claude Design 入門」と書かれている](https://images.ryu-ki-learn.com/claude-design-first-look/6ac13a8a-d28e-496f-a7b0-678f529d8941.png)
 
 スライド画像を渡してあげるとそれなりのテンプレートで作成し直してくれました。
 
-![image.png](https://images.ryu-ki-learn.com/claude-design-first-look/39e6b786-738b-48f6-8c38-d90c1b616bd2.png)
+![作り直されたスライド。青緑色のヘッダーの付いた「基本的な使い方」のページが表示されている](https://images.ryu-ki-learn.com/claude-design-first-look/39e6b786-738b-48f6-8c38-d90c1b616bd2.png)
 
 右上のEditを選択すると、スライドの調整を行うことができます。ただ、ドラッグ操作などはできなさそうでした。
 
-![image.png](https://images.ryu-ki-learn.com/claude-design-first-look/96972a23-25f6-440b-9357-06afb0ec558f.png)
+![Editでスライドを調整している画面。右側に文字や余白などの設定項目が並んでいる](https://images.ryu-ki-learn.com/claude-design-first-look/96972a23-25f6-440b-9357-06afb0ec558f.png)
 
 ちなみに、Design Filesというタブを選択すると今回作成したプロジェクトで生成されたファイルを確認することができます。この感じだとスライドはhtmlで作られていそうですね。
 
-![image.png](https://images.ryu-ki-learn.com/claude-design-first-look/a1c238f6-d06e-4a11-b529-6072551ecc9e.png)
+![Design Filesタブの画面。HTMLのスライド2つとスクリプトなどのファイルが並んでいる](https://images.ryu-ki-learn.com/claude-design-first-look/a1c238f6-d06e-4a11-b529-6072551ecc9e.png)
 
 また、前述の通りいくつかの形式でエクスポートすることができます。今回はpptx形式で出力してみました。やはり多少崩れている部分がありますね。（今回だと右下のページ数のデザインがうまくできていない）
 
-![image.png](https://images.ryu-ki-learn.com/claude-design-first-look/ba75e26e-7268-4811-a3f2-903368745238.png)
+![pptx形式で出力したスライドを開いた画面。右下の番号の飾りが三角形から四角形に崩れている](https://images.ryu-ki-learn.com/claude-design-first-look/ba75e26e-7268-4811-a3f2-903368745238.png)
 
 Claude Design は週次で利用量が定められており、今回の作業だけで1週間分を使い切ってしまったので、検証はここで泣く泣くおわりです。
 
-![image.png](https://images.ryu-ki-learn.com/claude-design-first-look/20166c2a-59a2-47f0-be77-13fc934a17df.png)
+![プランの使用制限の画面。Claude Designの週間の使用量が100%に達している](https://images.ryu-ki-learn.com/claude-design-first-look/20166c2a-59a2-47f0-be77-13fc934a17df.png)
 
 ## おわりに
 

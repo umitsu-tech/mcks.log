@@ -27,11 +27,11 @@ qiitaStats:
 私はバージニア北部リージョンで実施しています。確認したところ、東京リージョンでも利用可能のようです。
 :::
 
-![スクリーンショット 2025-09-17 004728.png](https://images.ryu-ki-learn.com/nova-canvas-image-generation/5eccb58d-182c-48dd-894c-46c7e07be9c2.png)
+![Bedrockの画像/動画のプレイグラウンド。左にNova Canvasの設定、下にプロンプトの入力欄がある](https://images.ryu-ki-learn.com/nova-canvas-image-generation/5eccb58d-182c-48dd-894c-46c7e07be9c2.png)
 
 Action を見てみると、単なる画像生成だけでなく画像編集(置換)も可能なことがわかります。
 
-![スクリーンショット 2025-09-17 004625.png](https://images.ryu-ki-learn.com/nova-canvas-image-generation/adb9c286-14d7-4417-9f1a-a39d612c280f.png)
+![Actionの選択肢。画像の生成のほか、オブジェクトの削除や置換、背景の置換、バーチャル試着などが並んでいる](https://images.ryu-ki-learn.com/nova-canvas-image-generation/adb9c286-14d7-4417-9f1a-a39d612c280f.png)
 
 また、左のメニューにあまり聞き覚えのない項目がありました。
 
@@ -63,7 +63,7 @@ https://docs.aws.amazon.com/ja_jp/nova/latest/userguide/prompting-image-negative
 
 まずは、そのまま試してみました。数分後に以下のような画像を生成してくれました。青空をイメージしていましたが、「晴れ」という情報に引っ張られているのか、若干日が傾いている感じがしますね。
 
-![スクリーンショット 2025-09-17 000624.png](https://images.ryu-ki-learn.com/nova-canvas-image-generation/898d2ad5-279d-4add-b15c-5b3f8a231fab.png)
+![最初に生成された3枚の牧場の画像。夕日のような光の中に山と馬や牛が写っている](https://images.ryu-ki-learn.com/nova-canvas-image-generation/898d2ad5-279d-4add-b15c-5b3f8a231fab.png)
 
 ### 負のプロンプトを試す
 
@@ -71,7 +71,7 @@ https://docs.aws.amazon.com/ja_jp/nova/latest/userguide/prompting-image-negative
 
 >朝焼け・夕焼け・山
 
-![スクリーンショット 2025-09-17 001953.png](https://images.ryu-ki-learn.com/nova-canvas-image-generation/79675cbf-cd58-4b97-aa95-16eca1b464fb.png)
+![負のプロンプトを追加して生成された3枚の画像。山が消え、背景が森になっている](https://images.ryu-ki-learn.com/nova-canvas-image-generation/79675cbf-cd58-4b97-aa95-16eca1b464fb.png)
 
 山が消え、その代わり森が現れました。また、日の傾きは見られなくなりましたが、青空は見えません。以上より、私がイメージしていたものとは異なりますが、確かに負のプロンプトが効いていそうなのはわかります。
 
@@ -85,7 +85,7 @@ https://docs.aws.amazon.com/ja_jp/nova/latest/userguide/prompting-image-negative
 
 >負のプロンプト：山・森・木
 
-![スクリーンショット 2025-09-17 003226.png](https://images.ryu-ki-learn.com/nova-canvas-image-generation/27cf1de4-1903-4d91-96e4-6a9c3331e9b4.png)
+![プロンプトを改めて生成された3枚の画像。青空と草原が広がり、牛が過ごしている](https://images.ryu-ki-learn.com/nova-canvas-image-generation/27cf1de4-1903-4d91-96e4-6a9c3331e9b4.png)
 
 真ん中の画像の牛が何やら発光しているように見えますが、おおむねイメージしている画像になってきていると思います。また、ぱっと見牛ばっかりで馬がいないように見えますので、プロンプト強度を調整してどうなるか見てみたいと思います。
 
@@ -93,14 +93,14 @@ https://docs.aws.amazon.com/ja_jp/nova/latest/userguide/prompting-image-negative
 
 まずは、最大値の10にしてみます。
 
-![スクリーンショット 2025-09-17 002457.png](https://images.ryu-ki-learn.com/nova-canvas-image-generation/fa328d86-c62a-4820-bb37-44bb9ec9c840.png)
+![プロンプト強度を最大の10にして生成された3枚の画像。青空と草原に牛が写っている](https://images.ryu-ki-learn.com/nova-canvas-image-generation/fa328d86-c62a-4820-bb37-44bb9ec9c840.png)
 
 う、うーん...
 馬がいないような気がしますが、違いが分かりません。皆さんどう判断しているのでしょうか。
 
 いったん気を取り直して、続いて最小値の1.1にしてみたいと思います。
 
-![スクリーンショット 2025-09-17 003651.png](https://images.ryu-ki-learn.com/nova-canvas-image-generation/13e809a7-44c4-4419-ae51-0a219cbd9c66.png)
+![プロンプト強度を最小の1.1にして生成された3枚の画像。動物がほとんど写っていない草原の風景になっている](https://images.ryu-ki-learn.com/nova-canvas-image-generation/13e809a7-44c4-4419-ae51-0a219cbd9c66.png)
 
 こちらはわかりやすく馬や牛がいなくなっていますね。オブジェクト(?)に関する指示が無視されているイメージなんでしょうか。
 
@@ -123,7 +123,7 @@ Nova Canvasが出てくる以前から使うことのできたAmazon Titan Image
 
 後日確認したところ、想定通りのコストになっていました。
 
-![image.png](https://images.ryu-ki-learn.com/nova-canvas-image-generation/bfdd5453-a761-43c8-8a79-13aca310b59f.png)
+![2025年9月のコスト。Amazon Bedrockが0.90ドル](https://images.ryu-ki-learn.com/nova-canvas-image-generation/bfdd5453-a761-43c8-8a79-13aca310b59f.png)
 
 ## おわりに
 

@@ -49,7 +49,7 @@ sso_registration_scopes = sso:account:access                # この値そのま
 
 sandbox-sso-sessionの情報は以下の画像のようにIAM Identity Centerのコンソールから取得しました。
 
-![image.png](https://images.ryu-ki-learn.com/aws-sso-credentials-auto-refresh/fb1a0e27-8dac-4bcf-829f-14056ceadbf0.png)
+![IAM Identity Centerの認証情報の画面。SSOの開始URLとSSOリージョンが表示されている](https://images.ryu-ki-learn.com/aws-sso-credentials-auto-refresh/fb1a0e27-8dac-4bcf-829f-14056ceadbf0.png)
 
 ### AWS CLIでログインする
 configに必要な情報を記載できたので、以下コマンドで一時的な認証情報を取得します。
@@ -64,7 +64,7 @@ https://...
 
 コマンド実行後に表示されるURLにアクセスすることで、以下画像のような認証画面が表示されます。（環境によっては自動でブラウザに接続されるようです）
 
-![image.png](https://images.ryu-ki-learn.com/aws-sso-credentials-auto-refresh/7ea4d738-1fea-46c1-8a0e-4b0424519d55.png)
+![データへのアクセスを許可するかを尋ねるAWSの認証画面](https://images.ryu-ki-learn.com/aws-sso-credentials-auto-refresh/7ea4d738-1fea-46c1-8a0e-4b0424519d55.png)
 
 ### ログイン確認をする
 以下コマンドで、現在の認証情報を確認してみます。

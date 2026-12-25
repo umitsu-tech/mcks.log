@@ -223,7 +223,7 @@ claude mcp add --transport stdio --scope user discord-server-admin -- \
 
 Discord の Channels 経由で Claude Code にチャンネルの作成と削除を依頼してみました。
 
-![](https://images.ryu-ki-learn.com/claude-code-discord-custom-mcp/discord-mcp-demo.png)
+![Discordでチャンネルの作成と削除を頼み、Botがどちらも実行した画面](https://images.ryu-ki-learn.com/claude-code-discord-custom-mcp/discord-mcp-demo.png)
 
 チャンネルの作成・削除ともに問題なく動作しています。access.json の自動更新が効いているので、作成したチャンネルでそのまま Bot とやり取りできます。
 

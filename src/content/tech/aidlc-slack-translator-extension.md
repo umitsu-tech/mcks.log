@@ -24,7 +24,7 @@ AI-DLCは本来チームでの開発を想定したフレームワークで、�
 
 Slack Translator（Slackの英語メッセージをローカルLLM（Ollama）で日本語翻訳するChrome Extension）を開発しました。こちらは外部APIには一切送信せず、完全にローカルで翻訳を行います。Slack Botが使えない環境（他者管理のワークスペース）での代替手段として開発しています。
 
-![image.png](https://images.ryu-ki-learn.com/aidlc-slack-translator-extension/a8cf8145-4f97-487b-a8b2-3c8039c61660.png)
+![Slackの英語メッセージの下に日本語訳が表示され、右上に拡張機能の設定画面が開いている様子](https://images.ryu-ki-learn.com/aidlc-slack-translator-extension/a8cf8145-4f97-487b-a8b2-3c8039c61660.png)
 
 ## セットアップ
 

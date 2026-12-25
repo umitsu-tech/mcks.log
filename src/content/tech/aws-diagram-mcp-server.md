@@ -20,7 +20,7 @@ https://qiita.com/ryu-ki/items/1216d00f893f7bdbf95b
 
 アプリケーションの開発が完了し、AWS CDKを利用してAWSにデプロイして本格運用できる状態になりました。（以下画像のようになりました）
 
-![image.png](https://images.ryu-ki-learn.com/aws-diagram-mcp-server/fd72f023-3ccc-4bf9-983b-077336b90735.png)
+![Qiita記事管理アプリの投稿スケジュール画面。2025年6月のカレンダーに記事が並んでいる](https://images.ryu-ki-learn.com/aws-diagram-mcp-server/fd72f023-3ccc-4bf9-983b-077336b90735.png)
 
 次のステップとして構成図を作成しようと考えていたところ、AWSから **AWS Diagram MCP Server**というMCPサーバーが公開されていることを思い出し試してみました。本記事ではそちらについて実践したことを備忘として書いていきたいと思います。
 
@@ -82,7 +82,7 @@ qiita-managerの構成図を保存してほしい。作成はdiagram mcp使っ�
 
 また、こちらは構成図がPNG形式で出力されるので、編集するのが手間っぽく感じます。
 
-![qiita-manager-architecture.png](https://images.ryu-ki-learn.com/aws-diagram-mcp-server/6717cdbb-b27d-4138-9dcf-066842865f05.png)
+![Diagram MCP Serverで生成した構成図。CloudFront、S3、API Gateway、3つのLambda、DynamoDBがつながっている](https://images.ryu-ki-learn.com/aws-diagram-mcp-server/6717cdbb-b27d-4138-9dcf-066842865f05.png)
 
 # MCPなしでも作ってみる
 せっかくなのでMCPを使わずに、Claude sonnet 4 の自力で作ってみてもらいました。
@@ -100,7 +100,7 @@ qiita-managerの構成図を保存してほしい。作成はdiagram mcp使っ�
 
 また、こちらはMCPを使った際に比べて作成時間が若干長かったです。（誤差と言えば誤差レベルですが）
 
-![qiita-manager-aws-architecture.png](https://images.ryu-ki-learn.com/aws-diagram-mcp-server/c124cd62-bc04-43b7-89db-4dca4ed0e4aa.png)
+![MCPを使わずに作成した構成図。フロントエンド、API、データベースの3層に分かれ、右上に英語の補足説明がある](https://images.ryu-ki-learn.com/aws-diagram-mcp-server/c124cd62-bc04-43b7-89db-4dca4ed0e4aa.png)
 
 # 簡単な比較（主観あり）
 |      | MCPあり | MCPなし |

@@ -45,7 +45,7 @@ https://github.com/google-gemini/gemini-cli
 gemini
 ```
 
-![image.png](https://images.ryu-ki-learn.com/gemini-cli-wsl2/d78ec074-febf-4dc2-a7b6-bea18c256418.png)
+![Gemini CLIの起動画面。テーマの選択肢とプレビューが表示されている](https://images.ryu-ki-learn.com/gemini-cli-wsl2/d78ec074-febf-4dc2-a7b6-bea18c256418.png)
 
 後は、テーマを設定し、認証することで使えるようになります。
 
@@ -53,7 +53,7 @@ gemini
 ### 問題
 Gemini CLIの認証時、ブラウザがlocalhostにアクセスしようとし、「このサイトにアクセスできません」エラーが発生しました。
 
-![image.png](https://images.ryu-ki-learn.com/gemini-cli-wsl2/98509676-1ffa-45a8-8525-27715e737145.png)
+![「このページは動作していません」というブラウザのエラー画面。localhostからデータが送信されなかったと書かれている](https://images.ryu-ki-learn.com/gemini-cli-wsl2/98509676-1ffa-45a8-8525-27715e737145.png)
 
 ### 原因
 WSL2は独立した仮想マシンとして動作し、WindowsとWSL2で「localhost」が異なる場所を指すことが原因です。
@@ -80,7 +80,7 @@ $ hostname -I
 #### 2. URLの手動修正
 localhost を先ほど取得した値に置き換えます。
 
-![image.png](https://images.ryu-ki-learn.com/gemini-cli-wsl2/cff0a53b-c9bd-43e9-9997-697df018fb59.png)
+![認証が成功し、Gemini Code Assistからアカウントにアクセスできるようになったと伝える画面](https://images.ryu-ki-learn.com/gemini-cli-wsl2/cff0a53b-c9bd-43e9-9997-697df018fb59.png)
 
 無事認証が完了しました。
 
@@ -90,30 +90,30 @@ localhost を先ほど取得した値に置き換えます。
 
 # 使ってみる
 
-![image.png](https://images.ryu-ki-learn.com/gemini-cli-wsl2/05485695-0ab1-4fe2-aedf-92fd59861958.png)
+![Gemini CLIに得意なタスクを尋ね、コードの生成やファイル操作などと日本語で回答された画面](https://images.ryu-ki-learn.com/gemini-cli-wsl2/05485695-0ab1-4fe2-aedf-92fd59861958.png)
 
 問題なくやり取りできていそうです。
 
 せっかくなので簡単に物を作ってもらいましょう。以下のようなプロンプトを投げてみます。（`\`は改行時に入力したものです。Claude Codeだと見えなくなってくれるのですがこっちでは見えたままですね）
 
-![image.png](https://images.ryu-ki-learn.com/gemini-cli-wsl2/08fa34ca-c848-4295-8752-04f1b8064da4.png)
+![Gemini CLIに、Pythonで電卓アプリを作るよう日本語で入力した画面](https://images.ryu-ki-learn.com/gemini-cli-wsl2/08fa34ca-c848-4295-8752-04f1b8064da4.png)
 
 なにやらinfoが出ていますが、とりあえずできたようです。
 （infoの内容：応答時間の遅延しているので、このセッションの残りの部分では、より高速な応答のために gemini-2.5-pro から gemini-2.5-flash に自動的に切り替えます とのこと）
 
-![image.png](https://images.ryu-ki-learn.com/gemini-cli-wsl2/3a341a0d-21dd-449a-a399-a551e41080cb.png)
+![電卓アプリのコードを保存したというGemini CLIの回答。gemini-2.5-flashに切り替えたという通知も表示されている](https://images.ryu-ki-learn.com/gemini-cli-wsl2/3a341a0d-21dd-449a-a399-a551e41080cb.png)
 
 実行してみたところ、エラーになりました。GUI環境でないことが問題のようです。
 
-![image.png](https://images.ryu-ki-learn.com/gemini-cli-wsl2/2bb749b4-4d97-4259-8572-3ebfadfb7d28.png)
+![電卓アプリの実行時のエラー。xcbのエラーでPythonが強制終了している](https://images.ryu-ki-learn.com/gemini-cli-wsl2/2bb749b4-4d97-4259-8572-3ebfadfb7d28.png)
 
 ということでwebアプリにしてもらいました。
 
-![image.png](https://images.ryu-ki-learn.com/gemini-cli-wsl2/597e4a46-9050-4932-9fb0-2f4c1f1845be.png)
+![Streamlitを使ったWebアプリへの作り直しを頼み、Gemini CLIが了承した画面](https://images.ryu-ki-learn.com/gemini-cli-wsl2/597e4a46-9050-4932-9fb0-2f4c1f1845be.png)
 
 とりあえず、動くものはできていそうです。（空欄の上から *, -, + が一応入っています）
 
-![image.png](https://images.ryu-ki-learn.com/gemini-cli-wsl2/66dd6c5e-dba9-492f-b52d-128a062013f5.png)
+![Streamlitで作られた電卓アプリの画面。数字のボタンが並び、右の列の3つのボタンが空欄になっている](https://images.ryu-ki-learn.com/gemini-cli-wsl2/66dd6c5e-dba9-492f-b52d-128a062013f5.png)
 
 空欄に関しては少しやり取りしたのですが、うまくいかなさそうだったのでいったん切り上げます。
 

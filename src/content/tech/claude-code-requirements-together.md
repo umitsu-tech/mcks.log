@@ -35,7 +35,7 @@ Qiita記事の投稿状況を管理するアプリを作りたい。
 
 すると、以下のような質問票を作成し、それに基づいてヒアリングを始めてくれました。
 
-![スクリーンショット 2025-06-21 132124.png](https://images.ryu-ki-learn.com/claude-code-requirements-together/d7630eaf-2b2a-4454-858c-6ecfd13df67f.png)
+![Claude Codeが作成した質問票。主な目的や管理したいデータについての選択肢と回答が並んでいる](https://images.ryu-ki-learn.com/claude-code-requirements-together/d7630eaf-2b2a-4454-858c-6ecfd13df67f.png)
 
 ### Claude Codeからの最初の質問
 まず、以下のようなことを質問されました。
@@ -84,7 +84,7 @@ Claude Code：「カレンダーボード形式で視覚的に管理するイメ
 以上のように、**私の曖昧な要望を具体的な機能に落とし込んで**くれました。また、既存の運用パターン（毎週月曜投稿）も聞き出して、それに合わせた設計を提案してくれました。さらに、技術選定や開発方針についても、Phase 1（ローカル開発）→ Phase 2（AWS移行）という段階的なアプローチを提案してくれました。
 
 （参考）要件定義書が埋まっていく様子
-![image.PNG](https://images.ryu-ki-learn.com/claude-code-requirements-together/4a62b9a5-58a5-4614-9ead-44aaa4a4f8a7.png)
+![VS Codeで要件定義書の差分を確認しながら、右側のClaude Codeと対話している画面](https://images.ryu-ki-learn.com/claude-code-requirements-together/4a62b9a5-58a5-4614-9ead-44aaa4a4f8a7.png)
 
 ## 最終的に作ってくれたドキュメント
 

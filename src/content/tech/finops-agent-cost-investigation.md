@@ -25,7 +25,7 @@ https://qiita.com/Omizu-25/items/5157a01639c31d60ad7a
 
 8月に入ってすぐ、AWS Budgetsから予測アラートのメールが届きました。月5ドルの予算に対して、8月の予測コストが6.20ドルになっているという内容です。
 
-![budget-alert-email.png](https://images.ryu-ki-learn.com/finops-agent-cost-investigation/budget-alert-email.png)
+![AWS Budgetsの予測アラートのメール。予算5ドルに対して予測コストが6.20ドルになっている](https://images.ryu-ki-learn.com/finops-agent-cost-investigation/budget-alert-email.png)
 
 ちょうどFinOps Agentを使った記事のネタを考えていたところだったので、そのまま調査をしてもらおうと思います。
 
@@ -55,21 +55,21 @@ https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html
 
 Billing and Cost ManagementコンソールのFinOps Agentメニューから「Get started」を押すと、5ステップのウィザードが始まります。
 
-![finops-get-started.png](https://images.ryu-ki-learn.com/finops-agent-cost-investigation/finops-get-started.png)
+![AWS FinOps Agent（preview）のトップ画面。Get startedボタンがある](https://images.ryu-ki-learn.com/finops-agent-cost-investigation/finops-get-started.png)
 
 ステップは、エージェント名 → Agent用IAMロールの自動作成 → Webアプリ用Operatorロールの自動作成 → Slack/Jira連携（任意） → 確認、という流れです。今回は名前を「cost-investigator」にして、外部連携はスキップしました。
 
-![create-agent-review.png](https://images.ryu-ki-learn.com/finops-agent-cost-investigation/create-agent-review.png)
+![エージェントの設定内容の確認画面。エージェント名はcost-investigator](https://images.ryu-ki-learn.com/finops-agent-cost-investigation/create-agent-review.png)
 
 以上の通り、サクッと作成できました。
 
-![agent-created.png](https://images.ryu-ki-learn.com/finops-agent-cost-investigation/agent-created.png)
+![エージェントの一覧にcost-investigatorが表示された画面](https://images.ryu-ki-learn.com/finops-agent-cost-investigation/agent-created.png)
 
 ## 調査の依頼
 
 作成したエージェントを開くと、専用のWebアプリ（チャット画面）が別タブで開きます。TasksやAutomationsのメニューもこの画面にあります。
 
-![webapp-home.png](https://images.ryu-ki-learn.com/finops-agent-cost-investigation/webapp-home.png)
+![FinOps AgentのWebアプリ。左にTasksやAutomationsのメニュー、右にチャットの入力欄と依頼の例がある](https://images.ryu-ki-learn.com/finops-agent-cost-investigation/webapp-home.png)
 
 チャット欄に今回の調査依頼を投げます。公式の対応言語が英語のみなので、英語で書きました。
 
@@ -92,13 +92,13 @@ AWS Budgetsのアラートで、このアカウントの2026年8月の予測コ�
 
 送信すると、エージェントがCost Explorerのツールを並列で呼び出しながら調査を始めます。どのツールにどんなリクエストを投げたかを展開して確認することもできます。
 
-![investigating-tool-calls.png](https://images.ryu-ki-learn.com/finops-agent-cost-investigation/investigating-tool-calls.png)
+![調査を依頼した直後の画面。エージェントが複数のツールを並列で呼び出している](https://images.ryu-ki-learn.com/finops-agent-cost-investigation/investigating-tool-calls.png)
 
 ## 調査結果
 
 1分ちょっとで回答が返ってきました。
 
-![investigation-result.png](https://images.ryu-ki-learn.com/finops-agent-cost-investigation/investigation-result.png)
+![調査結果の画面。根本原因はBedrockのClaudeの利用で、7月は17.326ドルに増えたことが月別の表で示されている](https://images.ryu-ki-learn.com/finops-agent-cost-investigation/investigation-result.png)
 
 ### 回答の要約
 

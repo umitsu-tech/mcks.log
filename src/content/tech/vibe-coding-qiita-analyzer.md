@@ -29,7 +29,7 @@ qiitaStats:
 本記事では、Claude CodeでVive Codingして作ったものや、そのときの感想について書きたいと思います。
 
 （脱線）初めての共同作業に感動する図
-![image.png](https://images.ryu-ki-learn.com/vibe-coding-qiita-analyzer/9988a1fb-9ff8-4e9f-ba3f-147f8126f31b.png)
+![GitHubの最初のコミットの表示。作成者に自分とclaudeの名前が並んでいる](https://images.ryu-ki-learn.com/vibe-coding-qiita-analyzer/9988a1fb-9ff8-4e9f-ba3f-147f8126f31b.png)
 
 # Claude Codeの導入
 
@@ -75,15 +75,15 @@ https://qiita.com/kazuki_adachi/items/ca63a2ce5f7952bf51e8
 
 #### CLI版
 
-![image.png](https://images.ryu-ki-learn.com/vibe-coding-qiita-analyzer/7b14fcd9-5625-4e02-911e-2461ddfcb05a.png)
+![CLI版の分析レポート。総投稿数などの基本統計、投稿頻度、人気記事、よく使うタグが表示されている](https://images.ryu-ki-learn.com/vibe-coding-qiita-analyzer/7b14fcd9-5625-4e02-911e-2461ddfcb05a.png)
 
 #### Web版
 
-![image.png](https://images.ryu-ki-learn.com/vibe-coding-qiita-analyzer/8d905674-3e1a-4a2b-99bf-59ec639b4288.png)
+![Web版のQiita Analyzerの画面。26件の記事データの取得が完了している](https://images.ryu-ki-learn.com/vibe-coding-qiita-analyzer/8d905674-3e1a-4a2b-99bf-59ec639b4288.png)
 
-![image.png](https://images.ryu-ki-learn.com/vibe-coding-qiita-analyzer/399a040c-6522-4339-9581-f1f9ad3ca278.png)
+![Web版の分析結果の概要。総投稿数26、総いいね数445、総ストック数245などが表示されている](https://images.ryu-ki-learn.com/vibe-coding-qiita-analyzer/399a040c-6522-4339-9581-f1f9ad3ca278.png)
 
-![image.png](https://images.ryu-ki-learn.com/vibe-coding-qiita-analyzer/ee4561c1-4866-49c2-9d31-e25122eba88d.png)
+![Web版のエンゲージメントの画面。いいね数とストック数の累積の折れ線グラフと、月平均の値が表示されている](https://images.ryu-ki-learn.com/vibe-coding-qiita-analyzer/ee4561c1-4866-49c2-9d31-e25122eba88d.png)
 
 ### 「相談しながら進められる」安心感
 
@@ -205,7 +205,7 @@ Claude Codeを使った開発は、単なる「効率化ツール」以上の体
 # おまけ
 まだ、実装途中ですが、Reactでの実装もかなりあっさり進めてくれています。すごい。
 
-![image.png](https://images.ryu-ki-learn.com/vibe-coding-qiita-analyzer/55f61d8b-7ef5-443f-8fc0-75adb14d39eb.png)
+![Reactで実装中のQiita Analyzerの画面。集計値のカードと、時間別投稿数や累積エンゲージメントのグラフが並んでいる](https://images.ryu-ki-learn.com/vibe-coding-qiita-analyzer/55f61d8b-7ef5-443f-8fc0-75adb14d39eb.png)
 
 こうなってくると、デザインの知識などもしないとだめかもなぁ…と思うようになっています。また何か気づきがあれば、整理して投稿したいと思います。
 今度こそ終わりです。ありがとうございました。

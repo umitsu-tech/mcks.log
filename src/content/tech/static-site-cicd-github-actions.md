@@ -19,7 +19,7 @@ qiitaStats:
 
 ### 構成図
 
-![profile_domain_cicd.png](https://images.ryu-ki-learn.com/static-site-cicd-github-actions/cc8f5484-f9f8-4c5e-86c4-b21aebd4a3a6.png)
+![構成図。Route53、ACM、CloudFront、S3とGitHub ActionsによるCI/CDのうち、CI/CDの部分が本記事の対象として囲まれている](https://images.ryu-ki-learn.com/static-site-cicd-github-actions/cc8f5484-f9f8-4c5e-86c4-b21aebd4a3a6.png)
 
 Route53とACMについては以下の記事で解説していますので、そちらをご覧ください。
 
@@ -121,7 +121,7 @@ GitHub Actionsから使用する専用のIAMユーザーを作成します。
 
 設定後、以下の画像のようになっていればOKです。
 
-![image.png](https://images.ryu-ki-learn.com/static-site-cicd-github-actions/65c4128a-52e2-4c6c-b458-3012d424bd9d.png)
+![GitHubのActions secretsの設定画面。アクセスキーやリージョン、S3バケット名などの5つのシークレットが登録されている](https://images.ryu-ki-learn.com/static-site-cicd-github-actions/65c4128a-52e2-4c6c-b458-3012d424bd9d.png)
 
 
 ### 5. GitHub Actionsワークフローの作成
@@ -171,7 +171,7 @@ jobs:
 # トラブルシューティング
 以上でCI/CD環境を構築することができますが、ここにたどり着くまでに何度か失敗がありました。
 
-![image.png](https://images.ryu-ki-learn.com/static-site-cicd-github-actions/25f9181c-27de-44bb-a1e9-f56219baac7e.png)
+![GitHub Actionsの実行履歴。7回のうち最初の6回が失敗し、7回目で成功している](https://images.ryu-ki-learn.com/static-site-cicd-github-actions/25f9181c-27de-44bb-a1e9-f56219baac7e.png)
 
 本項では、私が経験した失敗をいくつか共有します。
 

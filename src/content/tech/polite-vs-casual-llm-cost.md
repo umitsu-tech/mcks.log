@@ -86,7 +86,7 @@ plt.savefig('character_increase.png')
 
 また、以下は上記の結果をグラフ化したものになります。
 
-![character_increase.png](https://images.ryu-ki-learn.com/polite-vs-casual-llm-cost/45f01061-a590-4500-b9f4-7538fe47d392.png)
+![敬体による文字数増加率の棒グラフ。6つの例文の平均は186.6%](https://images.ryu-ki-learn.com/polite-vs-casual-llm-cost/45f01061-a590-4500-b9f4-7538fe47d392.png)
 
 以上のように、単純な文字数で試してみると、2倍近くの文字数になることもあることがわかりました。
 
@@ -181,7 +181,7 @@ plt.savefig('character_token_increase.png')
 
 また、以下は上記の結果をグラフ化したものになります。
 
-![character_token_increase (1).png](https://images.ryu-ki-learn.com/polite-vs-casual-llm-cost/cb74fb16-b80d-490c-a3e3-ff31edc6717c.png)
+![敬体によるトークン数増加率の棒グラフ。6つの例文の平均は209.5%](https://images.ryu-ki-learn.com/polite-vs-casual-llm-cost/cb74fb16-b80d-490c-a3e3-ff31edc6717c.png)
 
 実際のトークナイザーでは、文字数よりもさらに大きな差が出ることがわかりました。
 
