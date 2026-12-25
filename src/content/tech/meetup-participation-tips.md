@@ -32,7 +32,7 @@ https://connpass.com
 
 例えば、単にAWSと検索するだけでも下図のようにいろいろな勉強会が開催されていることがわかります。（下図は2025/7/18 01:00時点での検索結果）
 
-![image.png](https://images.ryu-ki-learn.com/meetup-participation-tips/1629c2c5-3baf-4f02-968e-9f818d96425c.png)
+![connpassで「AWS」と検索した結果。128件の勉強会が見つかっている](https://images.ryu-ki-learn.com/meetup-participation-tips/1629c2c5-3baf-4f02-968e-9f818d96425c.png)
 
 イベント名をクリックすると、そのイベントがどんなイベントなのかという情報や、申し込みをすることができるページに進みます。
 

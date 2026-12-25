@@ -30,7 +30,7 @@ JAWS-UGなどの勉強会後の懇親会でしばしばNFCカードを使ってS
 
 今回は以下の構成図の**S3**（格納するhtmlファイルについても）**とCloudFrontの設定を対象**としています。
 
-![profile_contents.png](https://images.ryu-ki-learn.com/nfc-s3-digital-namecard/63874302-a37a-45d7-9be1-28e8d56ae671.png)
+![構成図。Route53、ACM、CloudFront、S3とGitHub ActionsによるCI/CDのうち、CloudFrontとS3が本記事の対象として囲まれている](https://images.ryu-ki-learn.com/nfc-s3-digital-namecard/63874302-a37a-45d7-9be1-28e8d56ae671.png)
 
 
 Route53とACMについては以下の記事で解説していますので、そちらをご覧ください。
@@ -53,7 +53,7 @@ https://qiita.com/ryu-ki/items/4117fc08969d055358f5
 
 今回、**Claude Opus 4を利用して**プロフィールページを作成しました。
 
-![image.png](https://images.ryu-ki-learn.com/nfc-s3-digital-namecard/929e06ef-5a1d-4eb1-86a4-9d82054d7a32.png)
+![作成したプロフィールページ。自己紹介の下にX、Qiita、Speaker Deckへのリンクが並んでいる](https://images.ryu-ki-learn.com/nfc-s3-digital-namecard/929e06ef-5a1d-4eb1-86a4-9d82054d7a32.png)
 
 <details>
 <summary>HTMLファイル全体のコード（クリックで展開）</summary>
@@ -595,7 +595,7 @@ CloudFrontディストリビューション作成後、S3バケットのアク�
 #### Origin Access Control（OAC）とは
 OACは、CloudFrontからS3バケットへの安全なアクセスを実現するAWSの仕組みです。これにより、S3バケットへの直接アクセスを制限し、CloudFront経由でのみコンテンツにアクセスできるようになります。
 
-![OAC.png](https://images.ryu-ki-learn.com/nfc-s3-digital-namecard/557c13aa-2c0f-4977-ac4a-48713e7cbbc9.png)
+![OACの図。ユーザーはCloudFront経由でS3のコンテンツを見られるが、S3には直接アクセスできない](https://images.ryu-ki-learn.com/nfc-s3-digital-namecard/557c13aa-2c0f-4977-ac4a-48713e7cbbc9.png)
 
 :::
 
@@ -641,16 +641,16 @@ OACは、CloudFrontからS3バケットへの安全なアクセスを実現す�
 2. ディストリビューションのドメイン名（例：`d1234567890.cloudfront.net`）にアクセスして動作確認
 
 ディストリビューションのドメイン名から問題なくアクセスできることが確認できました。
-![image.png](https://images.ryu-ki-learn.com/nfc-s3-digital-namecard/9c59f372-678d-4208-8aef-81ed733c171a.png)
+![CloudFrontのドメインで、プロフィールページが表示されたブラウザの画面](https://images.ryu-ki-learn.com/nfc-s3-digital-namecard/9c59f372-678d-4208-8aef-81ed733c171a.png)
 
 また、以下のようにS3からはアクセスできなくなりました。
-![image.png](https://images.ryu-ki-learn.com/nfc-s3-digital-namecard/8215cbbe-1389-4342-b8c7-07196808e43d.png)
+![S3のURLに直接アクセスし、403 Forbiddenが表示された画面](https://images.ryu-ki-learn.com/nfc-s3-digital-namecard/8215cbbe-1389-4342-b8c7-07196808e43d.png)
 
 :::note warn
 セキュリティ強化のため、S3バケットのパブリックアクセス設定を再度有効にしてS3への直接アクセスをブロックすることを推奨します。
 :::
 
-![image.png](https://images.ryu-ki-learn.com/nfc-s3-digital-namecard/b7cc2de4-ea2d-4274-8d9a-ec1c79e6fd9a.png)
+![S3のブロックパブリックアクセスの設定。「パブリックアクセスをすべてブロック」がオンになっている](https://images.ryu-ki-learn.com/nfc-s3-digital-namecard/b7cc2de4-ea2d-4274-8d9a-ec1c79e6fd9a.png)
 
 ### 2-7. さらにカスタマイズする（発展）
 次は、独自ドメインの取得・設定やSSL証明書の設定をしていくとよいでしょう。
@@ -681,10 +681,10 @@ https://apps.apple.com/jp/app/nfc-tools/id1252962749
 2. 「**レコードを追加**」を選択
 3. 「**URL / URI**」を選択
 4. CloudFrontのURLを入力し、OKを選択
-![IMG_2244.png](https://images.ryu-ki-learn.com/nfc-s3-digital-namecard/c500181c-2e4b-49f5-be45-adbcafc9576a.png)
+![NFC書き込みアプリのレコード追加画面。URLの入力欄がある](https://images.ryu-ki-learn.com/nfc-s3-digital-namecard/c500181c-2e4b-49f5-be45-adbcafc9576a.png)
 
 5. 「**書き込み**」ボタンを押し、NFCカードをスマートフォンの背面にかざす
-![IMG_2245.png](https://images.ryu-ki-learn.com/nfc-s3-digital-namecard/fc262b49-bd50-4d05-8bbe-e9a6793be7b2.png)
+![「スキャンの準備ができました」と表示され、NFCタグへの書き込みを待っているスマホの画面](https://images.ryu-ki-learn.com/nfc-s3-digital-namecard/fc262b49-bd50-4d05-8bbe-e9a6793be7b2.png)
 
 6. 書き込み完了のメッセージが表示されたら成功
 
@@ -720,7 +720,7 @@ CloudFrontのキャッシュを無効化することで、変更をすぐに反�
    - サイト全体：`/*`
 5. 「**キャッシュ削除を作成**」を選択
 
-![image.png](https://images.ryu-ki-learn.com/nfc-s3-digital-namecard/2df7f105-cf67-4a76-9ed4-9bb4fb4b14aa.png)
+![CloudFrontのキャッシュ削除の作成画面。オブジェクトパスの入力欄がある](https://images.ryu-ki-learn.com/nfc-s3-digital-namecard/2df7f105-cf67-4a76-9ed4-9bb4fb4b14aa.png)
 
 ### コスト管理
 

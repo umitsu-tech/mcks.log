@@ -81,9 +81,9 @@ https://github.com/ryu-ki-tech/amazon_q_dev_cli_game
 ### Phase 1：基本実装（v1.0）（開発時間：30分）
 「まずは動くものを作ろう」というところからスタートしました。基本的なリズムゲームの構造を相談しながら、シンプルな4鍵リズムゲームを実装しました。
 
-![image.png](https://images.ryu-ki-learn.com/amazon-q-cli-rhythm-game/3c45a277-58aa-479d-8717-1254074d1c84.png)
+![v1.0のスタート画面。4-KEY RHYTHM GAMEのタイトルとD、F、J、Kの操作説明が表示されている](https://images.ryu-ki-learn.com/amazon-q-cli-rhythm-game/3c45a277-58aa-479d-8717-1254074d1c84.png)
 
-![image.png](https://images.ryu-ki-learn.com/amazon-q-cli-rhythm-game/d07d152d-5a3a-4683-9483-1d647c2f0899.png)
+![v1.0のプレイ画面。4本のレーンの1つをノーツが落ちてきている](https://images.ryu-ki-learn.com/amazon-q-cli-rhythm-game/d07d152d-5a3a-4683-9483-1d647c2f0899.png)
 
 #### 作成時に投げたプロンプト
 ```md
@@ -126,9 +126,9 @@ ama_q_dev_cli_game/src/rhythm
 - より詳細な設定システム
 - 楽曲選択機能の強化
 
-![image.png](https://images.ryu-ki-learn.com/amazon-q-cli-rhythm-game/7ac14b0d-adbc-42c4-a40a-649c3322029e.png)
+![v2.0のスタート画面。RHYTHM MASTERのタイトルと操作説明が表示されている](https://images.ryu-ki-learn.com/amazon-q-cli-rhythm-game/7ac14b0d-adbc-42c4-a40a-649c3322029e.png)
 
-![image.png](https://images.ryu-ki-learn.com/amazon-q-cli-rhythm-game/15921055-923c-4d5d-8236-696f10cb16f8.png)
+![v2.0のプレイ画面。色分けされた複数のノーツが落ち、MISSの判定が表示されている](https://images.ryu-ki-learn.com/amazon-q-cli-rhythm-game/15921055-923c-4d5d-8236-696f10cb16f8.png)
 
 ### Phase 3：エフェクト強化版（v3.0）（開発時間：1時間）
 「見た目も楽しくしたい！」ということで、ビジュアルエフェクトを大幅に強化しました。この段階でrich_rhythm_game.pyとして完全に統合されたバージョンが完成しました。パーティクルシステムやライトニングエフェクトなど、派手な演出を追加し、effects.pyとして独立したエフェクトシステムを構築しました。（**が、あまりしっくり来ていない部分もあります**）
@@ -140,9 +140,9 @@ ama_q_dev_cli_game/src/rhythm
 - 設定システムの完全統合（game_settings.py）
 - versionsディレクトリでの開発履歴保存
 
-![image.png](https://images.ryu-ki-learn.com/amazon-q-cli-rhythm-game/dbb16854-f99a-49fb-9c61-805496c3d76d.png)
+![v3.0のメニュー画面。星空の背景に、曲選択、オプション、終了のメニューが並んでいる](https://images.ryu-ki-learn.com/amazon-q-cli-rhythm-game/dbb16854-f99a-49fb-9c61-805496c3d76d.png)
 
-![image.png](https://images.ryu-ki-learn.com/amazon-q-cli-rhythm-game/8842f44d-f295-4854-972a-568b4d4632f7.png)
+![v3.0のプレイ画面。星空の背景の上をノーツが落ちてきている](https://images.ryu-ki-learn.com/amazon-q-cli-rhythm-game/8842f44d-f295-4854-972a-568b4d4632f7.png)
 
 # Amazon Q CLIと開発をしてみて
 

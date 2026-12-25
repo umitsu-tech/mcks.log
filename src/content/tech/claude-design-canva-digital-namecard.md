@@ -23,7 +23,7 @@ https://santekdisplay.com/products/ez-sign-nfc-e-paper-display-4-color?variant=4
 
 ちなみに完成したものはこちらです。
 
-![](https://images.ryu-ki-learn.com/claude-design-canva-digital-namecard/ezsign-result-photo.png)
+![Canvaで開いた完成版のデジタル名刺。名前、肩書き、SNSのID、QRコード、犬のアイコンが並んでいる](https://images.ryu-ki-learn.com/claude-design-canva-digital-namecard/ezsign-result-photo.png)
 
 :::note info
 上記のNFCペーパーに実際に書き込む話はまた別の記事で説明したいと思います。
@@ -62,7 +62,7 @@ https://santekdisplay.com/products/ez-sign-nfc-e-paper-display-4-color?variant=4
 
 Claude Design は製品ページを読みに行って仕様（400×300px、横向き、黒白赤黄の4色）を自動で把握してくれました。そのあと載せたい情報や雰囲気の好みをいくつか質問されたので、それに答える形でデザインの方向性が固まっていきました。
 
-![](https://images.ryu-ki-learn.com/claude-design-canva-digital-namecard/claude-design-questions.png)
+![Claude Designの画面。左にプロンプト、右に表示する名前や肩書きなどの確認項目が並んでいる](https://images.ryu-ki-learn.com/claude-design-canva-digital-namecard/claude-design-questions.png)
 
 ### 実機に書き込んで調整
 
@@ -84,7 +84,7 @@ Claude Design は製品ページを読みに行って仕様（400×300px、横�
 以下画像は、「指摘したいけどどう指摘すれば伝わりやすい？」と問いかけたところ、それぞれの部位を割り振った画像を出力されたときのものです。とても歩み寄りを感じるのですが、もっといい感じにやってくれないものかと思いながらやりとりしていました。
 :::
 
-![](https://images.ryu-ki-learn.com/claude-design-canva-digital-namecard/icon-color-struggle.png)
+![Claude Designが出力した犬のアイコンの色チェック用マップ。耳や目などの部位に1から13の番号が振られている](https://images.ryu-ki-learn.com/claude-design-canva-digital-namecard/icon-color-struggle.png)
 
 ここは画像生成・編集に強いモデルに「この画像を黒白赤黄の4色で表現して」と投げた方がきれいに仕上がったかもしれません。ツールの得意・不得意を見極めて使い分けるのが大事だなと感じました。
 
@@ -102,21 +102,21 @@ Claude Design は内部的に Canva の Design Engine を使っているため�
 
 まず Claude の設定から Canva Connector を接続します。
 
-![](https://images.ryu-ki-learn.com/claude-design-canva-digital-namecard/canva-connector-setup.png)
+![Claudeのコネクタの一覧。Canvaが追加済みになっている](https://images.ryu-ki-learn.com/claude-design-canva-digital-namecard/canva-connector-setup.png)
 
 接続できたら Claude Design のチャットで「Send to Canva」と伝えるだけです。Canva 上でテキストや画像が個別の要素として開くので、フラットな画像ではなく編集可能な状態で受け取れます。
 
-![](https://images.ryu-ki-learn.com/claude-design-canva-digital-namecard/canva-import-result.png)
+![Claude Designのチャット。Send to Canvaを実行し、Canvaへの取り込みが完了している](https://images.ryu-ki-learn.com/claude-design-canva-digital-namecard/canva-import-result.png)
 
 ### 高解像度で書き出す
 
 EZ Sign の実寸は 400×300px ですが、画像は大きく作って実機側で縮小させた方がきれいです。Claude Design に「比率そのままサイズを3倍にしたい」と伝えたところ、1200×900px に拡大してから Canva に取り込んでくれました。
 
-![](https://images.ryu-ki-learn.com/claude-design-canva-digital-namecard/canva-imported-design.png)
+![Claude Designのチャット。比率はそのままで3倍の1200×900にしてCanvaに取り込んでいる](https://images.ryu-ki-learn.com/claude-design-canva-digital-namecard/canva-imported-design.png)
 
 Canva の「共有」→「ダウンロード」→ PNG を選択すれば、1200×900px のくっきりした画像が手に入ります。完成画像は以下の通りです。私としてはいい感じに思っています。
 
-![](https://images.ryu-ki-learn.com/claude-design-canva-digital-namecard/ezsign-umitsu-1200x900.png)
+![完成したデジタル名刺の画像。黄色の背景に、umitsuの名前、肩書き、SNSのID、QRコード、犬のアイコンが並んでいる](https://images.ryu-ki-learn.com/claude-design-canva-digital-namecard/ezsign-umitsu-1200x900.png)
 
 ## おわりに
 

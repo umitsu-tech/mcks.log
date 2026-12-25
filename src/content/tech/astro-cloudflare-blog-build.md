@@ -9,7 +9,7 @@ tags: ['Astro', 'Cloudflare', 'CloudflareWorkers', 'ブログ']
 
 Astro と Cloudflare Workers で個人ブログを作りました。今ご覧いただいている、このブログのことです。
 
-![](https://images.ryu-ki-learn.com/astro-cloudflare-blog-build/mcks-log-top-page.png)
+![完成したブログmcks.logのトップページ。カテゴリーの入口と新着記事が並んでいる](https://images.ryu-ki-learn.com/astro-cloudflare-blog-build/mcks-log-top-page.png)
 
 この記事では、同じ構成でブログを構築する手順について書きたいと思います。
 
@@ -143,11 +143,11 @@ https://developers.cloudflare.com/workers/ci-cd/builds/
 
 ダッシュボードの Compute (Workers) から Workers & Pages → Create と進むと「Ship something new」という画面になるので、Connect GitHub を選びます。
 
-![](https://images.ryu-ki-learn.com/astro-cloudflare-blog-build/connect-github-menu.png)
+![CloudflareのShip something newの画面。Connect GitHubが枠で囲まれている](https://images.ryu-ki-learn.com/astro-cloudflare-blog-build/connect-github-menu.png)
 
 GitHub 側で Cloudflare Workers & Pages アプリを Install & Authorize したら、あとはリポジトリを選んでビルド設定を入力するだけです。
 
-![](https://images.ryu-ki-learn.com/astro-cloudflare-blog-build/github-app-authorize.png)
+![GitHubのInstall & Authorizeの画面。Only select repositoriesでmcks.logだけを選択している](https://images.ryu-ki-learn.com/astro-cloudflare-blog-build/github-app-authorize.png)
 
 :::note
 アプリに渡すリポジトリのスコープは、Only select repositories で対象リポジトリだけに絞っておくのがおすすめです。
@@ -163,11 +163,11 @@ Build command:     npx astro build
 Deploy command:    npx wrangler deploy
 ```
 
-![](https://images.ryu-ki-learn.com/astro-cloudflare-blog-build/build-settings-form.png)
+![Cloudflareのビルド設定の画面。プロジェクト名、ビルドコマンド、デプロイコマンドを入力している](https://images.ryu-ki-learn.com/astro-cloudflare-blog-build/build-settings-form.png)
 
 Deploy を押すと初回ビルドが走ります。ビルド環境は Node.js のバージョンを自動検出してくれて（この時は 22.16.0 でした）、依存キャッシュも初回から効きます。全体で 2 分弱でした。
 
-![](https://images.ryu-ki-learn.com/astro-cloudflare-blog-build/first-build-success.png)
+![Build historyの画面。mainブランチの初回ビルドが成功している](https://images.ryu-ki-learn.com/astro-cloudflare-blog-build/first-build-success.png)
 
 ここまで触ってみて AWS Amplify Hosting と同じような使い勝手に感じました。
 

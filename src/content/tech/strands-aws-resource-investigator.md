@@ -35,7 +35,7 @@ https://aws.amazon.com/jp/blogs/news/introducing-strands-agents-an-open-source-a
 ### 構成
 簡単ではありますが、今回は以下のような構成を作りたいと思います。
 
-![image.png](https://images.ryu-ki-learn.com/strands-aws-resource-investigator/12541767-60ee-47bc-9af7-70a530840017.png)
+![構成図。supervisorのエージェントが、AWSを操作するaws_operatorと、AWSのドキュメントを調べるaws_investigatorを使い分ける](https://images.ryu-ki-learn.com/strands-aws-resource-investigator/12541767-60ee-47bc-9af7-70a530840017.png)
 
 
 ### 各エージェントの役割
@@ -168,7 +168,7 @@ supervisor = Agent(
 ### AWS操作を行うエージェント
 S3バケットの情報を確認してもらいました。意図通り、AWS操作を行うエージェント（aws_operator）を呼び出していることがわかります。
 
-![image.png](https://images.ryu-ki-learn.com/strands-aws-resource-investigator/64180d9c-b92c-405a-a756-7ae1d900d88a.png)
+![S3バケットの一覧を尋ねた実行結果。aws_operatorが呼び出され、7つのバケットが見つかり、レポートを保存している](https://images.ryu-ki-learn.com/strands-aws-resource-investigator/64180d9c-b92c-405a-a756-7ae1d900d88a.png)
 
 以下は作成されたレポートです。指示通りMarkdown形式で出力してくれています。
 <details><summary>S3バケット一覧レポート（長いので折り畳み）</summary>
@@ -209,7 +209,7 @@ AWSアカウント上に存在するS3バケットの一覧です。現在、合
 ### AWS情報を調査するエージェント
 S3の特徴について質問してみました。こちらも意図通り、AWS情報を調査するエージェント（aws_investigator）を呼び出していることがわかります。
 
-![image.png](https://images.ryu-ki-learn.com/strands-aws-resource-investigator/9f8a6563-e8e2-4eb2-9422-81ee0aabef03.png)
+![S3の特徴を尋ねた実行結果。aws_investigatorなどが呼び出され、料金体系などの説明が表示されている](https://images.ryu-ki-learn.com/strands-aws-resource-investigator/9f8a6563-e8e2-4eb2-9422-81ee0aabef03.png)
 
 以下は作成されたレポートです。こちらも指示通りMarkdown形式で出力してくれています。
 <details><summary>Amazon S3 調査レポート（長いので折り畳み）</summary>

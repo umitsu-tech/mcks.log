@@ -158,7 +158,7 @@ https://github.com/CopilotKit/with-strands-python/blob/main/src/app/api/copilotk
 
 実際に確認してみます。
 
-![image.png](https://images.ryu-ki-learn.com/ollama-strands-agui-local-agent/179a7b8d-0252-46fb-a40d-07538b2b9837.png)
+![作成したアプリの画面。右側のチャットで、エージェントが自己紹介や次の土曜日の日付を回答している](https://images.ryu-ki-learn.com/ollama-strands-agui-local-agent/179a7b8d-0252-46fb-a40d-07538b2b9837.png)
 
 一応きちんとやり取りできていそうです。応答時間はかなりかかるのでもう少し軽量なモデルを使った方がよいかもしれません。
 

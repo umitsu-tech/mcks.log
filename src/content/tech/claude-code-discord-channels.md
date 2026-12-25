@@ -69,11 +69,11 @@ https://discord.com/developers/applications
 
 左メニューの「Bot」を開いて「Reset Token」をクリックすると Bot トークンが表示されます。このトークンは 1 回しか表示されないのでコピーして控えておいてください。
 
-![](https://images.ryu-ki-learn.com/claude-code-discord-channels/bot-token-reset.png)
+![Discord Developer PortalのBotページ。アイコンやユーザー名の下に「トークンをリセット」ボタンがある](https://images.ryu-ki-learn.com/claude-code-discord-channels/bot-token-reset.png)
 
 同じ Bot ページの下の方にある「Message Content Intent」は ON にしておく必要があります。これが OFF だとメッセージの内容を読めません。
 
-![](https://images.ryu-ki-learn.com/claude-code-discord-channels/message-content-intent.png)
+![Message Content Intentの設定。右端のスイッチがオンになっている](https://images.ryu-ki-learn.com/claude-code-discord-channels/message-content-intent.png)
 
 ## Bot の権限設定とサーバーへの追加
 
@@ -81,7 +81,7 @@ https://discord.com/developers/applications
 
 Bot Permissions では View Channels、Send Messages、Send Messages in Threads、Read Message History、Attach Files、Add Reactions にチェックを入れます。
 
-![](https://images.ryu-ki-learn.com/claude-code-discord-channels/bot-permissions.png)
+![OAuth2 URLジェネレーターの画面。スコープのチェックボックスが並んでいる](https://images.ryu-ki-learn.com/claude-code-discord-channels/bot-permissions.png)
 
 生成された URL をブラウザで開くと、Bot をどのサーバーに追加するか選べるので、私のサーバーを選択して追加します。
 
@@ -115,7 +115,7 @@ claude --channels plugin:discord@claude-plugins-official
 
 起動したら、Discord で Bot に DM を送ります。内容は「hello」など何でも大丈夫です。すると Bot からペアリングコードが返ってくるので、Claude Code の CLI で以下を実行します。
 
-![](https://images.ryu-ki-learn.com/claude-code-discord-channels/pairing-code.png)
+![DiscordでBotにDMを送り、ペアリング用のコマンドが返ってきた画面](https://images.ryu-ki-learn.com/claude-code-discord-channels/pairing-code.png)
 
 ```bash
 /discord:access pair <ペアリングコード>
@@ -129,7 +129,7 @@ claude --channels plugin:discord@claude-plugins-official
 
 これで DM での連携は完了です。Discord から Bot にメッセージを送ると、Claude Code が応答してくれるようになります。
 
-![](https://images.ryu-ki-learn.com/claude-code-discord-channels/dm-response.png)
+![スマホのDiscordで、Botを通してClaude Codeと会話している画面](https://images.ryu-ki-learn.com/claude-code-discord-channels/dm-response.png)
 
 ## サーバーチャンネルでも使えるようにする
 
@@ -159,7 +159,7 @@ Discord のメンションは内部的に `<@ユーザーID>` と `<@!ユーザ�
 Discord の開発者モードではサーバー名を右クリックしても「サーバー ID をコピー」が表示されます。group add に渡すのはサーバー ID ではなくテキストチャンネルの ID です。サーバー ID を指定してもエラーにならず登録できてしまいますが、メッセージが届きません。
 :::
 
-![](https://images.ryu-ki-learn.com/claude-code-discord-channels/server-channel-response.png)
+![Discordのサーバーでメンションを付けて話しかけ、Botから返事が来た画面](https://images.ryu-ki-learn.com/claude-code-discord-channels/server-channel-response.png)
 
 ## 権限プロンプトの自動許可
 
@@ -185,7 +185,7 @@ https://code.claude.com/docs/en/permissions
 
 サーバーにも導入できたので、いろいろ整備してもらおうと思ったのですが、今回利用している plugin ではサーバーをいじるツールがないようです。ここは今後自作していきたいと思います。
 
-![](https://images.ryu-ki-learn.com/claude-code-discord-channels/available-tools.png)
+![チャンネルの整備を頼んだところ、メッセージの読み書きしかできないとBotに断られた画面](https://images.ryu-ki-learn.com/claude-code-discord-channels/available-tools.png)
 
 ## おわりに
 

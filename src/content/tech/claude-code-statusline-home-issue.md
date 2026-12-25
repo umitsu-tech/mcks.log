@@ -20,11 +20,11 @@ https://code.claude.com/docs/ja/statusline
 
 私も `~/.claude/settings.json` に Python スクリプトを仕込んで、ずっと愛用しています。
 
-![image.png](https://images.ryu-ki-learn.com/claude-code-statusline-home-issue/b2a24a2f-a2be-4387-8674-1d986bccd225.png)
+![Claude Codeのカスタムステータスライン。モデル名、コスト、使用量のバーなどが表示されている](https://images.ryu-ki-learn.com/claude-code-statusline-home-issue/b2a24a2f-a2be-4387-8674-1d986bccd225.png)
 
 ところが先日、ふとホームディレクトリで `claude` を起動したらステータスラインが表示されないことに気づきました。
 
-![スクリーンショット 2026-05-03 15.04.05.png](https://images.ryu-ki-learn.com/claude-code-statusline-home-issue/ef7fdfc4-8352-4ec9-8442-f987957cbfae.png)
+![ホームディレクトリで起動したClaude Code。右下にstatusline skipped · restart to fixと表示されている](https://images.ryu-ki-learn.com/claude-code-statusline-home-issue/ef7fdfc4-8352-4ec9-8442-f987957cbfae.png)
 
 ## 前提環境
 

@@ -124,27 +124,27 @@ https://dev.classmethod.jp/articles/add-s3-tables-iceberg-rest-catalog-api/
 ### 1. AWS 分析サービスとの統合 の有効化
 メニューから`テーブルバケット`を選択し、AWS 分析サービスとの統合を有効化します。
 
-![image.png](https://images.ryu-ki-learn.com/apache-iceberg-s3-tables/beaa7299-307d-4631-b79f-affdc1801a8b.png)
+![S3のテーブルバケットの画面。AWS分析サービスとの統合が有効になっている](https://images.ryu-ki-learn.com/apache-iceberg-s3-tables/beaa7299-307d-4631-b79f-affdc1801a8b.png)
 
 ### 2. テーブルバケットの作成
 適当な名前のバケットを作成します。
 
-![image.png](https://images.ryu-ki-learn.com/apache-iceberg-s3-tables/dcb6e2d7-2ffc-4932-929d-fc11c8edaab5.png)
+![作成したテーブルバケットduckdb-iceberg-read-testが一覧に表示された画面](https://images.ryu-ki-learn.com/apache-iceberg-s3-tables/dcb6e2d7-2ffc-4932-929d-fc11c8edaab5.png)
 
 ### 3. 名前空間の作成
 Athenaから名前空間を作成します。
 `Athenaでテーブルを作成`を選択して適当なnamespaceを作成します。（がっつりタイポしてますが無視してください）
 
-![image.png](https://images.ryu-ki-learn.com/apache-iceberg-s3-tables/90e5768c-ee79-4f93-9602-28a75950ef49.png)
+![「Athenaでテーブルを作成」のダイアログで、名前空間名にduck_namespaseを入力した画面](https://images.ryu-ki-learn.com/apache-iceberg-s3-tables/90e5768c-ee79-4f93-9602-28a75950ef49.png)
 
 ### 4. スキーマの作成
 名前空間を作成し、`Athenaでテーブルを作成`を選択すると、以下のようなAthenaのエディタ画面に遷移します。
 
-![image.png](https://images.ryu-ki-learn.com/apache-iceberg-s3-tables/d7555a66-c3ba-451b-af07-5801595a1a9d.png)
+![Athenaのクエリエディタ。テーブルを作成するサンプルのSQLが入力されている](https://images.ryu-ki-learn.com/apache-iceberg-s3-tables/d7555a66-c3ba-451b-af07-5801595a1a9d.png)
 
 先に画面の通り、クエリ結果の場所を設定します。
 
-![image.png](https://images.ryu-ki-learn.com/apache-iceberg-s3-tables/9a8afd83-dbc8-4c69-95e4-511e59bb3c10.png)
+![Athenaの設定タブ。クエリの結果の場所にS3バケットが指定されている](https://images.ryu-ki-learn.com/apache-iceberg-s3-tables/9a8afd83-dbc8-4c69-95e4-511e59bb3c10.png)
 
 では、テーブル作成に移りましょう。
 今回は、サンプルとして既に入力されているものをそのまま実行してみたいと思います。
@@ -160,7 +160,7 @@ TBLPROPERTIES ('table_type' = 'iceberg')
 
 実行すると、以下のようにテーブルが作成されていることがわかります。
 
-![image.png](https://images.ryu-ki-learn.com/apache-iceberg-s3-tables/a7763287-1e4f-4634-ae70-57ef79a736cc.png)
+![Athenaのデータ欄。作成したdaily_salesテーブルと3つの列が表示されている](https://images.ryu-ki-learn.com/apache-iceberg-s3-tables/a7763287-1e4f-4634-ae70-57ef79a736cc.png)
 
 続けて、以下コマンドでデータをインサートしてみます。
 
@@ -194,7 +194,7 @@ ORDER BY total_revenue DESC;
 
 以下のように正しくselectできていることが確認できました。
 
-![image.png](https://images.ryu-ki-learn.com/apache-iceberg-s3-tables/9988ba14-9e63-4779-9ee8-0a53fde23ca0.png)
+![クエリ結果の画面。商品カテゴリーごとの販売数、売上合計、平均価格が4行表示されている](https://images.ryu-ki-learn.com/apache-iceberg-s3-tables/9988ba14-9e63-4779-9ee8-0a53fde23ca0.png)
 
 ### 6. テーブルバケットの削除
 2025/04/13現在、S3 Tablesはマネコンから削除できないため、CLIで削除する必要があります。今回は以下コマンドで削除を行いました。
@@ -259,11 +259,11 @@ aws s3tables delete-table-bucket \
 
 ついでに実行してもらいました。実行後、確認してもらったところちゃんと削除できていそうです。
 
-![image.png](https://images.ryu-ki-learn.com/apache-iceberg-s3-tables/4bb6fb00-2432-443e-92ae-371295b112cd.png)
+![テーブルバケットの一覧を取得し、空になっていて削除できたことを確認しているターミナルの画面](https://images.ryu-ki-learn.com/apache-iceberg-s3-tables/4bb6fb00-2432-443e-92ae-371295b112cd.png)
 
 マネコン上からも削除できていそうなことが確認できました。
 
-![image.png](https://images.ryu-ki-learn.com/apache-iceberg-s3-tables/543d169a-5f70-4f14-93d6-50a9adec9b90.png)
+![マネコンのテーブルバケットの一覧。0件になっている](https://images.ryu-ki-learn.com/apache-iceberg-s3-tables/543d169a-5f70-4f14-93d6-50a9adec9b90.png)
 
 # まとめ
 

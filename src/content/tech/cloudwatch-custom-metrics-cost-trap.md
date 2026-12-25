@@ -17,7 +17,7 @@ qiitaStats:
 
 ある日、AWS Budgets から予算超過のアラート通知が届きました。確認すると、普段は月3ドル程度だったアカウントの利用料金が20ドルほどに跳ね上がっています。
 
-![image.png](https://images.ryu-ki-learn.com/cloudwatch-custom-metrics-cost-trap/4e31ed97-c065-426c-8cfe-7f84d02a056f.png)
+![AWS Budgetsのアラートメール。予算20ドルに対して実際のコストが23.02ドルになっている](https://images.ryu-ki-learn.com/cloudwatch-custom-metrics-cost-trap/4e31ed97-c065-426c-8cfe-7f84d02a056f.png)
 
 ほったらかしだと不味そうなので原因を調べます。
 
@@ -95,9 +95,9 @@ https://docs.aws.amazon.com/cli/latest/reference/cloudwatch/list-metrics.html
 
 24,081個ものカスタムメトリクスが CloudWatch に送信されていました。マネコンからも確認してみましたが、訳がわからず3度見しました。
 
-![スクリーンショット 2026-02-20 19.42.55.png](https://images.ryu-ki-learn.com/cloudwatch-custom-metrics-cost-trap/9ebe6daf-4794-49dc-892f-b81125b6f764.png)
+![CloudWatchのメトリクス画面。カスタム名前空間のOTelDemoに24081個のメトリクスがある](https://images.ryu-ki-learn.com/cloudwatch-custom-metrics-cost-trap/9ebe6daf-4794-49dc-892f-b81125b6f764.png)
 
-![](https://images.ryu-ki-learn.com/cloudwatch-custom-metrics-cost-trap/58f09f02-36d9-456f-8181-4381246097d7.avif)
+![カスタム名前空間の拡大図。OTelDemoの横に24081と表示されている](https://images.ryu-ki-learn.com/cloudwatch-custom-metrics-cost-trap/58f09f02-36d9-456f-8181-4381246097d7.avif)
 
 
 また、400種類のメトリクスが、なぜ24,081個にまで膨れ上がっているのかもよくわかっていません。
@@ -107,7 +107,7 @@ https://docs.aws.amazon.com/cli/latest/reference/cloudwatch/list-metrics.html
 
 今回の構成は以下のようになっていました。
 
-![article-draft-architecture.png](https://images.ryu-ki-learn.com/cloudwatch-custom-metrics-cost-trap/5c966bfa-4095-441c-933c-5375f071f584.png)
+![構成図。約20個のマイクロサービスからOTel Collectorを経てローカルとAWSに送信され、CloudWatch Metricsが「犯人」と示されている](https://images.ryu-ki-learn.com/cloudwatch-custom-metrics-cost-trap/5c966bfa-4095-441c-933c-5375f071f584.png)
 
 そして問題の設定がこちらです。
 
@@ -141,7 +141,7 @@ awsemf exporter にフィルタをかけず、全メトリクスをそのまま 
 
 `process.cpu.time` を例に見てみましょう。
 
-![article-draft-dim-point1.png](https://images.ryu-ki-learn.com/cloudwatch-custom-metrics-cost-trap/ed084938-f2c2-41e1-878d-86cc639f9424.png)
+![process.cpu.timeのメトリクスが、サービス名、CPUの状態、プロセスIDなどのディメンションの掛け算で大量に増えることを示した図](https://images.ryu-ki-learn.com/cloudwatch-custom-metrics-cost-trap/ed084938-f2c2-41e1-878d-86cc639f9424.png)
 
 
 
@@ -153,7 +153,7 @@ awsemf exporter にフィルタをかけず、全メトリクスをそのまま 
 
 例えば `process.cpu.time` に `service.name=cart` と `state=system` という2つのディメンションがあった場合、元の1個に加えて以下の3個が追加で作られます。
 
-![article-draft-dim-point2.png](https://images.ryu-ki-learn.com/cloudwatch-custom-metrics-cost-trap/65ce47eb-a434-47aa-a71e-5c237335be96.png)
+![1つの組み合わせから3個のカスタムメトリクスが自動生成され、合計24,081個になることを示した図](https://images.ryu-ki-learn.com/cloudwatch-custom-metrics-cost-trap/65ce47eb-a434-47aa-a71e-5c237335be96.png)
 
 
 

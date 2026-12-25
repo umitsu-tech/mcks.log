@@ -66,17 +66,17 @@ agentcore create --name myresearchagent --model-provider bedrock
 
 まず、プロジェクト名を設定します。`harness-demo`としようとしましたが、`Project name must start with a letter and contain only alphanumeric characters`とのことで、英字で始め、英数字のみを使用する必要があるようです。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-easy-deploy/b0451221-1b23-40be-a49a-9b7b01bac1b5.png)
+![agentcore createでプロジェクト名にharness-demoを入力し、英数字のみというエラーが出た画面](https://images.ryu-ki-learn.com/agentcore-easy-deploy/b0451221-1b23-40be-a49a-9b7b01bac1b5.png)
 
 そのため、`harnessDemo`とします。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-easy-deploy/fb79f847-80a7-496f-9975-3165c8ea49aa.png)
+![プロジェクト名にharnessDemoを入力し、チェックが付いた画面](https://images.ryu-ki-learn.com/agentcore-easy-deploy/fb79f847-80a7-496f-9975-3165c8ea49aa.png)
 
 #### 2-2. 作成するリソースの設定
 
 次は作成するリソースを聞かれます。Skipするとどうなるのか少し気になりましたが、今回は一旦`Harness`で進めます。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-easy-deploy/774e8b20-fee5-4469-91bd-d13cc17ff00f.png)
+![作成するリソースの選択画面。Harness、Agent、Skipのうち、Harnessを選択している](https://images.ryu-ki-learn.com/agentcore-easy-deploy/774e8b20-fee5-4469-91bd-d13cc17ff00f.png)
 
 #### 2-3. ハーネスの設定
 
@@ -84,37 +84,37 @@ agentcore create --name myresearchagent --model-provider bedrock
 
 まずは名前を決めます。今回はデフォルトの`MyHarness`にします。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-easy-deploy/bce893ba-0752-47f6-ab55-a065075da33a.png)
+![ハーネス名を入力する画面。デフォルトのMyHarnessが入っている](https://images.ryu-ki-learn.com/agentcore-easy-deploy/bce893ba-0752-47f6-ab55-a065075da33a.png)
 
 続いて、モデルプロバイダーを設定します。Amazon Bedrock, OpenAI, Google Geminiから選択することができます。今回はBedrockを利用します。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-easy-deploy/aa58526a-e972-407c-85d2-3d5f4878a936.png)
+![モデルプロバイダーの選択画面。Amazon Bedrock、OpenAI、Google Geminiが並んでいる](https://images.ryu-ki-learn.com/agentcore-easy-deploy/aa58526a-e972-407c-85d2-3d5f4878a936.png)
 
 次に環境設定をします。デフォルトの他にECRやDockerfileを指定することができるようです。今回はデフォルト環境を利用します。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-easy-deploy/8f750a2f-bf68-41b9-918d-7d0ae25b914a.png)
+![環境の選択画面。Default Environment、Container URI、Dockerfileが並んでいる](https://images.ryu-ki-learn.com/agentcore-easy-deploy/8f750a2f-bf68-41b9-918d-7d0ae25b914a.png)
 
 その後、メモリーの設定を行います。セッションを跨いでコンテキストを保持するかどうかを設定することができます。今回は使わないことにします。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-easy-deploy/f4c9de90-7753-41f8-a2dd-8e0cf0526370.png)
+![メモリーの設定画面。セッションをまたいで記憶しないNo persistent memoryを選択している](https://images.ryu-ki-learn.com/agentcore-easy-deploy/f4c9de90-7753-41f8-a2dd-8e0cf0526370.png)
 
 続いて、そのほかの詳細設定を行います。ここでは、ツール・認証・ネットワーク・ライフサイクル・実行制限・トランケーション・セッションストレージを有効にするか個別に設定することができます。今回はシンプルにしたかったので、toolだけ有効化します。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-easy-deploy/f4160cae-01d5-4159-9e49-494bf3d1ded4.png)
+![詳細設定の選択画面。7項目のうちToolsだけにチェックを入れている](https://images.ryu-ki-learn.com/agentcore-easy-deploy/f4160cae-01d5-4159-9e49-494bf3d1ded4.png)
 
 ツールの使用を有効化したので、追加でツールの設定が求められました。今回はBrowserとCode Interpreterを設定してみます。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-easy-deploy/e79d56b2-45cf-40cc-a1d4-d8dcc9eab5b0.png)
+![ツールの選択画面。AgentCore BrowserとAgentCore Code Interpreterにチェックを入れている](https://images.ryu-ki-learn.com/agentcore-easy-deploy/e79d56b2-45cf-40cc-a1d4-d8dcc9eab5b0.png)
 
 最後に確認画面が出るので確認します。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-easy-deploy/007f7051-a843-4588-848e-87e06d8d846a.png)
+![設定内容の確認画面。名前、モデル、メモリー、ツールの設定が表示されている](https://images.ryu-ki-learn.com/agentcore-easy-deploy/007f7051-a843-4588-848e-87e06d8d846a.png)
 
 すると、ディレクトリが生成されます。ここに設定ファイルが置かれており、これを元にデプロイを実施する形ですね。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-easy-deploy/0d928ee9-d077-4b68-ad62-316a9d391a30.png)
+![プロジェクトのディレクトリを作成している途中の画面](https://images.ryu-ki-learn.com/agentcore-easy-deploy/0d928ee9-d077-4b68-ad62-316a9d391a30.png)
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-easy-deploy/1f898464-8330-4c4a-abc5-3ae43aaa0ad5.png)
+![プロジェクトの作成が完了し、生成されたディレクトリの構成が表示された画面](https://images.ryu-ki-learn.com/agentcore-easy-deploy/1f898464-8330-4c4a-abc5-3ae43aaa0ad5.png)
 
 
 ### 3. デプロイする
@@ -127,19 +127,19 @@ agentcore deploy
 
 ちゃんとプロジェクトに移動しましょうね。（一敗）
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-easy-deploy/dd79b4cc-07d9-4c81-9aaf-f0e8f059570d.png)
+![agentcore deployを実行し、No agentcore project foundというエラーが出た画面](https://images.ryu-ki-learn.com/agentcore-easy-deploy/dd79b4cc-07d9-4c81-9aaf-f0e8f059570d.png)
 
 気を取り直してコマンドを実行し直すとデプロイが始まりました。
 
-![スクリーンショット 2026-04-27 19.45.01.png](https://images.ryu-ki-learn.com/agentcore-easy-deploy/0dab385c-6869-46af-82f6-bc6caaba74d6.png)
+![デプロイの途中の画面。IAMロールなどのリソースが順に作成されている](https://images.ryu-ki-learn.com/agentcore-easy-deploy/0dab385c-6869-46af-82f6-bc6caaba74d6.png)
 
 少し待つと処理が完了しました。
 
-![スクリーンショット 2026-04-27 19.49.03.png](https://images.ryu-ki-learn.com/agentcore-easy-deploy/c075dd7c-e8a8-407a-9261-74be6d637826.png)
+![デプロイが完了し、Deploy to AWS Completeと表示された画面](https://images.ryu-ki-learn.com/agentcore-easy-deploy/c075dd7c-e8a8-407a-9261-74be6d637826.png)
 
 マネコンを確認してみると、ちゃんと作成されていそうです。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-easy-deploy/8464cea5-2791-45f4-93d2-fecdaae0556f.png)
+![マネコンのハーネス詳細画面。harnessDemo_MyHarnessのステータスがReadyになっている](https://images.ryu-ki-learn.com/agentcore-easy-deploy/8464cea5-2791-45f4-93d2-fecdaae0556f.png)
 
 ということで、対話形式でエージェントをデプロイすることができました。
 
@@ -155,11 +155,11 @@ agentcore invoke --harness MyHarness \
 
 無事ちゃんと数えることができていそうです。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-easy-deploy/b5d56493-3010-45d6-92ce-5b7cc63ec50d.png)
+![strawberryに含まれるrの数を尋ね、Code Interpreterを使って3つと回答された画面](https://images.ryu-ki-learn.com/agentcore-easy-deploy/b5d56493-3010-45d6-92ce-5b7cc63ec50d.png)
 
 ついでにオブザーバビリティも確認してみます。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-easy-deploy/38a39720-0e3a-4f21-975f-ab5473bc0fc5.png)
+![オブザーバビリティのトレース画面。スパンの一覧とエージェントへの入力が表示されている](https://images.ryu-ki-learn.com/agentcore-easy-deploy/38a39720-0e3a-4f21-975f-ab5473bc0fc5.png)
 
 少し見にくい部分もありますが、トレースできていそうです。
 
@@ -176,11 +176,11 @@ agentcore invoke --harness MyHarness \
 
 r の分布についての説明はちょっとおかしい気もしますが、数自体はちゃんと数えられていそうです。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-easy-deploy/1a34f1de-e14f-45b4-8588-301647892423.png)
+![モデルにClaude Haiku 4.5を指定して同じ質問をし、rは3個と回答された画面](https://images.ryu-ki-learn.com/agentcore-easy-deploy/1a34f1de-e14f-45b4-8588-301647892423.png)
 
 オブザーバビリティを確認したところ、ちゃんとHaikuが使われていそうです。
 
-![image.png](https://images.ryu-ki-learn.com/agentcore-easy-deploy/e86be495-4756-4f1c-bbc5-37dd7c2f8868.png)
+![Claude Haiku 4.5で実行したときのトレース画面。スパンメトリクスにモデル名が表示されている](https://images.ryu-ki-learn.com/agentcore-easy-deploy/e86be495-4756-4f1c-bbc5-37dd7c2f8868.png)
 
 以上、一通り試してみることができました。
 

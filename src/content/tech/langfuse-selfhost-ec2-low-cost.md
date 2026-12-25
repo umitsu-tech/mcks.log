@@ -197,7 +197,7 @@ LANGFUSE_BASE_URL=http://<Frontend の IP>:3000
 
 Langfuse UI でプロンプトを作成し、`production` ラベルを付けます。ブラウザからチャットすると、Langfuse で管理しているプロンプトが使われていることが確認できます。（きちんとお嬢様言葉になっていますね）
 
-![](https://images.ryu-ki-learn.com/langfuse-selfhost-ec2-low-cost/langfuse-prompt-and-chat.png)
+![左はLangfuseのプロンプト管理画面、右はチャット画面。お嬢様言葉で応答するという指示どおりにAIが回答している](https://images.ryu-ki-learn.com/langfuse-selfhost-ec2-low-cost/langfuse-prompt-and-chat.png)
 
 なお、プロンプトを Langfuse UI で編集すると、SDK のキャッシュ TTL（デフォルト60秒）が経過した後、次のチャットから新しいプロンプトが反映されます。
 

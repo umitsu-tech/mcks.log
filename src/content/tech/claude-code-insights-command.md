@@ -35,39 +35,39 @@ Proプランだと作成でレートリミットの15~20%、日本語に翻訳�
 
 ### 概要
 
-![image.png](https://images.ryu-ki-learn.com/claude-code-insights-command/0e80eae2-36c0-4d93-8079-651ce12c9815.png)
+![Claude Codeインサイトレポートの冒頭。うまくいっていることや改善の余地などの概要と、メッセージ数などの集計が並んでいる](https://images.ryu-ki-learn.com/claude-code-insights-command/0e80eae2-36c0-4d93-8079-651ce12c9815.png)
 
 概要には色々書いていますが、スキルを作りましょうとか、Hookを活用しましょうといったアドバイスなどが目につきますね。せっかくなら作ってくれたら嬉しいな（フラグ）。
 
 ### 作業内容
 
-![image.png](https://images.ryu-ki-learn.com/claude-code-insights-command/028bd7c6-4750-40d9-82da-ea86c224c277.png)
+![レポートの「作業内容」。ドキュメント＆ナレッジ管理が約180セッションで最も多い](https://images.ryu-ki-learn.com/claude-code-insights-command/028bd7c6-4750-40d9-82da-ea86c224c277.png)
 
 自分がセッションでどのようなことをやっていたのか多い順に5つほどピックアップしてくれています。私の場合だと、Markdown などドキュメントをたくさん触らせていたんだなということがわかります。
 
-![image.png](https://images.ryu-ki-learn.com/claude-code-insights-command/93c0aee8-f1d6-4ad8-acf0-1bf536604584.png)
+![扱った言語の棒グラフ。Markdownが2475で最も多く、Python、CSS、JSON、Shell、YAMLと続く](https://images.ryu-ki-learn.com/claude-code-insights-command/93c0aee8-f1d6-4ad8-acf0-1bf536604584.png)
 
 こちらのように、扱った言語などもカウントしてくれてるみたいですね。（コーディングエージェントなのに1番多いのは Markdown）
 
 ### 使い方の傾向
 
-![image.png](https://images.ryu-ki-learn.com/claude-code-insights-command/39341eb3-acb6-46b4-8624-8dc76469019e.png)
+![レポートの「使い方の傾向」。新規実装よりも既存コードの計画、レビュー、改善が多いと分析されている](https://images.ryu-ki-learn.com/claude-code-insights-command/39341eb3-acb6-46b4-8624-8dc76469019e.png)
 
 セッション情報から、どんな使い方をしているのかも分析してくれています。まあ、新しくものを作るより、作ったものを改善していく時間の方がそりゃ長いだろという気持ちもありますが...。
 
-![image.png](https://images.ryu-ki-learn.com/claude-code-insights-command/4b04d216-9245-4379-9600-a4fab00c3528.png)
+![ユーザー応答時間の分布の棒グラフ。10〜30秒が535回で最も多く、中央値は51.2秒](https://images.ryu-ki-learn.com/claude-code-insights-command/4b04d216-9245-4379-9600-a4fab00c3528.png)
 
 応答時間の分布を見れるのもおもしろいですね。私は大概画面に齧り付いて触るケースが多いのでレスポンスが速い傾向にありますね。
 
 ### 優れた取り組み
 
-![image.png](https://images.ryu-ki-learn.com/claude-code-insights-command/0c25a631-099e-463c-998a-aa63ffb65292.png)
+![レポートの「優れた取り組み」。タスク管理を活用した構造化された計画などが挙げられている](https://images.ryu-ki-learn.com/claude-code-insights-command/0c25a631-099e-463c-998a-aa63ffb65292.png)
 
 クロコくんに褒めてもらえます。なんとなく誰でもやっていそうなことが書かれている気がしますが、気にしないことにします。
 
 ### 問題が起きるところ
 
-![image.png](https://images.ryu-ki-learn.com/claude-code-insights-command/3c32a523-6655-41fa-916e-90b923bb5243.png)
+![レポートの「問題が起きるところ」。完了前にセッションが終了することが指摘されている](https://images.ryu-ki-learn.com/claude-code-insights-command/3c32a523-6655-41fa-916e-90b923bb5243.png)
 
 褒めてもらえたと思ったら問題になっていそうなことの指摘もありました。確かに、終盤の作業でもうOKみたいな場合に、セッションをぶつ切りにしがちなので、それで怒られている気がします。
 
@@ -77,23 +77,23 @@ Proプランだと作成でレートリミットの15~20%、日本語に翻訳�
 
 CLAUDE.md への追加提案や
 
-![image.png](https://images.ryu-ki-learn.com/claude-code-insights-command/a6ff3ce0-21b3-4180-8e23-2a29dc14b819.png)
+![レポートの「CLAUDE.mdへの追加提案」。追加する文面をコピーできるようになっている](https://images.ryu-ki-learn.com/claude-code-insights-command/a6ff3ce0-21b3-4180-8e23-2a29dc14b819.png)
 
 カスタムスキル・Hooksの提案をしてくれます。
 
-![image.png](https://images.ryu-ki-learn.com/claude-code-insights-command/782e1676-aa91-4bec-aed7-55bc7369d31b.png)
+![レポートのカスタムスキルとHooksの提案。おすすめの理由と設定用のコマンドが書かれている](https://images.ryu-ki-learn.com/claude-code-insights-command/782e1676-aa91-4bec-aed7-55bc7369d31b.png)
 
 私はライトユーザーなので、そこまで手の込んだ提案ではないものの、このような提案をしてくれるのはおもしろいし、便利なんじゃないかなと思います。
 
 ### Claude Codeの新しい活用法
 
-![image.png](https://images.ryu-ki-learn.com/claude-code-insights-command/f0e76b2a-b120-463c-a642-aaf8d0bb137f.png)
+![レポートの「Claude Codeの新しい活用法」。セッション完了前の終了を防ぐための指示文が提案されている](https://images.ryu-ki-learn.com/claude-code-insights-command/f0e76b2a-b120-463c-a642-aaf8d0bb137f.png)
 
 先ほどの問題が起きるところで出た問題を軽減するため、もしくは予防するためのClaude Codeへの指示を提案してくれています。この辺りもおもしろいですね。
 
 ### 今後の可能性
 
-![image.png](https://images.ryu-ki-learn.com/claude-code-insights-command/a96e5e13-754f-40da-b7ff-e4961dc5afeb.png)
+![レポートの「今後の可能性」。計画から実装までを自律的に進める方法と指示文が提案されている](https://images.ryu-ki-learn.com/claude-code-insights-command/a96e5e13-754f-40da-b7ff-e4961dc5afeb.png)
 
 Claude Code をより上手に使うためのアドバイスをくれます。私は正直あまり参考になっていない部分もありますが、もしかすると嬉しい方もいらっしゃるかもしれません。
 
@@ -101,7 +101,7 @@ Claude Code をより上手に使うためのアドバイスをくれます。�
 
 最後になんかそれっぽいことが書かれていました。
 
-![image.png](https://images.ryu-ki-learn.com/claude-code-insights-command/ad1179e1-bddd-4678-8349-6f95f3fcf7d2.png)
+![レポートの総括。「Claudeが自分の使用量トラッカーの日本語説明に困惑」という見出しの出来事が書かれている](https://images.ryu-ki-learn.com/claude-code-insights-command/ad1179e1-bddd-4678-8349-6f95f3fcf7d2.png)
 
 ...ちょっと何言ってるかわかんないです。
 

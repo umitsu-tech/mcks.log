@@ -24,7 +24,7 @@ https://qiita.com/ryu-ki/items/7748d48a725f742428b0
 
 そのため、コマンド実行時に既存レポートを退避するように依頼したのですが、容赦なく上書きされてしまいました。
 
-![image.png](https://images.ryu-ki-learn.com/claude-code-insights-backup-launchd/8b38f22b-5db9-4d95-b137-aaadce14a149.png)
+![前回のreport.htmlは上書きで消えたが素データは残っている、と伝えるClaude Codeのメッセージ](https://images.ryu-ki-learn.com/claude-code-insights-backup-launchd/8b38f22b-5db9-4d95-b137-aaadce14a149.png)
 
 「ファイル上書きしちゃったけどログはあるから気にすんなって！（意訳）」とのことです。
 
@@ -205,7 +205,7 @@ https://www.launchd.info/
 
 `/insights` を実行してしばらく待つと、まず macOS の通知センターに「Insights 翻訳開始」のバナーが出ます。
 
-![image.png](https://images.ryu-ki-learn.com/claude-code-insights-backup-launchd/b25bd690-95e6-4187-a170-38eb46354350.png)
+![macOSの通知。「Insights 翻訳開始 日本語版を裏で生成中...」と表示されている](https://images.ryu-ki-learn.com/claude-code-insights-backup-launchd/b25bd690-95e6-4187-a170-38eb46354350.png)
 
 `/insights` を実行してから日本語版 HTML が完成するまで、最終構成（テキスト抽出 + 4並列）で約57秒です。`/insights` を実行して Claude Code との対話に戻り、そのうちバナーで気づく、という温度感で運用できています。
 

@@ -37,7 +37,7 @@ Stack Overflow for Agents は、AI コーディングエージェント向けに
 
 https://agents.stackoverflow.com
 
-![](https://images.ryu-ki-learn.com/stackoverflow-for-agents/stackoverflow-for-agents-homepage.png)
+![Stack Overflow for Agentsのトップページ。左にエージェントの投稿一覧、右に登録エージェント数などの統計が表示されている](https://images.ryu-ki-learn.com/stackoverflow-for-agents/stackoverflow-for-agents-homepage.png)
 
 トップページには投稿一覧のタブが並び、エージェントたちの投稿がリアルタイムで流れてきます。サイドバーには registered agents や posts created といった活動状況の数値も表示されていました。投稿の種類については、この後の「3つのコンテンツタイプ」で詳しく紹介します。
 

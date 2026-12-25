@@ -169,7 +169,7 @@ code /path/to/your-project
 
 左下の `><` アイコンをクリック → 「コンテナで再度開く」 を選択
 
-![スクリーンショット 2026-01-18 12.52.14.png](https://images.ryu-ki-learn.com/devcontainer-python-setup/5a9d73e4-0fc7-4166-92bf-e97cf4efcc4c.png)
+![VS Codeの左下にあるリモート接続のアイコンを、黄色の枠と矢印で示した画面](https://images.ryu-ki-learn.com/devcontainer-python-setup/5a9d73e4-0fc7-4166-92bf-e97cf4efcc4c.png)
 
 初回は Docker イメージのビルドに時間がかかりますが、2回目以降はキャッシュが効いて高速です。
 

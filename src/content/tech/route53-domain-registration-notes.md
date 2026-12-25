@@ -30,7 +30,7 @@ TLDの料金変更が発表されたため、変更後の料金を追記しま�
 ### 構成図
 今回は以下の構成のうち、Route53とACMの設定が本記事の対象です。
 
-![profile_domain.png](https://images.ryu-ki-learn.com/route53-domain-registration-notes/52aaa620-c4a8-4f55-b81a-7c17c34323e9.png)
+![構成図。Route53、ACM、CloudFront、S3とGitHub ActionsによるCI/CDのうち、Route53とACMが本記事の対象として囲まれている](https://images.ryu-ki-learn.com/route53-domain-registration-notes/52aaa620-c4a8-4f55-b81a-7c17c34323e9.png)
 
 S3とCloudFrontについては以下の記事で解説していますので、そちらをご覧ください。（CICD部分に関しては記事執筆中です）
 
@@ -121,7 +121,7 @@ https://d32ze2gidvkk54.cloudfront.net/Amazon_Route_53_Domain_Registration_Pricin
 3. 左サイドバーの「登録済みドメイン」を選択
 4. 「ドメインを登録」を選択
 
-![image.png](https://images.ryu-ki-learn.com/route53-domain-registration-notes/e75f13fa-9faf-4d5f-969d-c253a54cda47.png)
+![Route53の登録済みドメインの画面。左のメニューの「登録済みドメイン」が枠で囲まれている](https://images.ryu-ki-learn.com/route53-domain-registration-notes/e75f13fa-9faf-4d5f-969d-c253a54cda47.png)
 
 ### ステップ2：ドメインの検索と選択
 
@@ -130,7 +130,7 @@ https://d32ze2gidvkk54.cloudfront.net/Amazon_Route_53_Domain_Registration_Pricin
 3. 利用可能なドメインの中から希望するものを選択
 4. 「チェックアウトに進む」を選択
 
-![image.png](https://images.ryu-ki-learn.com/route53-domain-registration-notes/bac0ffd2-c62a-4e9f-b518-8a8eb61f8194.png)
+![ドメインの登録画面。検索したqiitaroute53demo.comが年間14ドルで選択されている](https://images.ryu-ki-learn.com/route53-domain-registration-notes/bac0ffd2-c62a-4e9f-b518-8a8eb61f8194.png)
 
 :::note
 利用可能な推奨ドメインも提示してくれるので、第一希望が取れない場合の参考にしましょう。
@@ -143,7 +143,7 @@ https://d32ze2gidvkk54.cloudfront.net/Amazon_Route_53_Domain_Registration_Pricin
 - **登録期間**：1～10年から選択可能
 - **自動更新**：個人利用の場合はオフにするのがおすすめ
 
-![image.png](https://images.ryu-ki-learn.com/route53-domain-registration-notes/f680e4dd-1c52-4d80-8e7a-2c542496f8a1.png)
+![ドメインの料金オプションの画面。期間は1年、自動更新はオフになっている](https://images.ryu-ki-learn.com/route53-domain-registration-notes/f680e4dd-1c52-4d80-8e7a-2c542496f8a1.png)
 
 今回は期間を1年、自動更新をオフに設定しました。
 
@@ -158,7 +158,7 @@ https://d32ze2gidvkk54.cloudfront.net/Amazon_Route_53_Domain_Registration_Pricin
 
 下3つの情報については「同上」として設定できます。
 
-![image.png](https://images.ryu-ki-learn.com/route53-domain-registration-notes/e91f4cd9-1cfb-4b3a-a02f-722e727961cc.png)
+![管理者、技術者、請求に関する連絡先の設定。いずれも「登録者の連絡先と同じ」がオンになっている](https://images.ryu-ki-learn.com/route53-domain-registration-notes/e91f4cd9-1cfb-4b3a-a02f-722e727961cc.png)
 
 :::note warn
 「プライバシー保護」のチェックを必ず入れましょう。これにより、個人情報がWHOIS検索で公開されることを防げます。
@@ -177,12 +177,12 @@ https://d32ze2gidvkk54.cloudfront.net/Amazon_Route_53_Domain_Registration_Pricin
 :::note warn
 認証メールは迷惑メールフォルダに入ることがあるので、そちらもチェックしてください。
 
-![image.png](https://images.ryu-ki-learn.com/route53-domain-registration-notes/22c9c9f1-35f0-4816-b869-923a689d8ed9.png)
+![受信トレイに届いた、メールアドレスの認証を求めるAmazon Route 53からのメール](https://images.ryu-ki-learn.com/route53-domain-registration-notes/22c9c9f1-35f0-4816-b869-923a689d8ed9.png)
 :::
 
 認証完了後、以下のようなメールが届きます。
 
-![image.png](https://images.ryu-ki-learn.com/route53-domain-registration-notes/6f6c51d5-a30b-4575-b6d7-a539c245315f.png)
+![受信トレイに届いた、メールアドレスの認証完了を知らせるAmazon Route 53からのメール](https://images.ryu-ki-learn.com/route53-domain-registration-notes/6f6c51d5-a30b-4575-b6d7-a539c245315f.png)
 
 これでドメイン取得は完了です。
 
@@ -205,7 +205,7 @@ https://d32ze2gidvkk54.cloudfront.net/Amazon_Route_53_Domain_Registration_Pricin
 2. ドメイン欄の「Route 53でレコードを作成」を選択
 3. 検証が自動的に完了します
 
-![image.png](https://images.ryu-ki-learn.com/route53-domain-registration-notes/53eb018d-a8dd-40c4-ba9c-cc53778f39df.png)
+![ACMの証明書の画面。「Route 53でレコードを作成」のボタンが枠で囲まれている](https://images.ryu-ki-learn.com/route53-domain-registration-notes/53eb018d-a8dd-40c4-ba9c-cc53778f39df.png)
 
 :::note warn
 証明書は必ず**バージニア北部（us-east-1）リージョン**で作成してください。CloudFrontで使用する場合、このリージョンでないと利用できません。
@@ -242,7 +242,7 @@ https://d32ze2gidvkk54.cloudfront.net/Amazon_Route_53_Domain_Registration_Pricin
 4. 「レコードを作成」を選択
 
 最終的にレコードは以下のような状態になりました。
-![image.png](https://images.ryu-ki-learn.com/route53-domain-registration-notes/fd80fecd-abf4-4df8-91b6-3031824407b9.png)
+![Route53のレコード一覧。A、NS、SOA、CNAMEの4つのレコードが並んでいる](https://images.ryu-ki-learn.com/route53-domain-registration-notes/fd80fecd-abf4-4df8-91b6-3031824407b9.png)
 
 ### 動作確認
 
@@ -255,7 +255,7 @@ https://d32ze2gidvkk54.cloudfront.net/Amazon_Route_53_Domain_Registration_Pricin
 - ACMの証明書がバージニア北部（us-east-1）リージョンで作成されているか確認
 - 証明書の状態が「発行済み」になっているか確認
 
-![image.png](https://images.ryu-ki-learn.com/route53-domain-registration-notes/d4dba3ab-78c6-4804-961c-877f0ad40375.png)
+![ACMの証明書の画面。バージニア北部リージョンと、「発行済み」のステータスが枠で囲まれている](https://images.ryu-ki-learn.com/route53-domain-registration-notes/d4dba3ab-78c6-4804-961c-877f0ad40375.png)
 
 ### ドメインにアクセスできない場合
 

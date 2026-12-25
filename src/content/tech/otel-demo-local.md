@@ -129,7 +129,7 @@ docker compose up --force-recreate --remove-orphans --detach
 
 このデモには、3つのシグナルに対応した監視ツールがあらかじめ組み込まれています。テレメトリデータの流れは以下のようになっています。
 
-![telemetry-flow.png](https://images.ryu-ki-learn.com/otel-demo-local/c2d76a81-3b6c-4551-9e16-ea285af03328.png)
+![テレメトリの流れの図。各マイクロサービスからOTel Collectorを経て、Jaeger、Prometheus、OpenSearchに送られ、Grafanaに集まる](https://images.ryu-ki-learn.com/otel-demo-local/c2d76a81-3b6c-4551-9e16-ea285af03328.png)
 
 OTel Collector がデータの中継役として、各サービスからテレメトリを受け取り、適切なバックエンドに振り分けています。
 
@@ -147,9 +147,9 @@ Jaeger は分散トレーシングツールです。「ユーザーのリクエ�
 
 すると、各サービスの処理時間が横棒（スパン）で表示されます。正常時はどのスパンも短く、全体の処理時間も小さいことが確認できます。
 
-![image.png](https://images.ryu-ki-learn.com/otel-demo-local/ac21e3a0-f5de-4e6d-a101-d01351014096.png)
+![Jaegerの検索画面。frontendのトレースが20件表示され、処理時間はいずれも短い](https://images.ryu-ki-learn.com/otel-demo-local/ac21e3a0-f5de-4e6d-a101-d01351014096.png)
 
-![image.png](https://images.ryu-ki-learn.com/otel-demo-local/a9ccaf86-3ae6-48d4-b799-31ff2d72e5ad.png)
+![Jaegerのトレース詳細。各サービスの処理時間が横棒で表示され、全体は14.43ミリ秒](https://images.ryu-ki-learn.com/otel-demo-local/a9ccaf86-3ae6-48d4-b799-31ff2d72e5ad.png)
 
 
 #### Grafana / Prometheus（メトリクス）
@@ -166,7 +166,7 @@ Prometheus がメトリクスを収集し、Grafana がそれをダッシュボ�
 
 正常時は Average Duration が安定しており、Error Rate もほぼ 0 のはずです。
 
-![image.png](https://images.ryu-ki-learn.com/otel-demo-local/026048da-3aa4-4941-8ba0-e81b3676ef3b.png)
+![正常時のGrafanaのダッシュボード。リクエスト数、エラー率、平均処理時間などのグラフが並んでいる](https://images.ryu-ki-learn.com/otel-demo-local/026048da-3aa4-4941-8ba0-e81b3676ef3b.png)
 
 #### OpenSearch（ログ）
 
@@ -181,7 +181,7 @@ OpenSearch は各サービスの構造化ログを集約・検索できるツー
 
 frontend-proxy（Envoy）のアクセスログが時系列で表示されます。各ログにはリクエスト URL やステータスコード、`traceId` などが含まれています。
 
-![image.png](https://images.ryu-ki-learn.com/otel-demo-local/8edca329-0037-4a79-8c7c-f43ad87e47f0.png)
+![GrafanaでOpenSearchのログを検索した画面。frontend-proxyのアクセスログが時系列で並んでいる](https://images.ryu-ki-learn.com/otel-demo-local/8edca329-0037-4a79-8c7c-f43ad87e47f0.png)
 
 :::note
 Jaeger や Grafana のメトリクスでは `frontend` というサービス名でデータが記録されていますが、OpenSearch のログには `frontend` は存在しません。frontend サービス（Next.js アプリ）はトレースとメトリクスは OTel SDK 経由で出力している一方、ログは OpenSearch に送っていないためです。代わりに `frontend-proxy`（Envoy）がアクセスログを記録しています。今回の `imageSlowLoad` は Envoy のフォルトインジェクションで発生する障害なので、`frontend-proxy` のログを確認するのが適切です。
@@ -195,7 +195,7 @@ Jaeger や Grafana のメトリクスでは `frontend` というサービス名�
 
 `http://localhost:8080/feature` にアクセスし、`imageSlowLoad` フラグを有効化します。
 
-![image.png](https://images.ryu-ki-learn.com/otel-demo-local/48dcda0c-0984-430b-831a-3c7cc794b574.png)
+![Feature Flagの管理画面。imageSlowLoadを10secに設定している](https://images.ryu-ki-learn.com/otel-demo-local/48dcda0c-0984-430b-831a-3c7cc794b574.png)
 
 このフラグは、Envoy Proxy のフォルトインジェクション機能を使って、フロントエンドの商品画像読み込みに意図的な遅延を注入します。
 
@@ -203,23 +203,23 @@ Jaeger や Grafana のメトリクスでは `frontend` というサービス名�
 
 `http://localhost:8080/` でショップページを開き、商品画像の読み込みが遅くなっていることを確認します。
 
-![image.png](https://images.ryu-ki-learn.com/otel-demo-local/2cc05eaa-5312-4376-8543-10d71fcc1689.png)
+![デモのショップページ。商品名と価格だけが表示され、商品画像がまだ読み込まれていない](https://images.ryu-ki-learn.com/otel-demo-local/2cc05eaa-5312-4376-8543-10d71fcc1689.png)
 
 
 #### 3. Jaeger でトレースを確認
 
 Jaeger を開いて、遅延が発生しているトレースを探します。Service で `frontend` を選択し、処理時間が長いトレースをクリックしてみてください。どのスパン（どのサービスのどの処理）で時間がかかっているかがわかります。正常時と比べて、特定のスパンの処理時間が大幅に伸びているはずです。
 
-![image.png](https://images.ryu-ki-learn.com/otel-demo-local/426fefee-0580-40f2-9e72-f967af7db331.png)
+![遅延の発生後のJaegerの検索画面。522.59ミリ秒かかったトレースが見つかっている](https://images.ryu-ki-learn.com/otel-demo-local/426fefee-0580-40f2-9e72-f967af7db331.png)
 
-![image.png](https://images.ryu-ki-learn.com/otel-demo-local/a4f3fa86-2044-42c3-ab3a-b80b5786e422.png)
+![遅いトレースの詳細。checkoutから呼び出したCurrencyServiceの2回の処理に約250ミリ秒ずつかかっている](https://images.ryu-ki-learn.com/otel-demo-local/a4f3fa86-2044-42c3-ab3a-b80b5786e422.png)
 
 
 #### 4. Grafana でメトリクスを確認
 
 Grafana のダッシュボードで「Average Duration by Span Name」のグラフを確認します。フラグを有効化したタイミングで値が跳ね上がっているのが見えるはずです。
 
-![image.png](https://images.ryu-ki-learn.com/otel-demo-local/0f5d37d7-4f35-4f9f-9987-f198e6e555e4.png)
+![遅延の発生後のGrafanaのダッシュボード。平均処理時間のグラフが一時的に約600ミリ秒まで上がっている](https://images.ryu-ki-learn.com/otel-demo-local/0f5d37d7-4f35-4f9f-9987-f198e6e555e4.png)
 
 #### 5. Grafana でログを確認
 
@@ -244,7 +244,7 @@ traceId:"<コピーした traceId>"
 
 末尾の `522 522` の部分がレスポンスタイム（ミリ秒）で、このリクエストに 522ms かかっていることが読み取れます。
 
-![image.png](https://images.ryu-ki-learn.com/otel-demo-local/1341ce3c-b88c-4cc0-9db9-a8a3e45b17d5.png)
+![Grafanaで同じトレースのログを表示した画面。/api/checkoutへのリクエストのログが含まれている](https://images.ryu-ki-learn.com/otel-demo-local/1341ce3c-b88c-4cc0-9db9-a8a3e45b17d5.png)
 
 :::note warn
 今回の `imageSlowLoad` は遅延が発生するだけでエラーは起きないため、ログ上で ERROR が増えるわけではありません。ERROR が大量に出るような障害シナリオ（例: `paymentServiceFailure`）であれば、ログの威力をより実感できると思います。

@@ -58,12 +58,12 @@ https://kiro.dev/
 
 とりあえずGoogleアカウントを使います。
 
-![スクリーンショット 2025-07-15 180005.png](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/1821127b-2267-4fa5-9a0f-41d49e581cd2.png)
+![Kiroのサインイン画面。Google、GitHub、AWS Builder IDなどの選択肢が並んでいる](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/1821127b-2267-4fa5-9a0f-41d49e581cd2.png)
 
 ### 2. KiroでWSL2プロジェクトを開く
 とりあえず、WSL2にはつながり、Claude Codeを使うこともできそうに見えます。
 
-![スクリーンショット 2025-07-15 181523.png](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/7cbfc526-5c49-4f1d-bde4-a38bd9739fa4.png)
+![WSL2につないだKiroの画面。下のターミナルでClaude Codeが起動している](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/7cbfc526-5c49-4f1d-bde4-a38bd9739fa4.png)
 
 以下の記事を参考にさせていただきました。ありがとうございます。
 
@@ -73,7 +73,7 @@ https://qiita.com/revsystem/items/cb0470f3a8de2a25d71a
 ## Specを体験
 とりあえずSpecを選択し、プロンプトを投げてどのよう感じになるか見てみましょう。今回はQRコードを生成するWebアプリを作ってみてもらいます。
 
-![image.png](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/9c8a9625-2c59-47f1-87a2-286763cec831.png)
+![Kiroの開始画面。VibeとSpecのうち、Specが枠で囲まれている](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/9c8a9625-2c59-47f1-87a2-286763cec831.png)
 
 ### 0. 投げたプロンプト
 
@@ -85,7 +85,7 @@ QRコードを生成してくれるWebアプリを作りたい。
 ### 1. Requirements
 プロンプトを渡すと、以下のようにまずは`requirements.md`が生成されました。こちらで要件定義を実施しています。
 
-![image.png](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/789c3766-ef2d-4f59-9a54-2f01e0dcf74f.png)
+![Kiroが生成したrequirements.md。ユーザーストーリーと受け入れ基準が書かれている](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/789c3766-ef2d-4f59-9a54-2f01e0dcf74f.png)
 
 読んでみると、ユーザーストーリーとその受け入れ基準が書かれています。
 
@@ -103,14 +103,14 @@ QRコードを生成してくれるWebアプリを作りたい。
 ### 2. Design
 要件定義を承認すると次は`design.md`を生成します。こちらは、設計書ですね。
 
-![image.png](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/efe7647d-b51a-4471-9261-9c5af20eba7b.png)
+![Kiroが生成したdesign.md。技術スタックやコンポーネントなどの設計が書かれている](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/efe7647d-b51a-4471-9261-9c5af20eba7b.png)
 
 アーキテクチャやモジュール、データモデル、エラーハンドリングなどについて記載されています。
 
 ### 3. Task list
 設計が承認されると、次は`tasks.md`が生成されます。こちらには、実装計画が記載されています。
 
-![image.png](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/0671ecd7-6e0a-47a6-a7bd-1cb63f283b2e.png)
+![Kiroが生成したtasks.md。実装計画がタスクごとにチェックリストで並んでいる](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/0671ecd7-6e0a-47a6-a7bd-1cb63f283b2e.png)
 
 それぞれのタスクには、対応する要件も記載されていてわかりやすいですね。
 
@@ -127,24 +127,24 @@ kiro\specs\qr-code-generator
 ## Specで作成されたタスクを実行していく
 `tasks.md`の`Start task`をクリックすることで各タスクを実行することができます。
 
-![image.png](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/cc327c50-6427-4c00-94ae-1288e55b4c1f.png)
+![tasks.mdのタスクの上に表示されるStart taskが枠で囲まれている](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/cc327c50-6427-4c00-94ae-1288e55b4c1f.png)
 
 タスク実行ごとに新しいセッションが作成されるようです。
 
-![image.png](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/34d9d24d-6314-4d87-8752-0c6c06fbbcec.png)
+![タスク4とタスク5のセッションが、別々のタブで開いている様子](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/34d9d24d-6314-4d87-8752-0c6c06fbbcec.png)
 
 実際にクリックするとこんな感じになります。
 
-![image.png](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/6dbd17fc-a682-4bcf-933a-92d304077fb5.png)
+![Kiroがタスク1を実行している画面。左のタスクがTask in progressになっている](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/6dbd17fc-a682-4bcf-933a-92d304077fb5.png)
 
 おまかんかもしれませんが、すごく改行されていますね…
 （タスクはちゃんと進められている模様）
 
-![image.png](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/2520b17b-7065-4a01-90c4-b94d4f4f5d9e.png)
+![タスク1が完了し、タスク2を実行している画面。tasks.mdに余分な空行が入っている](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/2520b17b-7065-4a01-90c4-b94d4f4f5d9e.png)
 
 右上に`Update tasks`があるので随時更新をかけてもよいかもしれません。
 
-![image.png](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/882a90fa-fc44-4b0d-bd32-af7dc43cb954.png)
+![タスクリストの更新中に、タスク3がTask in progressになった画面](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/882a90fa-fc44-4b0d-bd32-af7dc43cb954.png)
 
 更新をかけると勝手にTask3が起動しました…
 このあたりの挙動は不安定かもしれません。
@@ -152,7 +152,7 @@ kiro\specs\qr-code-generator
 ## Claude Codeに実装してもらう
 以下のようにお願いすると、アプリをゴリゴリ作ってくれました。（少しエラーはありましたが）
 
-![image.png](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/9bdbfb0c-2196-4c66-b168-a8e3d8cc59de.png)
+![Claude Codeに、Kiroの仕様ドキュメントを参照して実装するよう頼んだ画面](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/9bdbfb0c-2196-4c66-b168-a8e3d8cc59de.png)
 
 ## Hookを利用してみる
 以下の画像のように、KiroではHooksを自然言語から作成してくれるようです。今回は以下のようなHookを作ってみました。（WSL環境により動作確認で引っかかる可能性があるのでいったんしないようにお願いしています）
@@ -163,24 +163,24 @@ Spec機能でドキュメントが完成したら、そのドキュメント群�
 を実行する
 ```
 
-![image.png](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/6cc34632-e6ed-4756-84a1-c841ecaab7e2.png)
+![KiroでHookを作成した画面。ファイルの保存をきっかけにClaude Codeを実行する設定になっている](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/6cc34632-e6ed-4756-84a1-c841ecaab7e2.png)
 
 また、作成されたHookは以下のように、`.kiro/hooks`配下に置かれるようです。
 
-![image.png](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/76dff3c9-9b96-4ac8-a1e1-b0857e4e174a.png)
+![.kiro/hooks配下に作成されたHookの設定ファイル。監視対象と実行する指示がJSONで書かれている](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/76dff3c9-9b96-4ac8-a1e1-b0857e4e174a.png)
 
 追加の変更で、確認対象を`tasks.md`に限定しておきます。（Specにて最後に作成されるドキュメントのため）
 
-![image.png](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/275e09a2-49be-4282-85dd-793d1ce176c4.png)
+![Hookの監視対象をtasks.mdだけに変更した画面](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/275e09a2-49be-4282-85dd-793d1ce176c4.png)
 
 ### 動作確認（簡単なサイコロアプリの作成）
 新しくSpecを使い要件定義を実施したところ、要件定義が完了した時点で裏で動いてそうです。
 
-![image.png](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/2316fc1a-9512-4b90-85ac-ee7a2ba1089e.png)
+![Hookが実行中の画面。サイコロアプリのファイルが順に作成されている](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/2316fc1a-9512-4b90-85ac-ee7a2ba1089e.png)
 
 2か所ほどパッケージ不足などのエラーはありましたがそれっぽいものはできました。
 
-![image.png](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/8c838991-7a26-4092-a658-34ae08a711fe.png)
+![完成したサイコロWebアプリの画面。サイコロの結果に5が表示されている](https://images.ryu-ki-learn.com/kiro-claude-code-role-split/8c838991-7a26-4092-a658-34ae08a711fe.png)
 
 このような使い方の実用性はわかりませんが、技術的には、「**Kiro(要件定義) × Claude Code(実装) で役割分担させることは可能**」ということはわかりました。
 

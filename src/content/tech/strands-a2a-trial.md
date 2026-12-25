@@ -47,7 +47,7 @@ https://a2a-protocol.org/latest/specification/
 
 今回作成するのは、親エージェント1つ + 子エージェント2つのマルチエージェントシステムです。
 
-![a2a-overview.png](https://images.ryu-ki-learn.com/strands-a2a-trial/7bf17758-06a6-4a83-8ac8-9445591303b8.png)
+![構成図。A2Aクライアントの親エージェントが、Strands専門とLangChain専門の2つの子エージェントにつながっている](https://images.ryu-ki-learn.com/strands-a2a-trial/7bf17758-06a6-4a83-8ac8-9445591303b8.png)
 
 ユーザーの質問を親エージェントが受け取り、質問の内容に応じて適切な子エージェント（Strands専門とLangChain専門）に問い合わせる仕組みです。
 
@@ -169,13 +169,13 @@ python src/without_trace/parent_agent.py
 
 以下のように、実際に子エージェントの情報を取得できていそうです。
 
-![image.png](https://images.ryu-ki-learn.com/strands-a2a-trial/b7d357dd-1fac-416a-87e2-437cb4333bd0.png)
+![親エージェントの実行結果。利用できるエージェントとして、LangChain専門とStrands Agent専門の2つの情報が表示されている](https://images.ryu-ki-learn.com/strands-a2a-trial/b7d357dd-1fac-416a-87e2-437cb4333bd0.png)
 
 ## A2AとMCPについて
 
 今回の構成では、A2AとMCPの両方を使っています。
 
-![a2a-mcp.png](https://images.ryu-ki-learn.com/strands-a2a-trial/7c1bb153-0670-4afe-9da7-d20a691439b1.png)
+![構成図。親エージェントと2つの子エージェントはA2Aで通信し、各子エージェントはMCPで公式ドキュメントを参照する](https://images.ryu-ki-learn.com/strands-a2a-trial/7c1bb153-0670-4afe-9da7-d20a691439b1.png)
 
 こちらの図の通り、A2Aはエージェント同士の通信で、親と子のやり取りを担います。MCPはエージェントとドキュメントの接続を担います。
 

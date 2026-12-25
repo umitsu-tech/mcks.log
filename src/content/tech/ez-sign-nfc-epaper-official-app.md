@@ -70,7 +70,7 @@ App Store または Google Play で「EZ Sign」を検索してインストー�
 
 https://apps.apple.com/jp/app/ez-sign-tm-nfc/id6751824926
 
-![](https://images.ryu-ki-learn.com/ez-sign-nfc-epaper-official-app/ezsign-appstore.png)
+![App StoreのEZ Signアプリのページ](https://images.ryu-ki-learn.com/ez-sign-nfc-epaper-official-app/ezsign-appstore.png)
 
 :::note warn
 PCで利用する際、Win版のみがあり、Mac版はないようですのでご注意ください。なお、PC版の利用にはNFCリーダー（Sony RC-S300等）が別途必要です。
@@ -82,13 +82,13 @@ PCで利用する際、Win版のみがあり、Mac版はないようですので
 
 私は前回の記事で Claude Design × Canva で作った画像をスマホの写真ライブラリに保存しておいたので、それを選びました。
 
-![](https://images.ryu-ki-learn.com/ez-sign-nfc-epaper-official-app/ezsign-import-image.png)
+![EZ Signアプリにデジタル名刺の画像を取り込んだ画面](https://images.ryu-ki-learn.com/ez-sign-nfc-epaper-official-app/ezsign-import-image.png)
 
 取り込んだあとにアプリ内でテキストや手書きを追加することもできます。ちょっとした修正ならアプリ内で完結するのが便利かもしれません。
 
 ひと通り準備ができたら右上の目のアイコンを選択することでプレビュー画面に移ることができます。
 
-![](https://images.ryu-ki-learn.com/ez-sign-nfc-epaper-official-app/ezsign-preview.png)
+![EZ Signアプリのプレビュー画面。色数やディザリングの種類を選ぶボタンと、Uploadボタンがある](https://images.ryu-ki-learn.com/ez-sign-nfc-epaper-official-app/ezsign-preview.png)
 
 ### カードにかざして書き込む
 
@@ -98,11 +98,11 @@ PCで利用する際、Win版のみがあり、Mac版はないようですので
 4色モデルは書き換えに約30秒かかります。途中でスマホを動かすと給電が途切れて失敗するので、終わるまで動かさずキープしてください。
 :::
 
-![](https://images.ryu-ki-learn.com/ez-sign-nfc-epaper-official-app/ezsign-nfc-scan.png)
+![「スキャンの準備ができました」と表示され、スマホをEZ Signに近づけるよう促す画面](https://images.ryu-ki-learn.com/ez-sign-nfc-epaper-official-app/ezsign-nfc-scan.png)
 
 書き換えが終わると、デジタル名刺の完成です。
 
-![](https://images.ryu-ki-learn.com/ez-sign-nfc-epaper-official-app/ezsign-completed.png)
+![デジタル名刺が表示された電子ペーパーの実物の写真](https://images.ryu-ki-learn.com/ez-sign-nfc-epaper-official-app/ezsign-completed.png)
 
 ## 気をつけること
 

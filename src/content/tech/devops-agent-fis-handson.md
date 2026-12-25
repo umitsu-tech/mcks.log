@@ -175,7 +175,7 @@ https://aws.amazon.com/jp/fis/pricing/
 ### 4-1. 構成図
 今回は以下のようなシンプルな構成でハンズオンを行います。（構成図は Claude Code に作ってもらいました）
 
-![architecture.png](https://images.ryu-ki-learn.com/devops-agent-fis-handson/f8d43787-c2f9-431c-9ef4-0457c2b5ac4c.png)
+![ハンズオンの構成図。FISがEC2にCPU負荷をかけ、CloudWatch Alarmが発火し、DevOps Agentが調査を始める](https://images.ryu-ki-learn.com/devops-agent-fis-handson/f8d43787-c2f9-431c-9ef4-0457c2b5ac4c.png)
 
 ### 4-2. 作成するリソース一覧
 
@@ -279,7 +279,7 @@ Enter the authorization code displayed in your browser:
 3. 認証成功後、「Verification Code」が表示される（ここで少し待たされるかもしれません）
 4. コードをコピーしてターミナルに貼り付け
 
-![image.png](https://images.ryu-ki-learn.com/devops-agent-fis-handson/6a4ef7e9-c717-4f15-9085-8aa0dac10717.png)
+![AWSのサインイン画面。Verification Codeをコピーするボタンが表示されている](https://images.ryu-ki-learn.com/devops-agent-fis-handson/6a4ef7e9-c717-4f15-9085-8aa0dac10717.png)
 
 
 ```bash
@@ -381,11 +381,11 @@ aws cloudwatch describe-alarms --alarm-names devops-agent-handson-cpu-alarm --re
    - 「Auto-create a new AWS DevOps Operator role」を選択
 6. 「Create」をクリック
 
-![image.png](https://images.ryu-ki-learn.com/devops-agent-fis-handson/0656f249-8c1f-4c64-9d42-1fcd6e75e5be.png)
+![DevOps Agentの初期画面。Begin setupボタンが枠で囲まれている](https://images.ryu-ki-learn.com/devops-agent-fis-handson/0656f249-8c1f-4c64-9d42-1fcd6e75e5be.png)
 
-![スクリーンショット 2026-01-22 18.10.14.png](https://images.ryu-ki-learn.com/devops-agent-fis-handson/e16dcc83-237d-435d-8603-437afe583565.png)
+![エージェントスペースの作成画面。名前と説明を入力し、ロールの自動作成を選択している](https://images.ryu-ki-learn.com/devops-agent-fis-handson/e16dcc83-237d-435d-8603-437afe583565.png)
 
-![スクリーンショット 2026-01-22 18.16.18.png](https://images.ryu-ki-learn.com/devops-agent-fis-handson/ac50eb69-d725-4c18-96ff-afd58d2db6be.png)
+![エージェントスペースの作成画面の下部。Webアプリ用ロールの自動作成を選択し、Createボタンが枠で囲まれている](https://images.ryu-ki-learn.com/devops-agent-fis-handson/ac50eb69-d725-4c18-96ff-afd58d2db6be.png)
 
 作成には数十秒かかります。
 
@@ -398,7 +398,7 @@ aws cloudwatch describe-alarms --alarm-names devops-agent-handson-cpu-alarm --re
    - EC2 インスタンス（devops-agent-handson-ec2）
    - VPC / Subnet などのネットワークリソース
 
-![スクリーンショット 2026-01-22 18.19.24.png](https://images.ryu-ki-learn.com/devops-agent-fis-handson/2bf696c1-1970-49b7-a855-6f26d26b5f54.png)
+![トポロジーの画面。見つかった39個のリソースの関係がグラフで表示されている](https://images.ryu-ki-learn.com/devops-agent-fis-handson/2bf696c1-1970-49b7-a855-6f26d26b5f54.png)
 
 :::note
 トポロジーの反映には数分かかる場合があります。
@@ -414,7 +414,7 @@ aws cloudwatch describe-alarms --alarm-names devops-agent-handson-cpu-alarm --re
        - （Web アプリを開くと最初はこのタブが開かれていました）
    - **Prevention**：予防策を確認する画面
 
-![image.png](https://images.ryu-ki-learn.com/devops-agent-fis-handson/97bae1ec-3ac7-4be5-add2-aec8beda0f1f.png)
+![DevOps AgentのWebアプリ。Incident Responseタブに調査の開始欄と空の調査一覧が表示されている](https://images.ryu-ki-learn.com/devops-agent-fis-handson/97bae1ec-3ac7-4be5-add2-aec8beda0f1f.png)
 
 ## 7. 障害注入と調査の実践
 
@@ -437,9 +437,9 @@ chmod +x start-experiment.sh
 4. 「実験を開始」をクリック
 5. 確認画面で「開始」を入力
 
-![スクリーンショット 2026-01-22 18.25.37.png](https://images.ryu-ki-learn.com/devops-agent-fis-handson/d9fd5946-6445-4b8d-a7d2-896e95da96cd.png)
+![FISの実験テンプレートの画面。テンプレートを選択し、「実験を開始」ボタンが枠で囲まれている](https://images.ryu-ki-learn.com/devops-agent-fis-handson/d9fd5946-6445-4b8d-a7d2-896e95da96cd.png)
 
-![image.png](https://images.ryu-ki-learn.com/devops-agent-fis-handson/9b5f31a2-6410-4086-ad6d-7cc82cc6a2a6.png)
+![実験の開始を確認する画面。入力欄に「開始」と入力するよう求められている](https://images.ryu-ki-learn.com/devops-agent-fis-handson/9b5f31a2-6410-4086-ad6d-7cc82cc6a2a6.png)
 
 実験が開始されると、EC2 インスタンスに 5 分間の CPU 負荷がかかります。
 
@@ -475,7 +475,7 @@ aws cloudwatch describe-alarms --alarm-names devops-agent-handson-cpu-alarm --re
 5. **Name your investigation**：`cpu-stress-investigation`
 6. 「Start investigation」をクリック
 
-![image.png](https://images.ryu-ki-learn.com/devops-agent-fis-handson/4f7a2318-ad68-4779-bb7c-8038e570b31d.png)
+![調査の開始画面。調査の内容、起点、インシデントの日時が入力されている](https://images.ryu-ki-learn.com/devops-agent-fis-handson/4f7a2318-ad68-4779-bb7c-8038e570b31d.png)
 
 ### 7-4. 調査タイムラインの観察
 
@@ -491,7 +491,7 @@ DevOps Agent は以下のような手順で調査を進めます。
 6. **Finding**：発見事項をまとめる
 7. **Root cause**：根本原因を特定
 
-![image.png](https://images.ryu-ki-learn.com/devops-agent-fis-handson/fe1ad1d8-11d3-4c4b-a708-2a804eaedf8c.png)
+![調査のタイムライン。アラームの情報を集めている途中の様子が時系列で表示されている](https://images.ryu-ki-learn.com/devops-agent-fis-handson/fe1ad1d8-11d3-4c4b-a708-2a804eaedf8c.png)
 
 :::note
 調査完了まで 10〜15 分程度かかります。
@@ -506,13 +506,13 @@ DevOps Agent は以下のような手順で調査を進めます。
 - FIS による CPU Stress テストが原因
 - SSM Agent 経由で AWSFIS-Run-CPU-Stress ドキュメントが実行された
 
-![スクリーンショット 2026-01-22 18.42.38.png](https://images.ryu-ki-learn.com/devops-agent-fis-handson/f2d00530-7808-4478-a7df-3cb782f50665.png)
+![調査が完了したタイムライン。根本原因として、FISの実験による5分間のCPU負荷テストが特定されている](https://images.ryu-ki-learn.com/devops-agent-fis-handson/f2d00530-7808-4478-a7df-3cb782f50665.png)
 
 概ね期待通りになっていそうですね。
 
 また、「Go to root cause」をクリックすると、詳細なサマリーが表示されます。
 
-![image.png](https://images.ryu-ki-learn.com/devops-agent-fis-handson/4149cce2-a86f-4c04-8672-ab2509425409.png)
+![調査のサマリー。根本原因の欄に、FISのCPU負荷の実験が原因だと詳しく書かれている](https://images.ryu-ki-learn.com/devops-agent-fis-handson/4149cce2-a86f-4c04-8672-ab2509425409.png)
 
 ## 8. 緩和策・予防策の確認
 
@@ -548,7 +548,7 @@ DevOps Agent は以下のような手順で調査を進めます。
 
 https://docs.aws.amazon.com/devopsagent/latest/userguide/getting-started-with-aws-devops-agent-creating-an-agent-space.html
 
-![スクリーンショット 2026-01-22 18.52.27.png](https://images.ryu-ki-learn.com/devops-agent-fis-handson/7b49ec69-8052-4664-af2e-5eb96b4bc59e.png)
+![Preventionの画面。推奨事項は0件で、まだ表示されていない](https://images.ryu-ki-learn.com/devops-agent-fis-handson/7b49ec69-8052-4664-af2e-5eb96b4bc59e.png)
 
 ---
 
@@ -558,7 +558,7 @@ https://docs.aws.amazon.com/devopsagent/latest/userguide/getting-started-with-aw
 
 AWS マネジメントコンソールで DevOps Agent を開き、エージェントスペース `handson-agent-space` を削除します。
 
-![スクリーンショット 2026-01-22 19.09.30.png](https://images.ryu-ki-learn.com/devops-agent-fis-handson/a17e1da9-e227-46b4-848f-44c29bf279d3.png)
+![エージェントスペースの画面。ActionsメニューのDelete Agent Spaceが枠で囲まれている](https://images.ryu-ki-learn.com/devops-agent-fis-handson/a17e1da9-e227-46b4-848f-44c29bf279d3.png)
 
 :::note
 自動作成された IAM ロールも一緒に削除されます。

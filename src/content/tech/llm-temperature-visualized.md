@@ -57,7 +57,7 @@ Top 5 popular programming languages: Python, JavaScript, Java,
 
 Temperature を `0.1` / `0.3` / `0.7` / `1.0` の 4 段階で変えた結果が以下です。
 
-![](https://images.ryu-ki-learn.com/llm-temperature-visualized/llm-temperature-effect.png)
+![Temperatureごとの次トークンの確率分布。0.1ではCがほぼ1.00、1.0ではCが0.27まで下がり、ほかの候補に分散している](https://images.ryu-ki-learn.com/llm-temperature-visualized/llm-temperature-effect.png)
 
 `0.1` ではほぼ「C」一択(確率 `1.00`)で、`1.0` まで上げると「C」`0.27`、「Python」`0.11` を筆頭に、「3」「and」「SQL」など複数のトークンが拮抗してきます。（やはりCやPythonはポピュラーですね）
 
@@ -67,7 +67,7 @@ Temperature と並んでよく使われるパラメータに Top-k がありま�
 
 同じプロンプトで Temperature を `1.0` に固定したまま、Top-k の値だけを変えてみました。
 
-![](https://images.ryu-ki-learn.com/llm-temperature-visualized/llm-topk-effect.png)
+![Top-kが3、5、8のときの候補トークンの棒グラフ。赤い破線より右のトークンが候補から外れている](https://images.ryu-ki-learn.com/llm-temperature-visualized/llm-topk-effect.png)
 
 赤い破線より右側のトークンはサンプリング対象から外れます。Top-k を小さくすれば安全寄り、大きくすれば多様性のある出力が得られやすくなります。
 
@@ -81,7 +81,7 @@ Top-p（または nucleus sampling と呼ばれる手法）も有効なパラメ
 `1.0` のままだと 見にくかったので `0.5` にしています
 :::
 
-![](https://images.ryu-ki-learn.com/llm-temperature-visualized/llm-topp-effect.png)
+![Top-pが0.5、0.8、0.9のときの候補トークンのグラフ。累積確率に達するまでの候補が1個、2個、4個と増えている](https://images.ryu-ki-learn.com/llm-temperature-visualized/llm-topp-effect.png)
 
 `p = 0.5` だと「C」1 個だけで累積 `0.72` を超えるので候補は 1 つ、`p = 0.8` だと 2 つ、`p = 0.9` だと 4 つです。個数を明示せず、分布の形に応じて候補数が自然に決まる点がポイントです。
 

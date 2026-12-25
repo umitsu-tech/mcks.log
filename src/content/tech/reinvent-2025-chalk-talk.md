@@ -108,7 +108,7 @@ https://apps.apple.com/jp/app/soundcore/id1331876603
 
 今年散々聞いたお話がここでもされていて少しウケていたのが印象的でした。
 
-![IMG_3249.jpeg](https://images.ryu-ki-learn.com/reinvent-2025-chalk-talk/8816b63e-bd55-42b9-a502-cdabf4e45fc3.jpeg)
+![スマホの翻訳アプリの画面。「2025年はエージェントの年」という英語の発言と日本語訳が表示されている](https://images.ryu-ki-learn.com/reinvent-2025-chalk-talk/8816b63e-bd55-42b9-a502-cdabf4e45fc3.jpeg)
 
 ### セッション終了後に登壇者に質問してみた
 

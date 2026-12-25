@@ -111,7 +111,7 @@ Langfuse のセットアップが完了したら、`.env`ファイルにLangfuse
 
 Langfuse の `Settings > API Keys` から新しい API キーを作成して `.env` ファイルに記載します。
 
-![image.png](https://images.ryu-ki-learn.com/langfuse-strands-local-tracing/bebeaa5b-b31d-4186-9776-86e2a5581688.png)
+![LangfuseのAPIキーの作成画面。Secret KeyとPublic Key、.env用の設定が表示されている](https://images.ryu-ki-learn.com/langfuse-strands-local-tracing/bebeaa5b-b31d-4186-9776-86e2a5581688.png)
 
 ```bash
 LANGFUSE_PUBLIC_KEY=pk-lf-xxx
@@ -264,20 +264,20 @@ with mcp_client:
 
 `http://localhost:3000` にアクセスし、先ほど作成したプロジェクトへ移動すると、以下のような画面になります。1行が1トレースになっています。
 
-![image.png](https://images.ryu-ki-learn.com/langfuse-strands-local-tracing/f4fd2273-a7f1-4f8d-8e80-54e3cd877e99.png)
+![Langfuseのトレース一覧。1行に1トレースずつ、入力、出力、所要時間、トークン数が並んでいる](https://images.ryu-ki-learn.com/langfuse-strands-local-tracing/f4fd2273-a7f1-4f8d-8e80-54e3cd877e99.png)
 
 トレースを選択すると以下のようにトレース状況が表示されます。右上の `Open in new tab` を選択することで別タブで開くことができます。
 
-![image.png](https://images.ryu-ki-learn.com/langfuse-strands-local-tracing/bb0ad80c-77e2-41d2-99de-00500febfaf3.png)
+![トレースを選択した画面。右側にスパンのツリー、グラフ、入出力の詳細が表示されている](https://images.ryu-ki-learn.com/langfuse-strands-local-tracing/bb0ad80c-77e2-41d2-99de-00500febfaf3.png)
 
 別タブで開くと以下のような画面になります。左上のウィンドウではスパンを確認することができます。左下のウィンドウではグラフを確認することができます。右側のウィンドウでは実際にどのような情報がやり取りされているか確認することができます。
 
-![image.png](https://images.ryu-ki-learn.com/langfuse-strands-local-tracing/dbbe2ebe-8749-4d54-9dc9-a36e051c0f9e.png)
+![トレースを別タブで開いた画面。左上にスパン、左下にグラフ、右側に入出力の詳細が表示されている](https://images.ryu-ki-learn.com/langfuse-strands-local-tracing/dbbe2ebe-8749-4d54-9dc9-a36e051c0f9e.png)
 
 :::note
 スパンから、グラフでは以下のような流れで `execute_event_loop_cycle` が実行されていることがわかります
 
-![image.png](https://images.ryu-ki-learn.com/langfuse-strands-local-tracing/c09c5645-99c4-4d86-b5b9-b5f41d81b57e.png)
+![エージェントの処理の流れのグラフ。検索、ドキュメントの読み取り、終了の3回のループが番号付きの矢印で示されている](https://images.ryu-ki-learn.com/langfuse-strands-local-tracing/c09c5645-99c4-4d86-b5b9-b5f41d81b57e.png)
 :::
 
 ## おわりに

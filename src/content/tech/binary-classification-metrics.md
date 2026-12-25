@@ -20,7 +20,7 @@ qiitaStats:
 各指標の説明に入る前に、まず混合行列について説明します。
 混同行列とは2値分類タスクにおいて、モデルの予測と実際のクラスをマトリックス(行列)にしたものです。
 
-![image.png](https://images.ryu-ki-learn.com/binary-classification-metrics/b38bda72-16e0-b1cf-1f57-017efe5b3eca.png)
+![混同行列の表。実際のクラスとモデルの予測の組み合わせで、TP、FN、FP、TNに分かれる](https://images.ryu-ki-learn.com/binary-classification-metrics/b38bda72-16e0-b1cf-1f57-017efe5b3eca.png)
 
 それぞれについて簡単に説明します。
 **TP**(**T**rue **P**ositive)：モデルが陽性(Positive)と予測して、実際に陽性であった(True)数
@@ -149,7 +149,7 @@ https://note.nkmk.me/python-sklearn-confusion-matrix-score/
 
 以下の図のようなイメージで、閾値を変えていくとモデルの予測結果が変わります。
 
-![image.png](https://images.ryu-ki-learn.com/binary-classification-metrics/f57db1be-4f33-a04d-c79e-622c7afc1bcd.png)
+![予測確率ごとのサンプル数の分布と閾値の図。閾値を左右に動かすと予測結果が変わる](https://images.ryu-ki-learn.com/binary-classification-metrics/f57db1be-4f33-a04d-c79e-622c7afc1bcd.png)
 
 ### ROC曲線
 さて、ROC(Receiver Operating Characteristic)曲線とは、前述した、モデルの閾値を変えていきその結果をプロットしたものです。グラフを描画する際には、各軸には以下のような値を取ります。
@@ -173,7 +173,7 @@ FPR=\frac{FP}{FP+TN}
 AUC(Area Under Curve)とは、ROC曲線下の領域の面積です。
 以下の画像のようなイメージです。
 
-![image.png](https://images.ryu-ki-learn.com/binary-classification-metrics/c0cffcba-a424-8e26-8248-c4c98f78142e.png)
+![AUCの図。ROC曲線の下側の領域に斜線が引かれている](https://images.ryu-ki-learn.com/binary-classification-metrics/c0cffcba-a424-8e26-8248-c4c98f78142e.png)
 
 (ほぼありえませんが)最もすぐれているモデルでは面積が1になり、最悪なモデル(ランダムに予測していることと同義)では0.5(ROC曲線が原点から(1,1)への直線)となります。
 
@@ -210,7 +210,7 @@ print("AUC: " + str(roc_auc_score(y_true, y_score)))
 AUC: 0.9249999999999999
 ```
 
-![sklearn_roc_curve.png](https://images.ryu-ki-learn.com/binary-classification-metrics/c069bf10-f4a5-9e76-5125-e008c5ed2073.png)
+![計算結果から描いたROC曲線。横軸がFPR、縦軸がTPR](https://images.ryu-ki-learn.com/binary-classification-metrics/c069bf10-f4a5-9e76-5125-e008c5ed2073.png)
 
 参考
 

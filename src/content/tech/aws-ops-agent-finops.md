@@ -81,11 +81,11 @@ https://docs.aws.amazon.com/devopsagent/latest/userguide/specialists-finops.html
 
 Ops Agent のコンソールでは、左のナビゲーションに「AWS Ops Agent (旧 DevOps Agent)」と出ていました。Agent Space は、以前に作った Strands-DevOps-Demo が1つあります。
 
-![01-ops-agent-agent-spaces-before.png](https://images.ryu-ki-learn.com/aws-ops-agent-finops/01-ops-agent-agent-spaces-before.png)
+![Ops Agentのコンソール。左のメニューに「AWS Ops Agent（旧DevOps Agent）」と表示されている](https://images.ryu-ki-learn.com/aws-ops-agent-finops/01-ops-agent-agent-spaces-before.png)
 
 FinOps のコンソールは、画面の左上に出るサービス名が「AWS Ops Agent for FinOps (preview)」に変わっていました。Agents の一覧には、夏の記事で作った cost-investigator が残っています。
 
-![02-finops-agents-before.png](https://images.ryu-ki-learn.com/aws-ops-agent-finops/02-finops-agents-before.png)
+![FinOpsのコンソール。左上に「AWS Ops Agent for FinOps（preview）」と表示され、agentが1件ある](https://images.ryu-ki-learn.com/aws-ops-agent-finops/02-finops-agents-before.png)
 
 ちなみに、Ops Agent のコンソールは日本語で表示されますが、FinOps のコンソールは英語だけです。FinOps の画面を開くと、上のヘッダーまで英語に切り替わりました。
 
@@ -111,7 +111,7 @@ Compute Optimizer は、オプトインした直後に新機能「Compute Optimi
 
 Cost Optimization Hub は、有効にした直後だと「Compute Optimizer に登録していることを確認してください」という赤いエラーが出ました。1分前にオプトインしたばかりなので、反映を待っている状態だと思います。
 
-![09-cost-optimization-hub-after.png](https://images.ryu-ki-learn.com/aws-ops-agent-finops/09-cost-optimization-hub-after.png)
+![コスト最適化ハブの画面。Compute Optimizerへの登録の確認を求める赤いエラーが表示されている](https://images.ryu-ki-learn.com/aws-ops-agent-finops/09-cost-optimization-hub-after.png)
 
 推奨が出そろうまでに、Compute Optimizer は最長12時間、Cost Optimization Hub は最長24時間かかると表示されています。試すなら、前日に有効にしておくのがよさそうです。
 
@@ -121,7 +121,7 @@ Cost Optimization Hub は、有効にした直後だと「Compute Optimizer に�
 
 今回はモニターを1つ作るだけで、通知はいりません。ところが、マネコンの「モニターを作成」では、2ステップ目のアラートサブスクリプションを消せません。空のまま進めると、サブスクリプション名、アラート受信者（メールアドレス）、しきい値の3つが必須だと怒られました。
 
-![12-cost-monitor-wizard-subscription-required.png](https://images.ryu-ki-learn.com/aws-ops-agent-finops/12-cost-monitor-wizard-subscription-required.png)
+![モニターを作成する2ステップ目の画面。空欄のアラートサブスクリプションに入力エラーが出ている](https://images.ryu-ki-learn.com/aws-ops-agent-finops/12-cost-monitor-wizard-subscription-required.png)
 
 そこで、マネコンでの作成はやめて、CloudShell から CLI でモニターだけを作りました。
 
@@ -138,11 +138,11 @@ aws ce create-anomaly-monitor --anomaly-monitor \
 
 https://docs.aws.amazon.com/cli/latest/reference/ce/create-anomaly-monitor.html
 
-![13-cloudshell-create-anomaly-monitor.png](https://images.ryu-ki-learn.com/aws-ops-agent-finops/13-cloudshell-create-anomaly-monitor.png)
+![CloudShellでモニターを作成した結果。finops-trial-servicesが作られ、サブスクリプションは0件](https://images.ryu-ki-learn.com/aws-ops-agent-finops/13-cloudshell-create-anomaly-monitor.png)
 
 コンソールの一覧にも、通知なしのモニターとして出てきました。
 
-![14-cost-monitor-after.png](https://images.ryu-ki-learn.com/aws-ops-agent-finops/14-cost-monitor-after.png)
+![コスト異常検出の画面。コストモニターの一覧にfinops-trial-servicesが表示されている](https://images.ryu-ki-learn.com/aws-ops-agent-finops/14-cost-monitor-after.png)
 
 ## FinOps の agent の作成
 
@@ -159,7 +159,7 @@ FinOps のコンソールの「Create agent」から、新しい agent を作り
 
 増えたのは Step 4 です。Data Hub（プレビュー）を使うかどうかと、前提の3つのサービスを有効にするボタンが並んでいます。
 
-![18-finops-wizard-step4-billing-tools.png](https://images.ryu-ki-learn.com/aws-ops-agent-finops/18-finops-wizard-step4-billing-tools.png)
+![agentの作成のStep 4の画面。Data Hubの設定と、3つのサービスのEnableボタンが並んでいる](https://images.ryu-ki-learn.com/aws-ops-agent-finops/18-finops-wizard-step4-billing-tools.png)
 
 ただ、この3つのボタンは、有効にしたあとでも「Enable」のままでした。有効かどうかは表示されません。注意書きを読むと「Compute Optimizer と Cost Optimization Hub が有効で、モニターが1つ以上あれば何もしなくてよい」とあるので、そのまま次に進みました。
 
@@ -174,7 +174,7 @@ Service quota reached
 You have reached the maximum number of agents for this account. Open a support case in AWS Support Center to request a higher limit.
 ```
 
-![22-finops-service-quota-reached.png](https://images.ryu-ki-learn.com/aws-ops-agent-finops/22-finops-service-quota-reached.png)
+![agentの作成の確認画面。最下部にService quota reachedのエラーが表示されている](https://images.ryu-ki-learn.com/aws-ops-agent-finops/22-finops-service-quota-reached.png)
 
 FinOps の agent は、1アカウント・1リージョンに1つまでです。夏に作った cost-investigator が残っていたので、2つ目は作れませんでした。上限は、サポートケースで引き上げを申請できます。
 
@@ -194,7 +194,7 @@ aws iam list-roles \
 
 https://docs.aws.amazon.com/cli/latest/reference/iam/list-roles.html
 
-![23-cloudshell-leftover-roles.png](https://images.ryu-ki-learn.com/aws-ops-agent-finops/23-cloudshell-leftover-roles.png)
+![CloudShellで表示したIAMロールの一覧。8月と12月に作られたロールが2つずつ残っている](https://images.ryu-ki-learn.com/aws-ops-agent-finops/23-cloudshell-leftover-roles.png)
 
 | ロール名の頭 | 作った時期 | 中身 |
 |------|------|------|

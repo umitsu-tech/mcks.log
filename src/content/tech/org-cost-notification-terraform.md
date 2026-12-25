@@ -20,7 +20,7 @@ qiitaStats:
 
 こんな感じのレポートが毎週メールで届きます。
 
-![スクリーンショット 2026-03-09 1.18.10.png](https://images.ryu-ki-learn.com/org-cost-notification-terraform/cdef9014-7c1a-403d-8cf1-afde5979e49c.png)
+![週次コストレポートのメール。アカウントごとの合計、先週比、サービス別の上位5件が書かれている](https://images.ryu-ki-learn.com/org-cost-notification-terraform/cdef9014-7c1a-403d-8cf1-afde5979e49c.png)
 
 ## 前提条件
 
@@ -31,7 +31,7 @@ qiitaStats:
 
 ## アーキテクチャ
 
-![1.png](https://images.ryu-ki-learn.com/org-cost-notification-terraform/0c480381-e6b2-442a-8dc9-8333084c207a.png)
+![構成図。監視アカウントのEventBridge SchedulerとLambdaが、管理アカウントのIAMロールを使ってコストを取得し、SNSでメールを送る](https://images.ryu-ki-learn.com/org-cost-notification-terraform/0c480381-e6b2-442a-8dc9-8333084c207a.png)
 
 管理アカウントにはクロスアカウント IAM ロールだけを配置し、Lambda や SNS などの実行リソースは全て専用の監視アカウントに集約しています。監視アカウント自体も Terraform で新規作成していますが、Terraform state の保存先（S3）も同時に作る必要があるため、bootstrap（ローカル state）→ メイン（S3 backend）の 2 段構成にしています。
 

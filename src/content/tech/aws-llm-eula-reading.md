@@ -16,7 +16,7 @@ qiitaStats:
 Amazon Bedrockを利用されているみなさん、**モデルを利用する際、EULAを確認していますか？**（以下画像のマーキング部分）
 私は恥ずかしながら今まで確認したことがありませんでした。
 
-![image.png](https://images.ryu-ki-learn.com/aws-llm-eula-reading/57bc2972-d884-47e8-ae6b-e8e77f01a107.png)
+![Bedrockのベースモデルの一覧。モデルごとに表示されるEULAのリンクがマーキングされている](https://images.ryu-ki-learn.com/aws-llm-eula-reading/57bc2972-d884-47e8-ae6b-e8e77f01a107.png)
 
 本記事では、EULAとは何か、その目的は何かを簡単に説明した後、実際にAmazon BedrockでのAnthropic（Claude）のEULAを読んでいきます。AIサービス特有の条項や、クラウド環境での提供における責任分担など、従来のソフトウェアEULAとは異なる特徴についても確認してみたいと思います。
 

@@ -329,7 +329,7 @@ con.close()
 ```
 実行すると以下のようなcsvファイルが取得できています。
 （`timestamp`と`response_processing_time`以外の情報はマスキングしています）
-![duck_query_result_example_masking.png](https://images.ryu-ki-learn.com/duckdb-alb-access-logs/9064895f-6629-ac62-579a-5b0baa824ddc.png)
+![出力されたCSVファイル。timestamp、elb、response_processing_timeの列が表示されている](https://images.ryu-ki-learn.com/duckdb-alb-access-logs/9064895f-6629-ac62-579a-5b0baa824ddc.png)
 
 # 今後の展望
 以上で、自動化が（いったん）実現できました。

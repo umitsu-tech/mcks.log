@@ -66,13 +66,13 @@ https://dev.classmethod.jp/articles/amazon-bedrock-model-invocation-logging/
 
 また、過去のものを置いていてもおそらく見ることはなかなかないので、30日を経過したデータは削除するようなライフサイクルルールを設定しています。
 
-![image.png](https://images.ryu-ki-learn.com/bedrock-invocation-logging/6bc44143-d9e6-4bb6-9f0f-6ceafc7eb042.png)
+![S3のライフサイクルルールの詳細画面。オブジェクトが30日で期限切れになる設定になっている](https://images.ryu-ki-learn.com/bedrock-invocation-logging/6bc44143-d9e6-4bb6-9f0f-6ceafc7eb042.png)
 
 ## CloudWatch Logs ロググループの用意
 
 こちらは自由にロググループを作成するだけです。私は基本触っているタイミングでしか見ないと思うので、とりあえず保持期間を1日に設定しています。
 
-![image.png](https://images.ryu-ki-learn.com/bedrock-invocation-logging/15bfad68-5fd0-41f6-8f60-255c2b5c829f.png)
+![CloudWatch Logsのロググループbedrock-logsの詳細画面。保持期間が1日になっている](https://images.ryu-ki-learn.com/bedrock-invocation-logging/15bfad68-5fd0-41f6-8f60-255c2b5c829f.png)
 
 :::note
 ドキュメントではロールを作成する手順が説明されていますが、後続の Bedrock の設定画面で新しいロールを作成できるので、ロールを作成する手順はスキップしています。
@@ -87,13 +87,13 @@ Bedrock の設定画面から設定を行います。
 
 なお、100KB を超えるデータは CloudWatch Logs に吐き出されないようです。こちらのデータを置いておく S3 の場所も聞かれるのですが、とりあえず上記で作成したものと同じ場所を設定しました。
 
-![スクリーンショット 2025-12-13 013457.png](https://images.ryu-ki-learn.com/bedrock-invocation-logging/fa8fdd89-91d9-4eb7-97c1-c1b018a1c7f9.png)
+![モデル呼び出しのログ記録の設定画面。S3とCloudWatch Logsの両方を記録先に選択している](https://images.ryu-ki-learn.com/bedrock-invocation-logging/fa8fdd89-91d9-4eb7-97c1-c1b018a1c7f9.png)
 
 ## ログが出力されているか確認
 
 以上で設定は完了しました。最後にちゃんとログが出力されているか確認しましょう。
 
-![image.png](https://images.ryu-ki-learn.com/bedrock-invocation-logging/a4450386-3f20-4a47-af00-bc3fe6ac4b72.png)
+![CloudWatch Logsのログイベント。モデルへの入力「こんにちは！」と応答がJSONで記録されている](https://images.ryu-ki-learn.com/bedrock-invocation-logging/a4450386-3f20-4a47-af00-bc3fe6ac4b72.png)
 
 ちゃんと出力されていそうですね。以上で作業は終了です。
 

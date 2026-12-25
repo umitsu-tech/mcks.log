@@ -304,45 +304,45 @@ def devops_agent_get_result(task_id: str) -> str:
 
 「今、立ち上がっているEC2 インスタンス一覧を教えて」と聞いてみました。DevOps Agent がエージェントスペースに紐づくリソースを確認し、きちんとインスタンス情報を返してくれています。
 
-![](https://images.ryu-ki-learn.com/strands-devops-agent-tools/chat-terminal-result.png)
+![稼働中のEC2インスタンスを尋ねた実行結果。devops_agent_chatが呼び出され、2台のインスタンスが表示されている](https://images.ryu-ki-learn.com/strands-devops-agent-tools/chat-terminal-result.png)
 
 Langfuse のトレースを見ると、Strands Agent が `devops_agent_chat` を呼び出し、DevOps Agent から応答を受け取っている流れが確認できます。
 
-![](https://images.ryu-ki-learn.com/strands-devops-agent-tools/chat-langfuse-overview.png)
+![Langfuseのトレース。エージェントがdevops_agent_chatを呼び出すまでの入出力と、処理の流れのグラフが表示されている](https://images.ryu-ki-learn.com/strands-devops-agent-tools/chat-langfuse-overview.png)
 
 `devops_agent_chat` の中で DevOps Agent が返した応答テキストもトレース上で確認できます。
 
-![](https://images.ryu-ki-learn.com/strands-devops-agent-tools/chat-langfuse-response.png)
+![Langfuseのトレースのdevops_agent_chatの詳細。DevOps Agentが返したEC2インスタンスの一覧が記録されている](https://images.ryu-ki-learn.com/strands-devops-agent-tools/chat-langfuse-response.png)
 
 ### 調査起票
 
 次に、CloudWatch アラームについて調査を起票してみます。エージェントが `devops_agent_investigate` を呼び出し、taskId とステータス（`PENDING_START`）が返ってきました。起票後、結果を取得するには `devops_agent_get_result` を使ってくださいという案内も出ています。
 
-![](https://images.ryu-ki-learn.com/strands-devops-agent-tools/investigate-terminal-result.png)
+![アラームの調査を頼んだ実行結果。devops_agent_investigateが呼び出され、タスクIDと調査内容が表示されている](https://images.ryu-ki-learn.com/strands-devops-agent-tools/investigate-terminal-result.png)
 
 DevOps Agent の Web アプリ側でも、API 経由で起票されたタスクが表示されています。調査タイムラインにはエージェントの思考過程や、スキルの読み込み、メトリクスの確認などが記録されていました。
 
-![](https://images.ryu-ki-learn.com/strands-devops-agent-tools/investigate-webapp-timeline.png)
+![DevOps AgentのWebアプリの調査タイムライン。スキルの読み込みやAWSの呼び出しをしながら調査した過程が並んでいる](https://images.ryu-ki-learn.com/strands-devops-agent-tools/investigate-webapp-timeline.png)
 
 Langfuse のトレースでも、`devops_agent_investigate` の呼び出しと、返ってきた taskId が確認できます。
 
-![](https://images.ryu-ki-learn.com/strands-devops-agent-tools/investigate-langfuse-overview.png)
+![Langfuseのトレース。エージェントがdevops_agent_investigateに渡した調査のタイトルや説明が表示されている](https://images.ryu-ki-learn.com/strands-devops-agent-tools/investigate-langfuse-overview.png)
 
-![](https://images.ryu-ki-learn.com/strands-devops-agent-tools/investigate-langfuse-detail.png)
+![Langfuseのトレースのdevops_agent_investigateの詳細。返ってきたtaskIdとPENDING_STARTの状態が記録されている](https://images.ryu-ki-learn.com/strands-devops-agent-tools/investigate-langfuse-detail.png)
 
 ### 調査結果の取得
 
 調査が完了した後、taskId を渡して結果を取得してみました。DevOps Agent がアラームの状態やメトリクス、Lambda 関数の構成を調べた結果をまとめて返してくれています。
 
-![](https://images.ryu-ki-learn.com/strands-devops-agent-tools/get-result-terminal.png)
+![調査結果を尋ねた実行結果。アラームは正常で、エラーの発生履歴や注意点がまとめられている](https://images.ryu-ki-learn.com/strands-devops-agent-tools/get-result-terminal.png)
 
 Langfuse 上でも、`devops_agent_get_result` が呼び出されている流れが確認できます。
 
-![](https://images.ryu-ki-learn.com/strands-devops-agent-tools/get-result-langfuse-overview.png)
+![Langfuseのトレース。エージェントがタスクIDを渡してdevops_agent_get_resultを呼び出している](https://images.ryu-ki-learn.com/strands-devops-agent-tools/get-result-langfuse-overview.png)
 
 `devops_agent_get_result` の中で、ジャーナルから抽出された最終回答テキストがトレースに記録されています。
 
-![](https://images.ryu-ki-learn.com/strands-devops-agent-tools/get-result-langfuse-detail.png)
+![Langfuseのトレースのdevops_agent_get_resultの詳細。アラームの構成や対象のLambda関数をまとめた調査結果が記録されている](https://images.ryu-ki-learn.com/strands-devops-agent-tools/get-result-langfuse-detail.png)
 
 ## コード全体
 
