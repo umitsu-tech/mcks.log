@@ -1,6 +1,6 @@
 ---
 // 記事内の画像を押すと画面いっぱいに表示する（issue #46）。
-// 拡大した画像はホイール / ピンチでさらに寄り、ドラッグ / 2 本指で動かせる（issue #48）。
+// 拡大した画像はホイール / ピンチでさらに寄り、ドラッグ / 2 本指 / 矢印キーで動かせる（issue #48、#79）。
 // 対象は本文の画像（.prose img:not([class])）とヒーロー画像。リンクカードのサムネイルなど
 // class 付きの画像には付けない（枠線と同じ範囲）。ライブラリは使わず、この 1 ファイルで完結させる。
 // 押した画像だけを出し、前後の画像を送る機能は付けない。
@@ -44,15 +44,9 @@
 		box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
 		transform-origin: center center;
 		will-change: transform;
-		cursor: zoom-in;
-	}
-	/* 拡大中は画像を押しても閉じず、つかんで動かす */
-	.lightbox.zoomed {
-		cursor: default;
-	}
-	.lightbox.zoomed img {
 		cursor: grab;
 	}
+	.lightbox.dragging,
 	.lightbox.dragging img {
 		cursor: grabbing;
 	}
@@ -95,6 +89,15 @@
 		const MIN = 1;
 		const MAX = 8;
 		const DOUBLE = 2.5;
+		// 動かしても画面内に必ず残す幅（px）
+		const KEEP = 80;
+		// 矢印キー 1 回で動かす量（px）
+		const KEY_STEP = 80;
+		// これより動いたらドラッグとみなす（px）
+		const DRAG_THRESHOLD = 4;
+		// ダブルクリック / ダブルタップとみなす間隔（ms）と距離（px）
+		const DOUBLE_INTERVAL = 300;
+		const DOUBLE_DISTANCE = 30;
 
 		// 拡大率と、画面中央からのずれ（px）。transform に流し込む
 		let scale = 1;
@@ -102,8 +105,18 @@
 		let ty = 0;
 
 		const apply = () => {
+			// 画像が画面の外に消えないように、動かせる範囲を限る
+			const limitX = Math.max(0, (big.offsetWidth * scale + window.innerWidth) / 2 - KEEP);
+			const limitY = Math.max(0, (big.offsetHeight * scale + window.innerHeight) / 2 - KEEP);
+			tx = Math.min(limitX, Math.max(-limitX, tx));
+			ty = Math.min(limitY, Math.max(-limitY, ty));
 			big.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-			box.classList.toggle('zoomed', scale > 1);
+		};
+
+		const moveBy = (dx: number, dy: number) => {
+			tx += dx;
+			ty += dy;
+			apply();
 		};
 
 		const reset = () => {
@@ -139,7 +152,13 @@
 			document.body.style.overflow = 'hidden';
 		};
 
+		// 等倍の画像を押したときは、ダブルクリックかどうかを待ってから閉じる
+		let closeTimer: number | undefined;
+		let lastTap: { time: number; x: number; y: number } | null = null;
+
 		const close = () => {
+			clearTimeout(closeTimer);
+			lastTap = null;
 			box.hidden = true;
 			big.removeAttribute('src');
 			reset();
@@ -157,7 +176,23 @@
 			close();
 		});
 		document.addEventListener('keydown', (e) => {
-			if (e.key === 'Escape' && !box.hidden) close();
+			if (box.hidden) return;
+			if (e.key === 'Escape') {
+				close();
+				return;
+			}
+			// 矢印の向きに見る場所を動かす（画像は逆向きに動く）
+			const steps: Record<string, [number, number] | undefined> = {
+				ArrowUp: [0, KEY_STEP],
+				ArrowDown: [0, -KEY_STEP],
+				ArrowLeft: [KEY_STEP, 0],
+				ArrowRight: [-KEY_STEP, 0],
+			};
+			const step = steps[e.key];
+			if (!step || e.altKey || e.ctrlKey || e.metaKey) return;
+			e.preventDefault();
+			clearTimeout(closeTimer);
+			moveBy(step[0], step[1]);
 		});
 
 		// ホイールで拡大縮小。マウスの位置を中心に寄る
@@ -165,24 +200,20 @@
 			'wheel',
 			(e) => {
 				e.preventDefault();
+				clearTimeout(closeTimer);
 				const factor = Math.exp(-e.deltaY * 0.0015);
 				zoomAt(scale * factor, e.clientX, e.clientY);
 			},
 			{ passive: false },
 		);
 
-		// ダブルクリック / ダブルタップで等倍と 2.5 倍を切り替える
-		big.addEventListener('dblclick', (e) => {
-			e.preventDefault();
-			e.stopPropagation();
-			zoomAt(scale > 1 ? MIN : DOUBLE, e.clientX, e.clientY);
-		});
-
 		// ポインタ（マウスと指）の追跡。1 本ならドラッグ、2 本ならピンチ
 		const pointers = new Map<number, { x: number; y: number }>();
+		// 押し始めの位置と、そこが画像の上だったか。捕捉中は pointerup の target が
+		// 常に box になるので、どこを押したかは押し始めで覚えておく
+		let start = { x: 0, y: 0, onImage: false };
 		let moved = false;
 		let pinchStart: { dist: number; scale: number } | null = null;
-		let lastTap = 0;
 
 		const distance = () => {
 			const [a, b] = [...pointers.values()];
@@ -194,9 +225,13 @@
 		};
 
 		box.addEventListener('pointerdown', (e) => {
-			if (e.target === closeButton) return;
+			if (e.target === closeButton || e.button !== 0) return;
+			clearTimeout(closeTimer);
 			pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-			moved = false;
+			if (pointers.size === 1) {
+				start = { x: e.clientX, y: e.clientY, onImage: e.target === big };
+				moved = false;
+			}
 			try {
 				box.setPointerCapture(e.pointerId);
 			} catch {
@@ -204,17 +239,9 @@
 			}
 			if (pointers.size === 2) {
 				pinchStart = { dist: distance(), scale };
-			} else if (pointers.size === 1 && e.pointerType === 'touch') {
-				// ダブルタップ（touch は dblclick が来ない）
-				const now = Date.now();
-				if (now - lastTap < 300) {
-					zoomAt(scale > 1 ? MIN : DOUBLE, e.clientX, e.clientY);
-					lastTap = 0;
-				} else {
-					lastTap = now;
-				}
+				moved = true;
 			}
-			if (scale > 1) box.classList.add('dragging');
+			box.classList.add('dragging');
 		});
 
 		box.addEventListener('pointermove', (e) => {
@@ -227,22 +254,35 @@
 				const after = midpoint();
 				// 2 本指の間隔で拡大率、中点の移動で位置を動かす
 				zoomAt((pinchStart.scale * distance()) / pinchStart.dist, after.x, after.y);
-				tx += after.x - before.x;
-				ty += after.y - before.y;
-				apply();
-				moved = true;
+				moveBy(after.x - before.x, after.y - before.y);
 				return;
 			}
 			pointers.set(e.pointerId, cur);
-			const dx = cur.x - prev.x;
-			const dy = cur.y - prev.y;
-			if (Math.abs(dx) + Math.abs(dy) > 0 && scale > 1) {
-				tx += dx;
-				ty += dy;
-				apply();
+			if (!moved) {
+				// 押したときの小さな手ぶれでは動かさない
+				if (Math.hypot(cur.x - start.x, cur.y - start.y) < DRAG_THRESHOLD) return;
+				moved = true;
+				moveBy(cur.x - start.x, cur.y - start.y);
+				return;
 			}
-			if (Math.hypot(cur.x - prev.x, cur.y - prev.y) > 3) moved = true;
+			moveBy(cur.x - prev.x, cur.y - prev.y);
 		});
+
+		// 画像を動かさずに押して離したとき。2 回続けば等倍と 2.5 倍を切り替え、
+		// 1 回だけなら等倍のときに限って閉じる
+		const tapImage = (e: PointerEvent) => {
+			const isDouble =
+				lastTap !== null &&
+				e.timeStamp - lastTap.time < DOUBLE_INTERVAL &&
+				Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < DOUBLE_DISTANCE;
+			if (isDouble) {
+				lastTap = null;
+				zoomAt(scale > MIN ? MIN : DOUBLE, e.clientX, e.clientY);
+				return;
+			}
+			lastTap = { time: e.timeStamp, x: e.clientX, y: e.clientY };
+			if (scale === MIN) closeTimer = window.setTimeout(close, DOUBLE_INTERVAL);
+		};
 
 		const release = (e: PointerEvent) => {
 			const had = pointers.has(e.pointerId);
@@ -250,10 +290,9 @@
 			if (pointers.size < 2) pinchStart = null;
 			if (pointers.size === 0) box.classList.remove('dragging');
 			if (!had || e.type === 'pointercancel') return;
-			// 等倍で動かさずに離したら閉じる（拡大中は画像の外側を押したときだけ閉じる）
-			if (!moved && pointers.size === 0) {
-				if (scale === 1 || e.target !== big) close();
-			}
+			if (moved || pointers.size > 0) return;
+			if (start.onImage) tapImage(e);
+			else close();
 		};
 		box.addEventListener('pointerup', release);
 		box.addEventListener('pointercancel', release);
